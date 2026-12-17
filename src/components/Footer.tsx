@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { SPORTSCONNECT_PORTAL_URL } from "@/config/season2027";
 import cdblLogo from "@/assets/cdbl-footer-logo.png";
 import { Mail, Phone, MapPin } from "lucide-react";
 
@@ -131,7 +132,7 @@ const Footer = () => {
             </p>
             <div className="flex gap-6">
               <a 
-                href="https://registration.bluesombrero.com/84830/program-questions/preview/80130405" 
+                href={SPORTSCONNECT_PORTAL_URL} 
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:opacity-100 transition-opacity"

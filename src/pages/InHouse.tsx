@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { inHouseRegistrationRangeShort } from "@/config/season2027";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { CircleDot, Users, Trophy, DollarSign, Calendar, Heart, ClipboardList, BookOpen } from "lucide-react";
@@ -274,7 +275,7 @@ const InHouse = () => {
           <div className="container text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Play Ball?</h2>
             <p className="text-xl mb-8 max-w-2xl mx-auto">
-              The 2026 season is underway! Follow your team's schedule and get involved.
+              2027 In-House registration runs {inHouseRegistrationRangeShort}.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Button 
@@ -282,6 +283,14 @@ const InHouse = () => {
                 size="lg"
                 asChild
                 className="bg-white text-primary hover:bg-white/90 shadow-lg font-semibold"
+              >
+                <Link to="/registration">Registration info</Link>
+              </Button>
+              <Button 
+                variant="outline" 
+                size="lg"
+                asChild
+                className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-carolina hover:border-white font-semibold"
               >
                 <Link to="/schedule">View Schedule</Link>
               </Button>

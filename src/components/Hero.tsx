@@ -5,26 +5,41 @@ import { Carousel, CarouselContent, CarouselItem, CarouselApi } from "@/componen
 import Autoplay from "embla-carousel-autoplay";
 
 import heroSchedule from "@/assets/hero-schedule.jpg";
+import { SEASON_2027, SPORTSCONNECT_PORTAL_URL, inHouseRegistrationMessage, inHouseRegistrationState, monthDay } from "@/config/season2027";
 import heroNewToCdbl from "@/assets/hero-new-to-cdbl.jpg";
 
-const carouselSlides = [
+type Cta = { text: string; link: string; external?: boolean };
+
+const registrationState = inHouseRegistrationState();
+const registrationInfoCta: Cta = { text: "Registration info", link: "/registration" };
+const registerCta: Cta = { text: "Register on SportsConnect", link: SPORTSCONNECT_PORTAL_URL, external: true };
+
+const carouselSlides: { title: string; subtitle: string; subtitle2: string; primaryCta: Cta; secondaryCta?: Cta; image: string }[] = [
   {
     title: "New to CDBL?",
     subtitle: "Learn about our programs and join Burlington's baseball community.",
     subtitle2: "Your complete guide to CDBL — from programs to game day.",
     primaryCta: { text: "Start Here", link: "/new-to-cdbl" },
-    secondaryCta: { text: "View Programs", link: "/teams" },
+    secondaryCta: { text: "View Programs", link: "/in-house" },
     image: heroNewToCdbl,
   },
   {
-    title: "2026 Season Underway",
-    subtitle: "38 years of youth baseball excellence in Burlington & Plato Center.",
-    subtitle2: "Check the schedule for upcoming games and find your field.",
-    primaryCta: { text: "View Schedule", link: "/schedule" },
-    secondaryCta: { text: "View Teams", link: "/teams" },
+    title: "2027 Registration",
+    subtitle: inHouseRegistrationMessage(),
+    subtitle2: `Draft Day ${monthDay(SEASON_2027.draftDay)}. Practices ${monthDay(SEASON_2027.practicesBegin)}. Opening Day ${monthDay(SEASON_2027.openingDay)}.`,
+    // The Register button shows only while registration is open.
+    primaryCta: registrationState === "open" ? registerCta : registrationInfoCta,
+    secondaryCta: registrationState === "open" ? registrationInfoCta : undefined,
     image: heroSchedule,
   },
 ];
+
+const ctaLink = (cta: Cta) =>
+  cta.external ? (
+    <a href={cta.link} target="_blank" rel="noopener noreferrer">{cta.text}</a>
+  ) : (
+    <Link to={cta.link}>{cta.text}</Link>
+  );
 
 const Hero = () => {
   const [api, setApi] = React.useState<CarouselApi>();
@@ -75,16 +90,18 @@ const Hero = () => {
                         asChild
                         className="bg-white text-primary hover:bg-white/90 shadow-lg font-semibold text-base px-6 py-3"
                       >
-                        <Link to={slide.primaryCta.link}>{slide.primaryCta.text}</Link>
+                        {ctaLink(slide.primaryCta)}
                       </Button>
-                      <Button
-                        variant="outline"
-                        size="lg"
-                        asChild
-                        className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-carolina hover:border-white font-semibold text-base px-6 py-3"
-                      >
-                        <Link to={slide.secondaryCta.link}>{slide.secondaryCta.text}</Link>
-                      </Button>
+                      {slide.secondaryCta && (
+                        <Button
+                          variant="outline"
+                          size="lg"
+                          asChild
+                          className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-carolina hover:border-white font-semibold text-base px-6 py-3"
+                        >
+                          {ctaLink(slide.secondaryCta)}
+                        </Button>
+                      )}
                     </div>
                   </div>
                 </div>

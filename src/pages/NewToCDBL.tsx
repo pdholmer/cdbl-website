@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { SEASON_2027, fullDate, inHouseRegistrationRangeShort } from "@/config/season2027";
 import { Button } from "@/components/ui/button";
 import { Calendar, Users, ShoppingBag, Camera, Trophy, Clipboard, Heart, HelpCircle, Printer } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -39,19 +40,18 @@ const NewToCDBL = () => {
           <div className="flex items-center gap-4 mb-6 border-b-2 border-black pb-4">
             <img src={cdblLogo} alt="CDBL Logo" className="h-16 w-auto" />
             <div>
-              <h1 className="text-2xl font-bold">2026 Getting Started Checklist</h1>
+              <h1 className="text-2xl font-bold">2027 Getting Started Checklist</h1>
               <p className="text-sm">Central District Baseball League · cdbaseball.org</p>
             </div>
           </div>
 
           <h2 className="text-lg font-bold mb-2 border-b border-gray-400 pb-1">📅 Key Dates</h2>
           <ul className="mb-4 space-y-1 text-sm">
-            <li>☐ <strong>December 1:</strong> Early registration opens (best pricing)</li>
-            <li>☐ <strong>March 8–9, 2026:</strong> Player evaluations (bring glove)</li>
-            <li>☐ <strong>March 15, 2026:</strong> Draft Day — teams assigned</li>
-            <li>☐ <strong>March 20, 2026:</strong> Team & coach notification via email</li>
-            <li>☐ <strong>Late March:</strong> First team practice</li>
-            <li>☐ <strong>April 2026:</strong> Opening Day & season begins</li>
+            <li>☐ <strong>{fullDate(SEASON_2027.inHouseRegistrationOpens)}:</strong> Registration opens</li>
+            <li>☐ <strong>{fullDate(SEASON_2027.inHouseRegistrationCloses)}:</strong> Registration closes</li>
+            <li>☐ <strong>{fullDate(SEASON_2027.draftDay)}:</strong> Draft Day</li>
+            <li>☐ <strong>{fullDate(SEASON_2027.practicesBegin)}:</strong> Practices begin</li>
+            <li>☐ <strong>{fullDate(SEASON_2027.openingDay)}:</strong> Opening Day</li>
           </ul>
 
           <h2 className="text-lg font-bold mb-2 border-b border-gray-400 pb-1">🧢 Equipment Checklist</h2>
@@ -81,7 +81,7 @@ const NewToCDBL = () => {
           </ul>
 
           <p className="text-xs text-gray-500 mt-8 border-t pt-2">
-            Central District Baseball League — 2026 Season · cdbaseball.org
+            Central District Baseball League — 2027 Season · cdbaseball.org
           </p>
         </div>
 
@@ -103,7 +103,7 @@ const NewToCDBL = () => {
                 <div className="flex-1 pb-8 border-l-2 border-border pl-6 ml-6">
                   <h3 className="text-xl font-bold mb-2">Register Your Child</h3>
                   <p className="text-muted-foreground mb-3">
-                    Complete online registration through SportsConnect. Early registration opens December 1st with the best pricing.
+                    Complete online registration through SportsConnect between {inHouseRegistrationRangeShort.replace(" to ", " and ")}.
                   </p>
                   <Button asChild variant="outline" size="sm">
                     <Link to="/registration">Registration Info</Link>
@@ -114,9 +114,9 @@ const NewToCDBL = () => {
               <div className="flex gap-6">
                 <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xl">2</div>
                 <div className="flex-1 pb-8 border-l-2 border-border pl-6 ml-6">
-                  <h3 className="text-xl font-bold mb-2">Attend Player Evaluations</h3>
+                  <h3 className="text-xl font-bold mb-2">Draft Day & Team Assignment</h3>
                   <p className="text-muted-foreground">
-                    <strong>March 8-9, 2026:</strong> All players (except T-Ball) attend evaluations so coaches can draft balanced teams. Bring your glove and be ready to have fun!
+                    <strong>{fullDate(SEASON_2027.draftDay)}:</strong> Coaches draft teams. You'll be notified of your child's team and coach by email.
                   </p>
                 </div>
               </div>
@@ -124,29 +124,19 @@ const NewToCDBL = () => {
               <div className="flex gap-6">
                 <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xl">3</div>
                 <div className="flex-1 pb-8 border-l-2 border-border pl-6 ml-6">
-                  <h3 className="text-xl font-bold mb-2">Draft Day & Team Assignment</h3>
+                  <h3 className="text-xl font-bold mb-2">First Team Practice</h3>
                   <p className="text-muted-foreground">
-                    <strong>March 15, 2026:</strong> Coaches draft teams. You'll be notified of your child's team and coach by March 20th via email.
+                    <strong>{fullDate(SEASON_2027.practicesBegin)}:</strong> Practices begin. Your coach will contact you with practice schedule and team details. Meet your teammates and get ready for the season!
                   </p>
                 </div>
               </div>
 
               <div className="flex gap-6">
                 <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xl">4</div>
-                <div className="flex-1 pb-8 border-l-2 border-border pl-6 ml-6">
-                  <h3 className="text-xl font-bold mb-2">First Team Practice</h3>
-                  <p className="text-muted-foreground">
-                    Late March: Your coach will contact you with practice schedule and team details. Meet your teammates and get ready for the season!
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-6">
-                <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xl">5</div>
                 <div className="flex-1 pl-6 ml-6">
                   <h3 className="text-xl font-bold mb-2">Opening Day & Season</h3>
                   <p className="text-muted-foreground">
-                    <strong>April 2026:</strong> League opens with ceremonies and first games. Season runs through June/July depending on division.
+                    <strong>{fullDate(SEASON_2027.openingDay)}:</strong> Opening Day parade and first games. Season runs through June/July depending on division.
                   </p>
                 </div>
               </div>

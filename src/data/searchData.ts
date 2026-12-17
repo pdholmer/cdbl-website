@@ -115,7 +115,7 @@ export const commonTopics: CommonTopic[] = [
 export const faqs: FAQ[] = [
   {
     question: "When does registration open?",
-    answer: "Registration typically opens in January for the spring season.",
+    answer: "2027 In-House registration runs December 21, 2026 to March 6, 2027.",
     link: "/registration"
   },
   {
@@ -161,7 +161,7 @@ export const faqs: FAQ[] = [
   },
   {
     question: "When are travel team tryouts?",
-    answer: "Travel team tryouts are held March 8-9, 2026, with callback sessions on March 9. Team announcements will be made on March 10.",
+    answer: "Travel tryouts are July 13–20, 2027. Tryout registration opens June 1, 2027.",
     link: "/travel#tryouts"
   },
   {

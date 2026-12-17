@@ -67,7 +67,7 @@ export const contentIndex: ContentItem[] = [
 
   // Registration page
   {
-    title: "Register for 2026 Season",
+    title: "Register for 2027 Season",
     path: "/registration",
     content: "Register Registration 2026 Season SportsConnect Early Registration December 1 2025 Regular Registration January 15 2026 Late Registration March 1 2026 Season Starts April 2026 Registration Fees T-Ball $75 Pinto $95 $115 Pony $135 Colt $155 Official CDBL jersey team hat 12-16 game season professional coaching tournament opportunities In-House vs Travel Baseball comparison In-House League recreational local fields no tryouts all players accepted Travel Baseball competitive tryouts required regional tournaments weekend trips 50+ games March August $600 per season tournament fees advanced competition elite players experienced players Travel right for my child multiple seasons strong fundamental skills passionate about baseball weekend tournaments practice schedules travel expenses scholarships financial assistance sibling discounts family caps refund policy equipment volunteer commitments evaluations draft",
     category: "Registration",

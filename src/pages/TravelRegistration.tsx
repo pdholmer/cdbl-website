@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { SEASON_2027, SPORTSCONNECT_PORTAL_URL, fullDate, travelTryoutDates, travelTryoutLine, travelTryoutRegistrationIsOpen } from "@/config/season2027";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { Calendar, MapPin, FileText, ChevronRight } from "lucide-react";
@@ -6,6 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 const TravelRegistration = () => {
+  const tryoutsOpen = travelTryoutRegistrationIsOpen();
   return (
     <div className="min-h-screen">
       <Header />
@@ -82,11 +84,7 @@ const TravelRegistration = () => {
             <div className="space-y-6">
               <Card className="border-2 border-primary/30 bg-gradient-to-br from-primary/5 to-accent/5">
                 <CardHeader>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 mb-2 rounded-full bg-green-500/15 border border-green-500/30 text-green-700 text-xs font-semibold uppercase tracking-wide w-fit">
-                    <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-                    Registration Open Now
-                  </div>
-                  <CardTitle className="text-2xl">2027 Season Tryouts (held July 2026)</CardTitle>
+                  <CardTitle className="text-2xl">2027 Travel Tryouts: {travelTryoutDates}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex items-start gap-4">
@@ -95,17 +93,21 @@ const TravelRegistration = () => {
                     </div>
                     <div>
                       <p className="text-lg font-semibold mb-1">
-                        Registration is now open for 2027 Travel Tryouts and Travel Coaches.
+                        {tryoutsOpen
+                          ? "Tryout registration is open on SportsConnect."
+                          : `Tryout registration opens ${fullDate(SEASON_2027.travelTryoutRegistrationOpens)}.`}
                       </p>
                       <p className="text-muted-foreground mb-4">
-                        Tryouts will take place in July 2026. Specific dates will be announced soon — register now to secure your spot.
+                        Tryouts run {travelTryoutDates}. Registration is on SportsConnect, the league's registration site.
                       </p>
                       <div className="flex flex-col sm:flex-row gap-3">
-                        <Button asChild className="font-semibold">
-                          <a href="https://registration-setup.bluesombrero.com/registration-admin/84830/programs" target="_blank" rel="noopener noreferrer">Register for Tryouts</a>
-                        </Button>
+                        {tryoutsOpen && (
+                          <Button asChild className="font-semibold">
+                            <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer">Register for Tryouts</a>
+                          </Button>
+                        )}
                         <Button variant="outline" asChild className="font-semibold">
-                          <a href="https://registration-setup.bluesombrero.com/registration-admin/84830/programs" target="_blank" rel="noopener noreferrer">Travel Coach Registration</a>
+                          <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer">Travel Coach Registration</a>
                         </Button>
                       </div>
                     </div>
@@ -212,14 +214,16 @@ const TravelRegistration = () => {
           <div className="container text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Join the Rockets?</h2>
             <p className="text-xl mb-8 max-w-2xl mx-auto">
-              Registration for 2027 Travel Tryouts and Travel Coaches is open now. Tryouts are held in July 2026.
+              {travelTryoutLine}
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button variant="default" size="lg" asChild className="bg-white text-primary hover:bg-white/90 shadow-lg font-semibold">
-                <a href="https://registration-setup.bluesombrero.com/registration-admin/84830/programs" target="_blank" rel="noopener noreferrer">Register for Tryouts</a>
-              </Button>
+              {tryoutsOpen && (
+                <Button variant="default" size="lg" asChild className="bg-white text-primary hover:bg-white/90 shadow-lg font-semibold">
+                  <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer">Register for Tryouts</a>
+                </Button>
+              )}
               <Button variant="outline" size="lg" asChild className="border-white text-white hover:bg-white/10">
-                <a href="https://registration-setup.bluesombrero.com/registration-admin/84830/programs" target="_blank" rel="noopener noreferrer">Travel Coach Registration</a>
+                <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer">Travel Coach Registration</a>
               </Button>
             </div>
           </div>

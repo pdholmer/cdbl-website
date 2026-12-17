@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { SPORTSCONNECT_PORTAL_URL, travelTryoutLine } from "@/config/season2027";
 import { Link } from "react-router-dom";
 import { Rocket, Trophy, Target, Calendar, TrendingUp, Award, ChevronRight, FileText, MapPin } from "lucide-react";
 import Header from "@/components/Header";
@@ -15,19 +16,16 @@ const Travel = () => {
       }}>
           <div className="container relative z-10">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 mb-4 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 text-xs sm:text-sm font-semibold uppercase tracking-wide">
-                <span className="h-2 w-2 rounded-full bg-green-400 animate-pulse" />
-                2027 Registration Open
-              </div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight">CDBL Rockets</h1>
               <p className="text-base sm:text-lg md:text-xl mb-1 leading-relaxed opacity-95">Elite travel baseball building the pipeline to Burlington Central High School and beyond.</p>
-              <p className="text-base sm:text-lg md:text-xl mb-6 md:mb-8 leading-relaxed opacity-80 italic">Tryouts required. Ages 8–14.</p>
+              <p className="text-base sm:text-lg md:text-xl mb-3 leading-relaxed opacity-80 italic">Tryouts required. Ages 8–14.</p>
+              <p className="text-base sm:text-lg mb-6 md:mb-8 font-semibold leading-relaxed">{travelTryoutLine}</p>
               <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
                 <Button variant="default" size="lg" asChild className="bg-white text-primary hover:bg-white/90 shadow-lg font-semibold">
-                  <a href="https://registration-setup.bluesombrero.com/registration-admin/84830/programs" target="_blank" rel="noopener noreferrer">Register for 2027 Tryouts</a>
+                  <Link to="/travel/registration">Tryout info</Link>
                 </Button>
                 <Button variant="outline" size="lg" asChild className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-primary font-semibold">
-                  <a href="https://registration-setup.bluesombrero.com/registration-admin/84830/programs" target="_blank" rel="noopener noreferrer">Travel Coach Registration</a>
+                  <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer">Travel Coach Registration</a>
                 </Button>
               </div>
             </div>
@@ -158,15 +156,16 @@ const Travel = () => {
         <section className="py-16 bg-primary text-primary-foreground">
           <div className="container text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">Launch Your Baseball Career</h2>
-            <p className="text-xl mb-8 max-w-2xl mx-auto">
+            <p className="text-xl mb-4 max-w-2xl mx-auto">
               Join the CDBL Rockets and take your game to the next level. Future stars start here.
             </p>
+            <p className="text-lg font-semibold mb-8 max-w-2xl mx-auto">{travelTryoutLine}</p>
             <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
               <Button variant="default" size="lg" asChild className="bg-white text-primary hover:bg-white/90 shadow-lg font-semibold">
-                <a href="https://registration-setup.bluesombrero.com/registration-admin/84830/programs" target="_blank" rel="noopener noreferrer">Register for 2027 Tryouts</a>
+                <Link to="/travel/registration">Tryout info</Link>
               </Button>
               <Button variant="outline" size="lg" asChild className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-primary font-semibold">
-                <a href="https://registration-setup.bluesombrero.com/registration-admin/84830/programs" target="_blank" rel="noopener noreferrer">Travel Coach Registration</a>
+                <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer">Travel Coach Registration</a>
               </Button>
             </div>
           </div>

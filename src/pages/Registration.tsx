@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { SEASON_2027, SPORTSCONNECT_PORTAL_URL, fullDate, inHouseRegistrationMessage, inHouseRegistrationRange, inHouseRegistrationState, travelTryoutDates } from "@/config/season2027";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Calendar, DollarSign, Users, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -10,7 +11,7 @@ import { useFAQs } from "@/hooks/useFAQs";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const Registration = () => {
-  const { inHouseProgram, inHouseDivisions, isLoading: programsLoading } = usePrograms();
+  const { inHouseDivisions, isLoading: programsLoading } = usePrograms();
   const { travelProgram } = useAllPrograms();
   const { faqs, isLoading: faqsLoading } = useFAQs();
 
@@ -19,6 +20,8 @@ const Registration = () => {
   const showTravelBanner = Boolean(tryoutUrl || coachUrl);
 
   const isLoading = programsLoading || faqsLoading;
+  const registrationState = inHouseRegistrationState();
+  const registrationMessage = inHouseRegistrationMessage();
 
   return (
     <div className="min-h-screen">
@@ -30,11 +33,16 @@ const Registration = () => {
           style={{ background: 'var(--gradient-hero)' }}
         >
           <div className="container">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">2026 Registration is Closed</h1>
+            <h1 className="text-4xl md:text-6xl font-bold mb-6">{registrationMessage}</h1>
             <p className="text-xl max-w-2xl mb-8">
-              The 2026 season is underway! Explore our schedule, find your team, or get involved as a volunteer.
+              2027 In-House registration runs {inHouseRegistrationRange} on SportsConnect.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
+              {registrationState === "open" && (
+                <Button size="lg" asChild className="bg-white text-primary hover:bg-white/90 font-semibold">
+                  <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer">Register on SportsConnect</a>
+                </Button>
+              )}
               <Button size="lg" asChild className="bg-white text-primary hover:bg-white/90 font-semibold">
                 <Link to="/schedule">View Schedule <ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
@@ -61,7 +69,7 @@ const Registration = () => {
                       2027 Travel Tryouts & Travel Coach Registration
                     </h2>
                     <p className="text-sm md:text-base opacity-90 mt-1">
-                      Sign up today for the CDBL Rockets 2027 season. Tryouts held July 2026.
+                      Sign up for the CDBL Rockets 2027 season. Tryouts are {travelTryoutDates}.
                     </p>
                   </div>
                 </div>
@@ -114,13 +122,13 @@ const Registration = () => {
                   </CardHeader>
                   <CardContent>
                     <ul className="space-y-2 text-muted-foreground">
-                      {inHouseProgram?.season_start && (
-                        <li><strong>Season Started:</strong> {new Date(inHouseProgram.season_start).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</li>
-                      )}
-                      {inHouseProgram?.season_end && (
-                        <li><strong>Season Ends:</strong> {new Date(inHouseProgram.season_end).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</li>
-                      )}
-                      <li><strong>Status:</strong> Season in progress</li>
+                      <li><strong>In-House registration opens:</strong> {fullDate(SEASON_2027.inHouseRegistrationOpens)}</li>
+                      <li><strong>In-House registration closes:</strong> {fullDate(SEASON_2027.inHouseRegistrationCloses)}</li>
+                      <li><strong>In-House Draft Day:</strong> {fullDate(SEASON_2027.draftDay)}</li>
+                      <li><strong>In-House practices begin:</strong> {fullDate(SEASON_2027.practicesBegin)}</li>
+                      <li><strong>Opening Day parade and first games:</strong> {fullDate(SEASON_2027.openingDay)}</li>
+                      <li><strong>Travel tryout registration opens:</strong> {fullDate(SEASON_2027.travelTryoutRegistrationOpens)}</li>
+                      <li><strong>2027 Travel tryouts:</strong> {travelTryoutDates}</li>
                     </ul>
                   </CardContent>
                 </Card>
@@ -128,9 +136,10 @@ const Registration = () => {
                 <Card>
                   <CardHeader>
                     <DollarSign className="h-8 w-8 text-primary mb-2" />
-                    <CardTitle>Registration Fees</CardTitle>
+                    <CardTitle>2026 fees</CardTitle>
                   </CardHeader>
                   <CardContent>
+                    <p className="mb-3 text-sm text-muted-foreground">(2027 fees are shown in SportsConnect when you register)</p>
                     <ul className="space-y-2 text-muted-foreground">
                       {inHouseDivisions?.map((division) => (
                         <li key={division.id}>
@@ -150,8 +159,6 @@ const Registration = () => {
                     <ul className="space-y-2 text-muted-foreground">
                       <li>• Official CDBL jersey</li>
                       <li>• MLB team hat</li>
-                      <li>• 12-16 game season</li>
-                      <li>• Professional coaching</li>
                       <li>• End-of-season tournament</li>
                     </ul>
                   </CardContent>
@@ -187,7 +194,7 @@ const Registration = () => {
                   <tr className="border-b bg-muted/30">
                     <td className="p-4 font-semibold">Registration Fee</td>
                     <td className="p-4">$195-$335 per season</td>
-                    <td className="p-4">~$600/season + tournaments</td>
+                    <td className="p-4">See Travel registration for fees</td>
                   </tr>
                   <tr className="border-b">
                     <td className="p-4 font-semibold">Time Commitment</td>
@@ -207,7 +214,7 @@ const Registration = () => {
                   <tr className="border-b bg-muted/30">
                     <td className="p-4 font-semibold">Tryouts</td>
                     <td className="p-4">No tryouts - all players accepted</td>
-                    <td className="p-4">Tryouts required (July 2026)</td>
+                    <td className="p-4">Tryouts required ({travelTryoutDates})</td>
                   </tr>
                   <tr className="border-b">
                     <td className="p-4 font-semibold">Competition Level</td>
@@ -349,7 +356,7 @@ const Registration = () => {
           <div className="container max-w-3xl text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Stay Connected</h2>
             <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-              Registration for the 2026 season has closed. Here's how to stay involved with CDBL.
+              {registrationMessage.replace(/\.$/, "")}. Here's how to stay involved with CDBL.
             </p>
             <div className="grid sm:grid-cols-3 gap-4">
               <Card className="hover:shadow-md transition-shadow">

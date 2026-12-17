@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { SEASON_2027, monthDay, shortDate } from "@/config/season2027";
 import { useState, useMemo, useEffect } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -41,7 +42,6 @@ const Schedule = () => {
   const [activeTab, setActiveTab] = useState("all");
   const [viewMode, setViewMode] = useState<"calendar" | "list">("list");
   const [teamModalOpen, setTeamModalOpen] = useState(false);
-  const [showPast, setShowPast] = useState(false);
 
   // Dynamic events from database + static
   const { events: allEvents, isLoading: eventsLoading } = useScheduleEvents();
@@ -95,13 +95,11 @@ const Schedule = () => {
     const today = startOfToday();
     let events = allEvents;
     
-    // Default: show upcoming only unless showPast is toggled
-    if (!showPast) {
-      events = events.filter(event => {
-        const eventDate = parseISO(event.date);
-        return isAfter(eventDate, today) || eventDate.toDateString() === today.toDateString();
-      });
-    }
+    // Only events dated today or later are shown.
+    events = events.filter(event => {
+      const eventDate = parseISO(event.date);
+      return isAfter(eventDate, today) || eventDate.toDateString() === today.toDateString();
+    });
     
     // Filter by category tab
     if (activeTab !== "all") {
@@ -154,7 +152,7 @@ const Schedule = () => {
     
     // Sort by date
     return events.sort((a, b) => parseISO(a.date).getTime() - parseISO(b.date).getTime());
-  }, [allEvents, activeTab, programFilter, divisionFilter, teamFilter, locationFilter, showPast]);
+  }, [allEvents, activeTab, programFilter, divisionFilter, teamFilter, locationFilter]);
 
   const handleEventClick = (event: CalendarEvent) => {
     setSelectedEvent(event);
@@ -299,10 +297,12 @@ const Schedule = () => {
         </section>
 
         {/* Featured Upcoming Section */}
-        <FeaturedEventsCarousel 
-          events={upcomingEvents}
-          onEventClick={handleEventClick}
-        />
+        {upcomingEvents.length > 0 && (
+          <FeaturedEventsCarousel 
+            events={upcomingEvents}
+            onEventClick={handleEventClick}
+          />
+        )}
 
         {/* Interactive Schedule Section */}
         <section id="schedule-section" className="py-12 md:py-16 bg-background" tabIndex={-1}>
@@ -341,16 +341,6 @@ const Schedule = () => {
                 onClearFilters={handleClearAllFilters}
                 activeFilterText={activeFilterText}
               />
-              <div className="mt-4 flex items-center gap-2">
-                <Button
-                  variant={showPast ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setShowPast(!showPast)}
-                >
-                  <History className="mr-2 h-4 w-4" />
-                  {showPast ? "Showing All Events" : "Show Past Events"}
-                </Button>
-              </div>
             </div>
             
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
@@ -375,15 +365,14 @@ const Schedule = () => {
                             <h3 className="text-xl font-semibold mb-2">
                               {hasActiveFilters 
                                 ? "No events match your filters"
-                                : "No upcoming events scheduled"
+                                : `The 2027 schedule will be posted after the ${monthDay(SEASON_2027.draftDay)} draft.`
                               }
                             </h3>
-                            <p className="text-muted-foreground mb-4">
-                              {hasActiveFilters
-                                ? "Try adjusting your league, team, or event type filters"
-                                : "Check back soon for the latest schedule updates"
-                              }
-                            </p>
+                            {hasActiveFilters && (
+                              <p className="text-muted-foreground mb-4">
+                                Try adjusting your league, team, or event type filters
+                              </p>
+                            )}
                             {hasActiveFilters && (
                               <Button variant="outline" onClick={handleClearAllFilters}>
                                 Clear All Filters
@@ -405,62 +394,17 @@ const Schedule = () => {
           </div>
         </section>
 
-        {/* League Stats Summary */}
-        <section className="py-12 md:py-16 bg-muted/30">
-          <div className="container mx-auto px-4">
-            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-8 md:mb-12 text-center">League Activity</h2>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 max-w-4xl mx-auto">
-              <Card className="text-center hover:shadow-lg transition-all duration-300 hover:scale-105">
-                <CardContent className="p-6">
-                  <div className="inline-flex p-3 rounded-full bg-event-game/10 mb-3 animate-pulse">
-                    <Trophy className="h-8 w-8 text-event-game" />
-                  </div>
-                  <p className="text-3xl md:text-4xl font-heading font-bold mb-1">
-                    {allEvents.filter(e => e.category === 'game').length}
-                  </p>
-                  <p className="text-sm md:text-base text-muted-foreground font-sans">Total Games</p>
-                </CardContent>
-              </Card>
-              <Card className="text-center hover:shadow-lg transition-all duration-300 hover:scale-105">
-                <CardContent className="p-6">
-                  <div className="inline-flex p-3 rounded-full bg-event-practice/10 mb-3 animate-pulse" style={{ animationDelay: '0.2s' }}>
-                    <Users className="h-8 w-8 text-event-practice" />
-                  </div>
-                  <p className="text-3xl md:text-4xl font-heading font-bold mb-1">
-                    {allEvents.filter(e => e.category === 'practice').length}
-                  </p>
-                  <p className="text-sm md:text-base text-muted-foreground font-sans">Practice Sessions</p>
-                </CardContent>
-              </Card>
-              <Card className="text-center hover:shadow-lg transition-all duration-300 hover:scale-105">
-                <CardContent className="p-6">
-                  <div className="inline-flex p-3 rounded-full bg-event-gold/10 mb-3 animate-pulse" style={{ animationDelay: '0.4s' }}>
-                    <Calendar className="h-8 w-8 text-event-gold" />
-                  </div>
-                  <p className="text-3xl md:text-4xl font-heading font-bold mb-1">
-                    {allEvents.filter(e => e.category === 'event').length}
-                  </p>
-                  <p className="text-sm md:text-base text-muted-foreground font-sans">League Events</p>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </section>
-
         {/* Important Dates Section */}
         <section className="py-12 md:py-16 bg-background">
           <div className="container mx-auto px-4">
-            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-8 md:mb-12 text-center">Important Dates - 2026 Season</h2>
+            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-8 md:mb-12 text-center">Important Dates - 2027 Season</h2>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 max-w-6xl mx-auto">
               {[
                 
-                { date: "Mar 8-9, 2026", title: "Player Evaluations", desc: "Skill assessments for team placement" },
-                { date: "Mar 15, 2026", title: "Draft Day", desc: "Team rosters finalized" },
-                { date: "Apr 12, 2026", title: "Opening Day", desc: "Season kicks off with ceremony" },
-                { date: "Jun 20, 2026", title: "All-Star Game", desc: "Annual all-star showcase" },
-                { date: "Jul 18, 2026", title: "Championship Day", desc: "Season finale tournaments" }
+                { date: shortDate(SEASON_2027.draftDay), title: "Draft Day", desc: "In-House teams are drafted" },
+                { date: shortDate(SEASON_2027.practicesBegin), title: "Practices begin", desc: "In-House practices start" },
+                { date: shortDate(SEASON_2027.openingDay), title: "Opening Day", desc: "Parade and first games" }
               ].map((item, idx) => (
                 <Card key={idx} className="hover:shadow-lg transition-all duration-300 hover:scale-105">
                   <CardContent className="p-6 text-center">
