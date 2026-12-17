@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Users, Calendar, MapPin, Mail } from "lucide-react";
 
 const actions = [
-  { label: "Teams", icon: Users, href: "/teams" },
+  { label: "Teams", icon: Users, href: "/in-house/teams" },
   { label: "Schedule", icon: Calendar, href: "/schedule" },
   { label: "Fields", icon: MapPin, href: "/fields" },
   { label: "Contact", icon: Mail, href: "/contact" },

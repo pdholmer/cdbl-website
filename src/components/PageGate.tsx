@@ -43,7 +43,7 @@ export const PageGate = ({ slug, children }: PageGateProps) => {
                 <Link to="/schedule"><Calendar className="mr-1 h-4 w-4" /> Schedule</Link>
               </Button>
               <Button variant="outline" size="sm" asChild>
-                <Link to="/teams"><Users className="mr-1 h-4 w-4" /> Teams</Link>
+                <Link to="/in-house/teams"><Users className="mr-1 h-4 w-4" /> Teams</Link>
               </Button>
               <Button variant="outline" size="sm" asChild>
                 <Link to="/volunteer"><Heart className="mr-1 h-4 w-4" /> Volunteer</Link>

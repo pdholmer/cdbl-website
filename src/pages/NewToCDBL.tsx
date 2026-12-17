@@ -342,7 +342,7 @@ const NewToCDBL = () => {
                 asChild
                 className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-carolina hover:border-white font-semibold"
               >
-                <Link to="/teams">View Programs</Link>
+                <Link to="/in-house">View Programs</Link>
               </Button>
             </div>
           </div>

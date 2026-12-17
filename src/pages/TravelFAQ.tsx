@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { SEASON_2027, fullDate } from "@/config/season2027";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
@@ -92,7 +93,7 @@ const TravelFAQ = () => {
                     <strong>Direct Costs:</strong>
                   </p>
                   <ul className="text-muted-foreground space-y-1 ml-4 mb-3">
-                    <li>• Registration fee: ~$600</li>
+                    <li>• Registration fee: Fees are posted when tryout registration opens {fullDate(SEASON_2027.travelTryoutRegistrationOpens)}.</li>
                     <li>• Tournament entry fees: $1,500-$2,500 (paid to team)</li>
                     <li>• Uniforms and team gear: $200-$400</li>
                   </ul>

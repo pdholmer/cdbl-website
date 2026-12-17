@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { SEASON_2027, monthDay, shortDate } from "@/config/season2027";
+import { SEASON_2027, schedulePendingMessage, shortDate } from "@/config/season2027";
 import { useState, useMemo, useEffect } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -365,7 +365,7 @@ const Schedule = () => {
                             <h3 className="text-xl font-semibold mb-2">
                               {hasActiveFilters 
                                 ? "No events match your filters"
-                                : `The 2027 schedule will be posted after the ${monthDay(SEASON_2027.draftDay)} draft.`
+                                : schedulePendingMessage
                               }
                             </h3>
                             {hasActiveFilters && (

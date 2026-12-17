@@ -50,7 +50,7 @@ export const contentIndex: ContentItem[] = [
   // Teams page - In-House
   {
     title: "Teams & Rosters - In-House League",
-    path: "/teams",
+    path: "/in-house/teams",
     content: "Teams Rosters In-House League T-Ball Division Ages 4-6 Pinto Division Ages 7-8 Coach Pitch Division Ages 9-10 Player Pitch Mustang Pony Division Ages 11-12 Colt Division Ages 13-14 recreational teams balanced competitive play 2026 season underway",
     category: "Teams",
     priority: 95,
@@ -59,7 +59,7 @@ export const contentIndex: ContentItem[] = [
   // Teams page - Travel
   {
     title: "CDBL Rockets Travel Program",
-    path: "/teams",
+    path: "/travel",
     content: "CDBL Rockets Travel Program competitive travel teams tournaments region tryouts annually 8U Rockets 10U Rockets 12U Rockets 14U Rockets Regional Champions State Qualifier State Tournament Travel Tryout Information Saturday March 8 2026 Sunday March 9 2026 callback sessions what to bring baseball glove bat helmet cleats athletic cup water bottle Travel Registration Tryouts Born 2018 2019 2016 2017 2014 2015 2012 2013 Head Coach Mike Johnson Dave Martinez Tom Anderson Steve Roberts",
     category: "Teams",
     priority: 95,

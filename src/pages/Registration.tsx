@@ -47,7 +47,7 @@ const Registration = () => {
                 <Link to="/schedule">View Schedule <ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
               <Button size="lg" variant="outline" asChild className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-primary font-semibold">
-                <Link to="/teams">View Teams</Link>
+                <Link to="/in-house/teams">View Teams</Link>
               </Button>
               <Button size="lg" variant="outline" asChild className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-primary font-semibold">
                 <Link to="/volunteer">Volunteer</Link>
@@ -375,7 +375,7 @@ const Registration = () => {
                   <h3 className="font-bold mb-2">Find Your Team</h3>
                   <p className="text-sm text-muted-foreground mb-4">See team rosters and divisions</p>
                   <Button variant="outline" asChild className="w-full">
-                    <Link to="/teams">View Teams <ArrowRight className="ml-1 h-4 w-4" /></Link>
+                    <Link to="/in-house/teams">View Teams <ArrowRight className="ml-1 h-4 w-4" /></Link>
                   </Button>
                 </CardContent>
               </Card>

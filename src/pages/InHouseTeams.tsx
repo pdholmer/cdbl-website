@@ -1,4 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { inHouseRegistrationRangeShort, teamsPendingMessage } from "@/config/season2027";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
@@ -24,9 +25,9 @@ const InHouseTeams = () => {
         <section className="py-16 bg-background">
           <div className="container">
             <div className="mb-12 p-6 bg-muted/40 rounded-lg border border-border max-w-4xl mx-auto">
-              <h3 className="text-xl font-bold mb-2 text-center">2026 Season Underway</h3>
+              <h3 className="text-xl font-bold mb-2 text-center">{teamsPendingMessage}</h3>
               <p className="text-center text-muted-foreground">
-                Registration for the 2026 season is closed. Registration for 2027 will open later this year — check back for dates.
+                2027 In-House registration runs {inHouseRegistrationRangeShort}.
               </p>
             </div>
 

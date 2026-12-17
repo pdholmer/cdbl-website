@@ -35,7 +35,7 @@ export const searchPages: SearchPage[] = [
   },
   {
     title: "Teams",
-    path: "/teams",
+    path: "/in-house/teams",
     description: "Find your team and roster information",
     keywords: ["roster", "players", "team list", "division"]
   },
@@ -104,7 +104,7 @@ export const searchPages: SearchPage[] = [
 export const commonTopics: CommonTopic[] = [
   { title: "Registration", path: "/registration", category: "Getting Started" },
   { title: "New to CDBL?", path: "/new-to-cdbl", category: "Getting Started" },
-  { title: "Find My Team", path: "/teams", category: "Season Info" },
+  { title: "Find My Team", path: "/in-house/teams", category: "Season Info" },
   { title: "Game Schedule", path: "/schedule", category: "Season Info" },
   { title: "Field Locations", path: "/fields", category: "Season Info" },
   { title: "League Rules", path: "/rules", category: "Information" },
@@ -121,7 +121,7 @@ export const faqs: FAQ[] = [
   {
     question: "How do I find my team?",
     answer: "Visit the Teams page to find your roster and division.",
-    link: "/teams"
+    link: "/in-house/teams"
   },
   {
     question: "Where are the fields located?",

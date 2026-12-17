@@ -69,3 +69,9 @@ export const travelTryoutRegistrationIsOpen = (today: string = todayISO()) =>
 
 /** "2027 tryouts: July 13–20, 2027. Tryout registration opens June 1, 2027." */
 export const travelTryoutLine = `2027 tryouts: ${travelTryoutDates}. Tryout registration opens ${fullDate(SEASON_2027.travelTryoutRegistrationOpens)}.`;
+
+/** "The 2027 schedule will be posted after the March 13 draft." */
+export const schedulePendingMessage = `The 2027 schedule will be posted after the ${monthDay(SEASON_2027.draftDay)} draft.`;
+
+/** "2027 teams are set after the March 13 draft." */
+export const teamsPendingMessage = `2027 teams are set after the ${monthDay(SEASON_2027.draftDay)} draft.`;

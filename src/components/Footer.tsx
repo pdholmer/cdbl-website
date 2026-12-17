@@ -7,7 +7,7 @@ const Footer = () => {
   return (
     <footer id="contact" className="bg-foreground text-background py-12">
       <div className="container">
-        <div className="grid md:grid-cols-5 gap-8 mb-8">
+        <div className="grid md:grid-cols-5 lg:grid-cols-[1fr_1fr_0.8fr_0.8fr_1.3fr] gap-8 mb-8">
           <div className="md:col-span-2">
             <img 
               src={cdblLogo} 
@@ -41,7 +41,7 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/teams" className="opacity-80 hover:opacity-100 transition-opacity">
+                <Link to="/in-house/teams" className="opacity-80 hover:opacity-100 transition-opacity">
                   Teams
                 </Link>
               </li>
@@ -104,7 +104,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h4 className="font-bold mb-4">Connect With Us</h4>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-2">
@@ -113,7 +113,7 @@ const Footer = () => {
               </li>
               <li className="flex items-start gap-2">
                 <Mail className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                <a href="mailto:Communications@cdbaseball.org" className="opacity-80 hover:opacity-100 transition-opacity">
+                <a href="mailto:Communications@cdbaseball.org" className="min-w-0 break-all opacity-80 hover:opacity-100 transition-opacity">
                   Communications@cdbaseball.org
                 </a>
               </li>
