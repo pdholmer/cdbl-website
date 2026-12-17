@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { AppShell } from "@/components/shell/AppShell";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -43,13 +42,9 @@ const Training = () => {
               <Card className="rounded-2xl shadow-md">
                 <CardContent className="p-6 text-center">
                   
-                  <h2 className="font-heading text-xl font-semibold mb-2">Sign in to start training</h2>
-                  <p className="text-muted-foreground mb-5">
-                    The Situations Trainer is for CDBL players, families and coaches. Sign in with your league account to get in.
+                  <p className="text-muted-foreground">
+                    The Situations Trainer is not open to the public yet.
                   </p>
-                  <Button asChild size="lg" className="w-full sm:w-auto min-h-12">
-                    <Link to="/login">Sign In</Link>
-                  </Button>
                 </CardContent>
               </Card>
             ) : !canView ? (

@@ -63,7 +63,6 @@ const useAuthState = () => {
 const pillClass =
   "inline-flex h-11 min-h-[44px] items-center justify-center rounded-full px-4 text-sm font-semibold transition-colors";
 
-const floodPill = `${pillClass} bg-primary text-primary-foreground hover:bg-primary/90`;
 const quietPill = `${pillClass} border border-border bg-background text-foreground hover:bg-muted`;
 
 interface UserMenuProps {
@@ -97,30 +96,9 @@ const UserMenu = ({ onMenuAction, variant = "desktop" }: UserMenuProps) => {
     }
   };
 
-  if (isLoading) {
-    return <div className="h-11 w-24 animate-pulse rounded-full bg-muted" />;
-  }
-
-  // Not logged in
-  if (!user) {
-    if (variant === "mobile") {
-      return (
-        <Link
-          to="/login"
-          onClick={onMenuAction}
-          className="flex min-h-[44px] items-center px-3 py-3 text-base font-medium text-foreground hover:text-primary transition-colors rounded-md hover:bg-muted"
-        >
-          <span>Sign In</span>
-        </Link>
-      );
-    }
-
-    return (
-      <Link to="/login" className={floodPill}>
-        Sign in
-      </Link>
-    );
-  }
+  // Public sign-up is closed: signed-out visitors see nothing here.
+  // Staff reach sign-in by typing /login.
+  if (isLoading || !user) return null;
 
   // Logged in - Mobile variant (MENU sheet)
   if (variant === "mobile") {
@@ -206,25 +184,6 @@ const UserMenu = ({ onMenuAction, variant = "desktop" }: UserMenuProps) => {
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
-  );
-};
-
-/**
- * Small "Sign in" link for the white header bar on phones and tablets, so the
- * sign-in door is visible without opening MENU. Renders nothing when signed in.
- */
-export const SignInInline = () => {
-  const { user, isLoading } = useAuthState();
-
-  if (isLoading || user) return null;
-
-  return (
-    <Link
-      to="/login"
-      className="lg:hidden inline-flex min-h-[44px] items-center px-2 text-sm font-semibold text-primary hover:underline"
-    >
-      Sign in
-    </Link>
   );
 };
 

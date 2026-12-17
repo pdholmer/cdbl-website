@@ -6,15 +6,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-const TITLES: Record<string, string> = { signin: "Sign in", signup: "Create account", forgot: "Reset password", "forgot-sent": "Check your email", "signup-sent": "Check your email", unconfirmed: "Confirm your email" };
+const TITLES: Record<string, string> = { signin: "Sign in", forgot: "Reset password", "forgot-sent": "Check your email", unconfirmed: "Confirm your email" };
 import { toast } from "sonner";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { resolveLanding } from "@/lib/landing";
 import { AuthShell } from "@/components/AuthShell";
 import { PasswordInput } from "@/components/PasswordInput";
-import { MIN_PASSWORD_LENGTH, passwordProblem } from "@/lib/password";
 
-type Mode = "signin" | "signup" | "forgot" | "forgot-sent" | "signup-sent" | "unconfirmed";
+type Mode = "signin" | "forgot" | "forgot-sent" | "unconfirmed";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -24,10 +23,9 @@ const Login = () => {
   const rawNext = params.get("next");
   const next = rawNext && rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : null;
 
-  const [mode, setMode] = useState<Mode>(params.get("mode") === "signup" ? "signup" : "signin");
+  const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState("");
   const [busy, setBusy] = useState(false);
   const [routeError, setRouteError] = useState(false);
 
@@ -105,24 +103,6 @@ const Login = () => {
     toast.success("Confirmation email sent. Check your inbox.");
   };
 
-  const handleSignUp = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const a = cleanEmail();
-    if (!emailRegex.test(a)) return fail("Please enter a valid email address.");
-    const problem = passwordProblem(password, confirm);
-    if (problem) return fail(problem);
-    setBusy(true);
-    const { data, error } = await supabase.auth.signUp({
-      email: a,
-      password,
-      options: { emailRedirectTo: `${window.location.origin}/login` },
-    });
-    setBusy(false);
-    if (error) return fail(error.message);
-    if (!data.session) setMode("signup-sent");
-    // With a session, onAuthStateChange routes.
-  };
-
   const handleForgot = async (e: React.FormEvent) => {
     e.preventDefault();
     const a = cleanEmail();
@@ -138,7 +118,6 @@ const Login = () => {
 
   const switchTo = (m: Mode) => {
     setPassword("");
-    setConfirm("");
     setFormError(null);
     setMode(m);
   };
@@ -207,33 +186,6 @@ const Login = () => {
           </>
         )}
 
-        {mode === "signup" && (
-          <>
-            <CardHeader>
-              <CardTitle className="font-label text-xl">Create your account</CardTitle>
-              <CardDescription>Passwords need at least {MIN_PASSWORD_LENGTH} characters.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSignUp} className="space-y-4">
-                {emailField}
-                <div>
-                  <Label htmlFor="new-password">Password</Label>
-                  <PasswordInput id="new-password" autoComplete="new-password" value={password} onChange={(v) => { setPassword(v); setFormError(null); }} />
-                </div>
-                <div>
-                  <Label htmlFor="confirm-password">Confirm password</Label>
-                  <PasswordInput id="confirm-password" autoComplete="new-password" value={confirm} onChange={(v) => { setConfirm(v); setFormError(null); }} />
-                </div>
-                <Button type="submit" className="h-12 w-full" disabled={busy}>
-                  {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                  Create account
-                </Button>
-              </form>
-              <div className="mt-4">{backLink}</div>
-            </CardContent>
-          </>
-        )}
-
         {mode === "forgot" && (
           <>
             <CardHeader>
@@ -255,14 +207,12 @@ const Login = () => {
           </>
         )}
 
-        {(mode === "forgot-sent" || mode === "signup-sent") && (
+        {mode === "forgot-sent" && (
           <>
             <CardHeader>
               <CardTitle className="font-label text-xl">Check your email</CardTitle>
               <CardDescription>
-                {mode === "forgot-sent"
-                  ? "If there's an account for this address, a reset link is on its way to:"
-                  : "Check your email to confirm your account. We sent a link to:"}
+                If there's an account for this address, a reset link is on its way to:
               </CardDescription>
               <p className="mt-2 break-all font-label text-lg font-semibold">{cleanEmail()}</p>
             </CardHeader>
@@ -294,18 +244,6 @@ const Login = () => {
           </p>
         )}
       </Card>
-      {mode === "signin" && (
-        <p className="mt-6 text-center text-sm text-muted-foreground">
-          New to CDBL?{" "}
-          <button
-            type="button"
-            className="min-h-11 font-semibold text-primary underline-offset-4 hover:underline dark:text-foreground"
-            onClick={() => switchTo("signup")}
-          >
-            Create account
-          </button>
-        </p>
-      )}
     </AuthShell>
   );
 };

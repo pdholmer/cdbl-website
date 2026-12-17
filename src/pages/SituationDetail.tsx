@@ -138,17 +138,12 @@ const SituationDetail = () => {
     setActiveIndex(i);
   };
 
-  const gate = (title: string, body: string, cta?: boolean) => (
+  const gate = (title: string, body: string) => (
     <Card className="rounded-2xl shadow-md">
       <CardContent className="p-6 text-center">
         
         <h1 className="font-heading text-xl font-semibold mb-2">{title}</h1>
-        <p className="text-muted-foreground mb-5">{body}</p>
-        {cta && (
-          <Button asChild size="lg" className="w-full sm:w-auto min-h-12">
-            <Link to="/login">Sign In</Link>
-          </Button>
-        )}
+        <p className="text-muted-foreground">{body}</p>
       </CardContent>
     </Card>
   );
@@ -172,7 +167,11 @@ const SituationDetail = () => {
             </div>
           ) : !isAuthenticated ? (
             <div className="mt-4">
-              {gate("Sign in to start training", "The Situations Trainer is for CDBL players, families and coaches.", true)}
+              <Card className="rounded-2xl shadow-md">
+                <CardContent className="p-6 text-center">
+                  <p className="text-muted-foreground">The Situations Trainer is not open to the public yet.</p>
+                </CardContent>
+              </Card>
             </div>
           ) : !canView ? (
             <div className="mt-4">
