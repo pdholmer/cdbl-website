@@ -6,7 +6,7 @@
 export const SPORTSCONNECT_PORTAL_URL = "https://registration.bluesombrero.com/84830";
 
 export const SEASON_2027 = {
-  inHouseRegistrationOpens: "2026-12-21",
+  inHouseRegistrationOpens: "2027-01-01",
   inHouseRegistrationCloses: "2027-03-06",
   draftDay: "2027-03-13",
   practicesBegin: "2027-04-05",
@@ -22,11 +22,11 @@ const parts = (iso: string) => {
   return { y, m, d };
 };
 
-/** "December 21" */
+/** "January 1" */
 export const monthDay = (iso: string) => `${MONTHS[parts(iso).m - 1]} ${parts(iso).d}`;
-/** "December 21, 2026" */
+/** "January 1, 2027" */
 export const fullDate = (iso: string) => `${monthDay(iso)}, ${parts(iso).y}`;
-/** "Dec 21, 2026" */
+/** "Jan 1, 2027" */
 export const shortDate = (iso: string) => `${MONTHS[parts(iso).m - 1].slice(0, 3)} ${parts(iso).d}, ${parts(iso).y}`;
 
 /** Today's date on the visitor's device, as YYYY-MM-DD. */
@@ -50,9 +50,13 @@ export const inHouseRegistrationMessage = (today: string = todayISO()) => {
   return "2027 In-House registration is closed";
 };
 
-/** "December 21, 2026 to March 6, 2027" */
-export const inHouseRegistrationRange = `${fullDate(SEASON_2027.inHouseRegistrationOpens)} to ${fullDate(SEASON_2027.inHouseRegistrationCloses)}`;
-/** "December 21 to March 6" */
+/** "January 1 to March 6, 2027" (the year is said once when both dates share it) */
+export const inHouseRegistrationRange = `${
+  parts(SEASON_2027.inHouseRegistrationOpens).y === parts(SEASON_2027.inHouseRegistrationCloses).y
+    ? monthDay(SEASON_2027.inHouseRegistrationOpens)
+    : fullDate(SEASON_2027.inHouseRegistrationOpens)
+} to ${fullDate(SEASON_2027.inHouseRegistrationCloses)}`;
+/** "January 1 to March 6" */
 export const inHouseRegistrationRangeShort = `${monthDay(SEASON_2027.inHouseRegistrationOpens)} to ${monthDay(SEASON_2027.inHouseRegistrationCloses)}`;
 
 /** "July 13–20, 2027" */

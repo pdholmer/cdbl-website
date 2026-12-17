@@ -1,3 +1,4 @@
+import { inHouseRegistrationRange } from "@/config/season2027";
 import { searchSiteContent, getTopResults } from "@/utils/searchUtils";
 
 export interface SearchPage {
@@ -115,7 +116,7 @@ export const commonTopics: CommonTopic[] = [
 export const faqs: FAQ[] = [
   {
     question: "When does registration open?",
-    answer: "2027 In-House registration runs December 21, 2026 to March 6, 2027.",
+    answer: `2027 In-House registration runs ${inHouseRegistrationRange}.`,
     link: "/registration"
   },
   {
