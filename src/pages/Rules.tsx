@@ -29,6 +29,7 @@ const Rules = () => {
                 <TabsTrigger value="tball">T-Ball</TabsTrigger>
                 <TabsTrigger value="pinto">Pinto</TabsTrigger>
                 <TabsTrigger value="mustang">Mustang</TabsTrigger>
+                <TabsTrigger value="bronco">Bronco</TabsTrigger>
                 <TabsTrigger value="other">Other Rules</TabsTrigger>
                 <TabsTrigger value="tournament">Tournament</TabsTrigger>
               </TabsList>
@@ -547,6 +548,87 @@ const Rules = () => {
 
 
 
+              {/* Bronco Rules */}
+              <TabsContent value="bronco">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-3xl">Bronco Division Rules</CardTitle>
+                    <p className="text-muted-foreground">11 & 12 Year Olds</p>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <div>
+                      <h3 className="text-xl font-semibold mb-3">Game Length</h3>
+                      <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+                        <li>No new inning after 2 hours (1:45 if night game scheduled after)</li>
+                        <li>Time limit waived for Championship and 3rd place games</li>
+                        <li>Regulation games: 6 innings (complete after 4 innings, 3½ if home ahead)</li>
+                        <li>Complete ½ inning: three (3) outs or five (5) runs scored</li>
+                        <li>Max 5 runs per inning, except last inning (no maximum)</li>
+                        <li>All runs count on home runs that clear the fence</li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h3 className="text-xl font-semibold mb-3">Mercy Rules</h3>
+                      <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+                        <li>15 runs after 4 complete innings (3½ if home team ahead)</li>
+                        <li>12 runs after 5 complete innings (4½ if home team ahead)</li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h3 className="text-xl font-semibold mb-3">Field & Players</h3>
+                      <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+                        <li>Pitching rubber = 46 feet, Bases are 65 feet apart</li>
+                        <li>Defensive team: nine (9) players (minimum eight required)</li>
+                        <li>All players must play 2 innings in infield before end of 5th inning</li>
+                        <li>No player sits out more than one inning in a row</li>
+                        <li>Home team uses 3rd base dugout</li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h3 className="text-xl font-semibold mb-3">Pitching</h3>
+                      <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+                        <li>Maximum 6 innings per week, 3 innings per game</li>
+                        <li>Pitcher removed after 2 hit batters in inning or 3 in game</li>
+                        <li>One pitch in an inning = one inning pitched (one inning = no rest required)</li>
+                        <li>Two innings pitched = no pitching following day</li>
+                        <li>Three innings pitched = no pitching for 3 following days</li>
+                        <li>Pitcher once removed may not return as pitcher in same game</li>
+                        <li>2 visits per inning (pitcher must be removed on 2nd visit)</li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h3 className="text-xl font-semibold mb-3">Batting & Base Running</h3>
+                      <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+                        <li>Continuous batting order (all players)</li>
+                        <li>Bunting permitted (no fake bunt then swing - deemed out)</li>
+                        <li>Dropped third strike does NOT apply</li>
+                        <li>Infield fly rule will be called</li>
+                        <li>Base stealing allowed on any pitch</li>
+                        <li>NO STEALING OF HOME PLATE at any time (including on overthrows)</li>
+                        <li>Runner at 3rd can only score on batted ball or bases-loaded walk</li>
+                        <li>Base runner may not run until pitched ball crosses plate</li>
+                        <li>Play dead when ball is on the mound (5-foot radius of rubber)</li>
+                        <li>No head-first slides at advancing base (head-first dives back allowed)</li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h3 className="text-xl font-semibold mb-3">Equipment</h3>
+                      <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+                        <li>USSSA 1.15 or USA stamped bats, Max 2-3/4" barrel</li>
+                        <li>First bat offense: player out + both teams warned</li>
+                        <li>Second offense by either team: player ejected</li>
+                        <li>Courtesy runners: must use with 2 outs for catcher in following inning, may use for pitcher</li>
+                      </ul>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
               {/* Other Rules */}
               <TabsContent value="other">
                 <div className="space-y-6">
@@ -608,6 +690,18 @@ const Rules = () => {
 
 
 
+
+                          <AccordionItem value="bronco-derby">
+                            <AccordionTrigger>Bronco</AccordionTrigger>
+                            <AccordionContent>
+                              <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+                                <li>5 points = Home Run over fence</li>
+                                <li>2 points = Fence to outfield line</li>
+                                <li>1 point = Outfield line to infield grass edge</li>
+                                <li>0 points = Misses, fouls, or infield dirt</li>
+                              </ul>
+                            </AccordionContent>
+                          </AccordionItem>
 
                           <AccordionItem value="pony-derby">
                             <AccordionTrigger>Pony</AccordionTrigger>

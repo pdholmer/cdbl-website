@@ -84,14 +84,14 @@ const Travel = () => {
               <div>
                 <h3 className="text-xl font-bold mb-2">Coaching Staff</h3>
                 <p className="text-muted-foreground">
-                  Experienced coaches with high school and college playing backgrounds. Focus on advanced skill development and game strategy.
+                  Focus on advanced skill development and game strategy.
                 </p>
               </div>
 
               <div>
                 <h3 className="text-xl font-bold mb-2">High School Pipeline</h3>
                 <p className="text-muted-foreground">
-                  Direct pathway to Burlington Central High School varsity program. Many Rockets alumni are current team leaders.
+                  Direct pathway to Burlington Central High School varsity program.
                 </p>
               </div>
 

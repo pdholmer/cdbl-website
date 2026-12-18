@@ -98,7 +98,7 @@ const InHouseSchedule = () => {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Mustang (Ages 9-10)</CardTitle>
+                  <CardTitle>Mustang & Bronco (Ages 9-12)</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">

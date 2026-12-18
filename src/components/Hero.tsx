@@ -1,15 +1,15 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import heroSchedule from "@/assets/hero-schedule.jpg";
 import { SEASON_2027, inHouseRegistrationMessage, monthDay } from "@/config/season2027";
 
 /** One static homepage hero. The headline follows the registration dates in the shared dates file. */
 const Hero = () => {
   return (
     <section
-      className="relative min-h-[320px] sm:min-h-[360px] md:min-h-[420px] lg:min-h-[480px] py-16 md:py-24 text-primary-foreground overflow-hidden bg-cover bg-center sm:bg-center md:bg-[65%_center] flex items-center"
+      className="relative min-h-[320px] sm:min-h-[360px] md:min-h-[420px] lg:min-h-[480px] py-16 md:py-24 text-primary-foreground overflow-hidden flex items-center"
       style={{
-        backgroundImage: `linear-gradient(to right, hsla(215, 100%, 26%, 0.92) 0%, hsla(215, 100%, 26%, 0.55) 60%, hsla(201, 63%, 56%, 0.15) 100%), url('${heroSchedule}')`,
+        backgroundColor: "#003DA5",
+        backgroundImage: "repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 5px)",
       }}
     >
       <div className="container relative z-10">

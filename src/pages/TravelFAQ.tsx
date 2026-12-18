@@ -87,26 +87,15 @@ const TravelFAQ = () => {
                 <CardHeader>
                   <CardTitle>How much does travel baseball really cost?</CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground mb-3">
-                    <strong>Direct Costs:</strong>
+                <CardContent className="space-y-3 text-muted-foreground">
+                  <p>
+                    The registration fee is posted when tryout registration opens {fullDate(SEASON_2027.travelTryoutRegistrationOpens)}.
                   </p>
-                  <ul className="text-muted-foreground space-y-1 ml-4 mb-3">
-                    <li>• Registration fee: Fees are posted when tryout registration opens {fullDate(SEASON_2027.travelTryoutRegistrationOpens)}.</li>
-                    <li>• Tournament entry fees: $1,500-$2,500 (paid to team)</li>
-                    <li>• Uniforms and team gear: $200-$400</li>
-                  </ul>
-                  <p className="text-muted-foreground mb-3">
-                    <strong>Additional Costs:</strong>
+                  <p>
+                    Team costs, including tournament entries and uniforms, are set by each team and shared by the head coach before the season.
                   </p>
-                  <ul className="text-muted-foreground space-y-1 ml-4">
-                    <li>• Hotels: $100-$150 per night x 10-15 weekends = $1,500-$3,000</li>
-                    <li>• Gas/travel: ~$50-$100 per weekend = $500-$1,500</li>
-                    <li>• Meals: $50-$100 per weekend = $500-$1,500</li>
-                    <li>• Personal equipment (bats, gloves, etc.): $200-$500</li>
-                  </ul>
-                  <p className="text-muted-foreground mt-3">
-                    <strong>Total typical investment: $3,500-$5,000 per season</strong>
+                  <p>
+                    Families also pay for their own travel, hotels on overnight tournaments, meals and personal gear.
                   </p>
                 </CardContent>
               </Card>

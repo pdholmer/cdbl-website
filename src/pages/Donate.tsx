@@ -111,10 +111,7 @@ const Donate = () => {
                     </p>
                     <div className="space-y-2">
                       <p className="text-sm">
-                        ✓ 100% volunteer-run organization
-                      </p>
-                      <p className="text-sm">
-                        ✓ Serving 400+ players annually
+                        ✓ volunteer-run organization
                       </p>
                       <p className="text-sm">
                         ✓ Serving the community since 1987
@@ -219,7 +216,7 @@ const Donate = () => {
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <p className="text-muted-foreground text-sm">
-                      CDBL is proud to be a 100% volunteer-run organization. Our board members donate their time and expertise with zero compensation. Every dollar you donate goes directly toward improving the experience for our young athletes.
+                      CDBL is proud to be a volunteer-run organization. Our board members donate their time and expertise with zero compensation. Every dollar you donate goes directly toward improving the experience for our young athletes.
                     </p>
                     <ul className="space-y-2 text-sm">
                       <li className="flex items-start gap-2">
