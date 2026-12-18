@@ -84,10 +84,9 @@ const DivisionFinder = () => {
   };
 
   return (
-    <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+    <Card className="border border-border bg-muted/40">
       <CardHeader className="pb-4">
         <CardTitle className="flex items-center gap-2 text-xl">
-          <ChevronDown className="h-5 w-5 text-primary" />
           Find Your Division
         </CardTitle>
         <p className="text-sm text-muted-foreground">

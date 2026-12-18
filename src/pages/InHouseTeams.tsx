@@ -1,5 +1,4 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { inHouseRegistrationRangeShort, inHouseSeasonLine, inHouseWeeklyFor, teamsPendingMessage } from "@/config/season2027";
+import { inHouseRegistrationRangeShort, inHouseFeeFor, inHouseSeasonLine, inHouseWeeklyFor, teamsPendingMessage } from "@/config/season2027";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
@@ -32,7 +31,7 @@ const InHouseTeams = () => {
         {/* Registration Reminder */}
         <section className="py-16 bg-background">
           <div className="container">
-            <div className="mb-12 p-6 bg-muted/40 rounded-lg border border-border max-w-4xl mx-auto">
+            <div className="mb-12 p-6 bg-muted/40 rounded-card max-w-4xl mx-auto">
               <h3 className="text-xl font-bold mb-2 text-center">{teamsPendingMessage}</h3>
               <p className="text-center text-muted-foreground">
                 2027 In-House registration runs {inHouseRegistrationRangeShort}.
@@ -49,30 +48,27 @@ const InHouseTeams = () => {
               </Button>
             </div>
 
-            <p className="mb-8 max-w-3xl text-lg font-semibold">
+            <p className="mb-8 font-semibold">
               2027 season: {inHouseSeasonLine}
             </p>
 
+            {/* Same structure in every card: name, ages, fee, weekly load, one link. All neutral. */}
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {divisions.map((division) => (
-                <Card key={division.name}>
-                  <CardHeader>
-                    <CardTitle>{division.name} Division</CardTitle>
-                    <CardDescription>Ages {division.ages} • {division.format}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-3">
-                      <div>
-                        <p className="font-semibold text-sm text-muted-foreground">TIME COMMITMENT</p>
-                        <p className="text-sm">{inHouseWeeklyFor(division.name)} per week</p>
-                      </div>
-                      <p className="text-sm text-muted-foreground pt-2">{division.description}</p>
-                      <Button variant="link" asChild className="p-0 h-auto min-h-[44px] text-primary">
-                        <Link to="/in-house/rules">View Rules & Policies →</Link>
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
+                <article key={division.name} className="flex flex-col rounded-card border border-border bg-card p-6">
+                  <h3 className="font-display font-extrabold text-3xl leading-none tracking-[-0.01em]">{division.name} Division</h3>
+                  <p className="label-caps mt-2 text-muted-foreground">Ages {division.ages} • {division.format}</p>
+                  <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 items-baseline">
+                    <dt className="label-caps text-muted-foreground">2027 fee</dt>
+                    <dd className="label-caps !text-lg">{inHouseFeeFor(division.name)}</dd>
+                    <dt className="label-caps text-muted-foreground">Time commitment</dt>
+                    <dd className="text-sm">{inHouseWeeklyFor(division.name)} per week</dd>
+                  </dl>
+                  <p className="text-sm text-muted-foreground mt-4 mb-4">{division.description}</p>
+                  <Link to="/in-house/rules" className="mt-auto inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">
+                    View Rules & Policies →
+                  </Link>
+                </article>
               ))}
             </div>
           </div>

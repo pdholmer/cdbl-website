@@ -56,7 +56,7 @@ const InHouse = () => {
         {/* Sub-page Navigation Grid */}
         <section className="py-10 bg-muted/50 border-b">
           <div className="container">
-            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-5">Explore the Program</p>
+            <p className="label-caps text-muted-foreground mb-5">Explore the Program</p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
                 { to: "/in-house/teams", label: "Teams & Divisions", desc: "See all divisions and meet your team" },
@@ -143,7 +143,7 @@ const InHouse = () => {
                           <span className="font-semibold block md:inline">{division.name}</span>
                           <span className="text-sm text-muted-foreground md:ml-1">Ages {division.ages}</span>
                         </div>
-                        <span className="font-bold text-primary text-lg md:text-base">{feeLabel(division.fee)}</span>
+                        <span className="label-caps !text-base text-primary">{feeLabel(division.fee)}</span>
                       </div>
                     ))}
                   </div>

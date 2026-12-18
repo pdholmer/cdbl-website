@@ -1,6 +1,6 @@
 const SponsorsSection = () => {
   return (
-    <section id="sponsors" className="py-12 md:py-20 bg-gradient-to-b from-background to-muted/20">
+    <section id="sponsors" className="py-16 bg-muted/30">
       <div className="container">
         <div className="text-center mb-8 md:mb-12">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4">
@@ -11,15 +11,14 @@ const SponsorsSection = () => {
           </p>
         </div>
 
-        <div className="max-w-2xl mx-auto text-center rounded-xl p-8 md:p-10 border-2 border-primary/20"
-             style={{ background: 'var(--gradient-subtle)' }}>
+        <div className="max-w-2xl mx-auto text-center rounded-card p-8 md:p-10 bg-background">
           <h3 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-primary">Become a Community Sponsor</h3>
           <p className="text-sm md:text-base lg:text-lg text-muted-foreground mb-4 md:mb-6 max-w-xl mx-auto leading-relaxed">
             Partner with CDBL to put your brand in front of hundreds of local families while investing directly in youth development. Sponsorship packages available at all levels.
           </p>
           <a
             href="/contact"
-            className="inline-flex items-center text-sm md:text-base text-carolina font-semibold hover:underline transition-all"
+            className="inline-flex items-center text-sm md:text-base text-primary font-semibold underline underline-offset-4 hover:underline transition-all"
           >
             Get in Touch →
           </a>

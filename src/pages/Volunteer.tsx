@@ -184,7 +184,7 @@ const Volunteer = () => {
             <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">Support CDBL</h2>
             
             <div className="grid md:grid-cols-2 gap-8">
-              <Card className="border-2 border-primary">
+              <Card>
                 <CardHeader>
                   <CardTitle className="text-2xl">Make a Donation</CardTitle>
                   <CardDescription>Financial support helps us grow and improve</CardDescription>
@@ -206,7 +206,7 @@ const Volunteer = () => {
                 </CardContent>
               </Card>
 
-              <Card className="border-2 border-primary">
+              <Card>
                 <CardHeader>
                   <CardTitle className="text-2xl">Become a Sponsor</CardTitle>
                   <CardDescription>Partner with CDBL and gain visibility</CardDescription>

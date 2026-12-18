@@ -20,7 +20,7 @@ const QuickActions = () => {
               <div key={action.label} className="flex items-center gap-x-6 md:gap-x-10">
                 <Link
                   to={action.href}
-                  className="inline-flex min-h-11 items-center font-heading font-medium text-foreground hover:text-primary transition-colors"
+                  className="inline-flex min-h-11 items-center label-caps text-foreground hover:text-primary transition-colors"
                 >
                   <span>{action.label}</span>
                 </Link>

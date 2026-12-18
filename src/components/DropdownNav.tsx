@@ -11,7 +11,7 @@ const DropdownNav = () => {
   const show = (slug: string) => !hidden.has(slug);
 
   return (
-    <nav className="flex items-center gap-4 text-[0.8625rem] font-medium">
+    <nav className="flex items-center gap-7 xl:gap-8 text-[0.9375rem] font-medium">
       {/* In-House Program Dropdown */}
       <DropdownMenu>
         <DropdownMenuTrigger className="flex items-center gap-1 text-foreground hover:text-primary transition-colors focus:outline-none">
@@ -47,8 +47,6 @@ const DropdownNav = () => {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <span className="text-muted-foreground">|</span>
-
       {/* Travel Program Dropdown */}
       <DropdownMenu>
         <DropdownMenuTrigger className="flex items-center gap-1 text-foreground hover:text-primary transition-colors focus:outline-none">
@@ -78,8 +76,6 @@ const DropdownNav = () => {
           )}
         </DropdownMenuContent>
       </DropdownMenu>
-
-      <span className="text-muted-foreground">|</span>
 
       {/* About CDBL Dropdown */}
       <DropdownMenu>
@@ -115,8 +111,6 @@ const DropdownNav = () => {
           )}
         </DropdownMenuContent>
       </DropdownMenu>
-
-      <span className="text-muted-foreground">|</span>
 
       {/* Get Involved Dropdown */}
       <DropdownMenu>

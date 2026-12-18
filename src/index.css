@@ -340,6 +340,57 @@ All colors MUST be HSL.
   html.ngb svg.lucide { stroke-width: 1.75; }
 }
 
+/*
+ * Public pages (everything outside the signed-in look). Design pass 1, Dec 2026.
+ * One type scale: display (h1), headline (h2), body, label. Fonts are the Night Game Builder
+ * families; colors and the signed-in rules above are untouched. Public pages have no dark mode.
+ */
+@layer base {
+  html:not(.ngb) {
+    --font-sans: 'Barlow';
+    --font-heading: 'Barlow Semi Condensed';
+    --royal-texture: repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 1px, transparent 1px 5px);
+    /* Royal surfaces are flat #003DA5 with the texture; no color gradients on public pages. */
+    --gradient-hero: var(--royal-texture) #003DA5;
+    --gradient-primary: var(--royal-texture) #003DA5;
+    --gradient-subtle: hsl(var(--background));
+  }
+  html:not(.ngb) body { font-size: 17px; line-height: 1.55; }
+  @media (min-width: 768px) { html:not(.ngb) body { font-size: 18px; } }
+  html:not(.ngb) ::selection { background: #003DA5; color: #fff; }
+}
+@layer components {
+  /* Eyebrows, dates and fee figures. */
+  .label-caps {
+    font-family: 'Barlow Semi Condensed', system-ui, sans-serif;
+    font-weight: 600; font-size: 0.875rem; line-height: 1.25;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  /* The one royal card per view. Never an edge bar: the whole card floods. */
+  .royal-flood { background: var(--royal-texture) #003DA5; color: #fff; border-color: transparent; }
+  .royal-flood .text-muted-foreground { color: rgba(255,255,255,.9); }
+}
+/* Unlayered on purpose so the scale wins over per-page size classes. */
+html:not(.ngb) main :is(h1, h2):not(#print-checklist *) {
+  font-family: 'Big Shoulders Display', system-ui, sans-serif;
+  font-weight: 800; letter-spacing: -0.01em; text-wrap: balance;
+}
+html:not(.ngb) main h1:not(#print-checklist *) { font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1; }
+html:not(.ngb) main h2:not(#print-checklist *) { font-size: clamp(2rem, 4.5vw, 2.75rem); line-height: 1.05; }
+html:not(.ngb) main :is(h3, h4):not(.font-display):not(#print-checklist *) {
+  font-family: 'Barlow', system-ui, sans-serif;
+  font-weight: 700; font-size: 1.125rem; line-height: 1.3; letter-spacing: 0;
+}
+html:not(.ngb) main :is(p, li):is([class~="text-base"], [class~="text-lg"], [class~="text-xl"], [class*=":text-base"], [class*=":text-lg"], [class*=":text-xl"]):not(.font-display):not(.label-caps) {
+  font-size: inherit; line-height: 1.55;
+}
+html:not(.ngb) main p:not(.max-w-none) { max-width: 68ch; }
+html:not(.ngb) main .text-center p, html:not(.ngb) main p.text-center { margin-inline: auto; }
+html:not(.ngb) main section:is([class~="py-12"], [class~="py-16"], [class~="py-20"]) { padding-block: 64px; }
+@media (min-width: 768px) {
+  html:not(.ngb) main section:is([class~="py-12"], [class~="py-16"], [class~="py-20"]) { padding-block: 96px; }
+}
+
 /* Print styles: hide all site chrome, show only checklist */
 @media print {
   header,

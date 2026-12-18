@@ -40,3 +40,12 @@ describe("2027 fees and season wording", () => {
     expect(inHouseWeeklyFor("Bronco")).toBe("2 practices + 1-2 games");
   });
 });
+
+describe("homepage key dates", () => {
+  it("shows registration, draft, practices and Opening Day from the board dates", async () => {
+    const { HOME_KEY_DATES } = await import("./season2027");
+    expect(HOME_KEY_DATES.map((d) => `${d.label} ${d.date}`)).toEqual([
+      "Registration opens Jan 1", "Draft Mar 13", "Practices Apr 5", "Opening Day Apr 24",
+    ]);
+  });
+});

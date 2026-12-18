@@ -1,11 +1,10 @@
 import { Button } from "@/components/ui/button";
-import { ShoppingBag } from "lucide-react";
 
 const SpiritWearSection = () => {
   return (
     <section
       id="spirit-wear"
-      className="py-16 md:py-24 relative overflow-hidden"
+      className="py-16 relative overflow-hidden"
       style={{ background: 'var(--gradient-primary)' }}
     >
       <div className="container relative z-10">
@@ -18,16 +17,15 @@ const SpiritWearSection = () => {
             Show your Rockets pride with official CDBL merchandise.
           </p>
 
-          <div className="text-xl md:text-2xl mb-10 font-medium">
+          <div className="mb-10 font-semibold">
             64+ products. <span className="opacity-90">10% of every order funds the league.</span>
           </div>
 
           <Button
             size="lg"
-            className="bg-white text-primary hover:bg-white/90 font-bold shadow-lg"
+            className="bg-white text-primary hover:bg-white/90 font-bold"
             onClick={() => window.open('https://strawberrycreekcreations.com/collections/cdbl_spiritwear', '_blank')}
           >
-            <ShoppingBag className="mr-2" />
             Shop CDBL Spirit Wear
           </Button>
 

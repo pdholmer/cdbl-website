@@ -68,7 +68,7 @@ const Header = () => {
 
       {/* White Header */}
       <div className="bg-background border-b border-border">
-        <div className="container flex h-16 items-center px-4 gap-6 lg:gap-8">
+        <div className="container flex h-16 items-center px-4 gap-6 lg:gap-7 xl:gap-8">
           <div className="relative flex-1 max-w-[11rem] sm:max-w-[14rem]">
             <input
               type="search"
@@ -86,31 +86,27 @@ const Header = () => {
             )}
           </div>
 
-          <div className="hidden lg:flex items-center gap-4 flex-shrink-0 ml-auto">
+          <div className="hidden lg:flex items-center gap-7 xl:gap-8 flex-shrink-0 ml-auto">
             {show('registration') && (
               <>
-                <Link to="/registration" className="text-[0.8625rem] font-bold text-primary hover:underline underline-offset-4">
+                <Link to="/registration" className="inline-flex h-10 items-center rounded-pill bg-[#003DA5] px-5 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#00338A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
                   Register
                 </Link>
-                <span className="text-muted-foreground">|</span>
               </>
             )}
             <DropdownNav />
-            <span className="text-muted-foreground">|</span>
             {show('schedule') && (
-              <Link to="/schedule" className="text-[0.8625rem] font-medium text-foreground hover:text-primary transition-colors">
+              <Link to="/schedule" className="text-[0.9375rem] font-medium text-foreground hover:text-primary transition-colors">
                 Schedule
               </Link>
             )}
             {canViewTraining && (
               <>
-                <span className="text-muted-foreground">|</span>
-                <Link to="/training" className="text-[0.8625rem] font-medium text-foreground hover:text-primary transition-colors">
+                <Link to="/training" className="text-[0.9375rem] font-medium text-foreground hover:text-primary transition-colors">
                   Training
                 </Link>
               </>
             )}
-            <span className="text-muted-foreground">|</span>
             <UserMenu variant="desktop" />
           </div>
 

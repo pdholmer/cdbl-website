@@ -3,7 +3,6 @@ import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Heart, Users, Trophy, DollarSign } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const Donate = () => {
@@ -101,7 +100,6 @@ const Donate = () => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <Heart className="h-5 w-5 text-primary" />
                       Why Donate to CDBL?
                     </CardTitle>
                   </CardHeader>
@@ -127,7 +125,6 @@ const Donate = () => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <Trophy className="h-5 w-5 text-primary" />
                       Impact of Your Donation
                     </CardTitle>
                   </CardHeader>
@@ -176,7 +173,6 @@ const Donate = () => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <DollarSign className="h-5 w-5 text-primary" />
                       Suggested Donation Levels
                     </CardTitle>
                     <CardDescription>
@@ -242,7 +238,6 @@ const Donate = () => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <Users className="h-5 w-5 text-primary" />
                       Other Ways to Support CDBL
                     </CardTitle>
                   </CardHeader>

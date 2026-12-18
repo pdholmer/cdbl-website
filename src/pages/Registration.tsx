@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { IN_HOUSE_FEES_2027, SEASON_2027, SPORTSCONNECT_PORTAL_URL, feeLabel, feesNote, fullDate, inHouseFeeRange, inHouseRegistrationMessage, inHouseRegistrationRange, inHouseRegistrationState, inHouseSeasonShort, inHouseTournamentDates, inHouseWeeklySummary, monthDay, travelTryoutDates } from "@/config/season2027";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -46,7 +45,7 @@ const Registration = () => {
                 </Button>
               )}
               <Button size="lg" asChild className="bg-white text-primary hover:bg-white/90 font-semibold">
-                <Link to="/schedule">View Schedule <ArrowRight className="ml-2 h-5 w-5" /></Link>
+                <Link to="/schedule">View Schedule</Link>
               </Button>
               <Button size="lg" variant="outline" asChild className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-primary font-semibold">
                 <Link to="/in-house/teams">View Teams</Link>
@@ -60,13 +59,12 @@ const Registration = () => {
 
         {/* 2027 Travel Registration Open Announcement */}
         {showTravelBanner && (
-          <section className="py-8 bg-gradient-to-r from-primary to-accent text-primary-foreground border-y-4 border-white/20">
+          <section className="py-8 text-primary-foreground border-t border-white/20" style={{ background: 'var(--gradient-hero)' }}>
             <div className="container">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div className="flex items-start gap-3">
-                  <span className="mt-1 h-3 w-3 rounded-full bg-green-400 animate-pulse flex-shrink-0" />
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wide opacity-90 mb-1">Now Open</p>
+                    <p className="label-caps !text-xs inline-flex rounded-pill bg-white text-primary px-3 py-1 mb-2">Now Open</p>
                     <h2 className="text-xl md:text-2xl font-bold leading-tight">
                       2027 Travel Tryouts & Travel Coach Registration
                     </h2>
@@ -79,7 +77,7 @@ const Registration = () => {
                   {tryoutUrl && (
                     <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90 font-semibold">
                       <a href={tryoutUrl} target="_blank" rel="noopener noreferrer">
-                        Register for Tryouts <ArrowRight className="ml-2 h-4 w-4" />
+                        Register for Tryouts
                       </a>
                     </Button>
                   )}
@@ -347,7 +345,7 @@ const Registration = () => {
                   <h3 className="font-bold mb-2">Game Schedule</h3>
                   <p className="text-sm text-muted-foreground mb-4">Find upcoming games and field assignments</p>
                   <Button variant="outline" asChild className="w-full">
-                    <Link to="/schedule">View Schedule <ArrowRight className="ml-1 h-4 w-4" /></Link>
+                    <Link to="/schedule">View Schedule</Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -356,7 +354,7 @@ const Registration = () => {
                   <h3 className="font-bold mb-2">Find Your Team</h3>
                   <p className="text-sm text-muted-foreground mb-4">See team rosters and divisions</p>
                   <Button variant="outline" asChild className="w-full">
-                    <Link to="/in-house/teams">View Teams <ArrowRight className="ml-1 h-4 w-4" /></Link>
+                    <Link to="/in-house/teams">View Teams</Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -365,7 +363,7 @@ const Registration = () => {
                   <h3 className="font-bold mb-2">Volunteer</h3>
                   <p className="text-sm text-muted-foreground mb-4">Help make the season great for everyone</p>
                   <Button variant="outline" asChild className="w-full">
-                    <Link to="/volunteer">Sign Up <ArrowRight className="ml-1 h-4 w-4" /></Link>
+                    <Link to="/volunteer">Sign Up</Link>
                   </Button>
                 </CardContent>
               </Card>

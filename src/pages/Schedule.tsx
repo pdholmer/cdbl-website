@@ -16,7 +16,7 @@ import { UnifiedScheduleToolbar } from "@/components/UnifiedScheduleToolbar";
 import { CalendarEvent } from "@/data/calendarEvents";
 import { useScheduleEvents } from "@/hooks/useScheduleEvents";
 import { useTeamHierarchy } from "@/hooks/useTeamHierarchy";
-import { Calendar, MapPin, Users, HandHeart, ExternalLink, Filter, Trophy, List, UsersRound, History, Settings } from "lucide-react";
+import { Calendar, Filter, Settings } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { isAfter, parseISO, startOfToday, isBefore } from "date-fns";
 import heroImage from "@/assets/hero-schedule.jpg";
@@ -264,7 +264,7 @@ const Schedule = () => {
         >
           <div className="container relative z-10">
             <div className="max-w-3xl">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight line-clamp-1">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6">
                 League Schedule
               </h1>
               
@@ -279,7 +279,6 @@ const Schedule = () => {
                   onClick={() => setTeamModalOpen(true)}
                   className="bg-white text-primary hover:bg-white/90 shadow-lg font-semibold"
                 >
-                  <UsersRound className="mr-2 h-5 w-5" />
                   Find My Team
                 </Button>
                 <Button 
@@ -288,7 +287,6 @@ const Schedule = () => {
                   onClick={scrollToSchedule}
                   className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-carolina hover:border-white font-semibold"
                 >
-                  <Calendar className="mr-2 h-5 w-5" />
                   View Calendar
                 </Button>
               </div>
@@ -360,7 +358,6 @@ const Schedule = () => {
                     {filteredEvents.length === 0 ? (
                       <Card className="p-12 text-center">
                         <div className="flex flex-col items-center gap-4">
-                          <Calendar className="h-16 w-16 text-muted-foreground/50" />
                           <div>
                             <h3 className="text-xl font-semibold mb-2">
                               {hasActiveFilters 
@@ -406,12 +403,9 @@ const Schedule = () => {
                 { date: shortDate(SEASON_2027.practicesBegin), title: "Practices begin", desc: "In-House practices start" },
                 { date: shortDate(SEASON_2027.openingDay), title: "Opening Day", desc: "Parade and first games" }
               ].map((item, idx) => (
-                <Card key={idx} className="hover:shadow-lg transition-all duration-300 hover:scale-105">
+                <Card key={idx}>
                   <CardContent className="p-6 text-center">
-                    <div className="inline-flex p-3 rounded-full bg-primary/10 mb-4">
-                      <Calendar className="h-8 w-8 text-primary" />
-                    </div>
-                    <p className="text-xl md:text-2xl font-heading font-bold text-primary mb-2">{item.date}</p>
+                    <p className="label-caps !text-xl text-primary mb-2">{item.date}</p>
                     <h3 className="font-heading font-semibold text-lg mb-1">{item.title}</h3>
                     <p className="text-sm text-muted-foreground font-sans">{item.desc}</p>
                   </CardContent>
@@ -422,7 +416,7 @@ const Schedule = () => {
         </section>
 
         {/* Footer CTA Section */}
-        <section className="py-16 md:py-20 bg-gradient-to-br from-primary to-primary-light text-white">
+        <section className="py-16 text-white" style={{ background: "var(--gradient-hero)" }}>
           <div className="container mx-auto px-4">
             <div className="text-center mb-10 md:mb-12">
               <h2 className="text-3xl md:text-5xl font-heading font-bold mb-4">Access Your Team Schedule</h2>
@@ -432,11 +426,8 @@ const Schedule = () => {
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 max-w-5xl mx-auto">
-              <Card className="bg-white/10 backdrop-blur-sm border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105">
+              <Card className="bg-transparent border-white/20 shadow-none">
                 <CardContent className="p-6 md:p-8 text-center">
-                  <div className="inline-flex p-4 rounded-full bg-white/20 mb-4">
-                    <ExternalLink className="h-10 w-10 text-white" />
-                  </div>
                   <h3 className="text-2xl font-heading font-bold mb-3 text-white">SportsConnect</h3>
                   <p className="text-white/90 mb-6 font-sans">
                     Access team schedules, standings, and game results in real-time.
@@ -451,11 +442,8 @@ const Schedule = () => {
                 </CardContent>
               </Card>
               
-              <Card className="bg-white/10 backdrop-blur-sm border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105">
+              <Card className="bg-transparent border-white/20 shadow-none">
                 <CardContent className="p-6 md:p-8 text-center">
-                  <div className="inline-flex p-4 rounded-full bg-white/20 mb-4">
-                    <MapPin className="h-10 w-10 text-white" />
-                  </div>
                   <h3 className="text-2xl font-heading font-bold mb-3 text-white">Fields & Maps</h3>
                   <p className="text-white/90 mb-6 font-sans">
                     Find field locations, directions, and parking information.
@@ -470,11 +458,8 @@ const Schedule = () => {
                 </CardContent>
               </Card>
               
-              <Card className="bg-white/10 backdrop-blur-sm border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105">
+              <Card className="bg-transparent border-white/20 shadow-none">
                 <CardContent className="p-6 md:p-8 text-center">
-                  <div className="inline-flex p-4 rounded-full bg-white/20 mb-4">
-                    <HandHeart className="h-10 w-10 text-white" />
-                  </div>
                   <h3 className="text-2xl font-heading font-bold mb-3 text-white">Volunteer</h3>
                   <p className="text-white/90 mb-6 font-sans">
                     Help make game day special by volunteering for various roles.

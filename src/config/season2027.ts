@@ -34,6 +34,9 @@ export const fullDate = (iso: string) => `${monthDay(iso)}, ${parts(iso).y}`;
 /** "Jan 1, 2027" */
 export const shortDate = (iso: string) => `${MONTHS[parts(iso).m - 1].slice(0, 3)} ${parts(iso).d}, ${parts(iso).y}`;
 
+/** "Jan 1" */
+export const shortMonthDay = (iso: string) => `${MONTHS[parts(iso).m - 1].slice(0, 3)} ${parts(iso).d}`;
+
 /** Today's date on the visitor's device, as YYYY-MM-DD. */
 export const todayISO = () => {
   const n = new Date();
@@ -149,3 +152,14 @@ export const travelSeasonLine = `${travelWinterTrainingLine} ${travelGamesLine} 
 /** League age. */
 export const FOUNDED_YEAR = 1987;
 export const SEASON_NUMBER_2027 = "40th";
+
+/** Homepage key-dates strip, in order. */
+export const HOME_KEY_DATES = [
+  { label: "Registration opens", date: shortMonthDay(SEASON_2027.inHouseRegistrationOpens) },
+  { label: "Draft", date: shortMonthDay(SEASON_2027.draftDay) },
+  { label: "Practices", date: shortMonthDay(SEASON_2027.practicesBegin) },
+  { label: "Opening Day", date: shortMonthDay(SEASON_2027.openingDay) },
+];
+
+/** "Fees are posted when tryout registration opens June 1, 2027." */
+export const travelFeesPendingLine = `Fees are posted when tryout registration opens ${fullDate(SEASON_2027.travelTryoutRegistrationOpens)}.`;

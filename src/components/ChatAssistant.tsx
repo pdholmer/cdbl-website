@@ -250,7 +250,7 @@ export const ChatAssistant = () => {
       {!isOpen && (
         <Button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-3 right-3 h-12 w-12 md:bottom-6 md:right-6 md:h-14 md:w-14 rounded-full shadow-lg z-50 [.ngb_&]:max-md:bottom-[calc(88px+env(safe-area-inset-bottom))]"
+          className="fixed bottom-4 right-4 h-12 w-12 md:bottom-6 md:right-6 md:h-14 md:w-14 rounded-full shadow-lg ring-2 ring-white z-50 [.ngb_&]:max-md:bottom-[calc(88px+env(safe-area-inset-bottom))]"
           size="icon"
           aria-label="Chat with CDBL Assistant"
         >

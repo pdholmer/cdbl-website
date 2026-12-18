@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Calendar, FileText, Users, Vote, Mail, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -379,7 +379,6 @@ const BoardInfo = () => {
             <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
               <Card>
                 <CardHeader>
-                  <Calendar className="h-10 w-10 text-primary mb-2" />
                   <CardTitle>Upcoming Meetings</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -392,7 +391,6 @@ const BoardInfo = () => {
 
               <Card>
                 <CardHeader>
-                  <FileText className="h-10 w-10 text-primary mb-2" />
                   <CardTitle>Meeting Minutes</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -416,7 +414,6 @@ const BoardInfo = () => {
             <div className="grid md:grid-cols-2 gap-6 mb-12">
               <Card>
                 <CardHeader>
-                  <Vote className="h-10 w-10 text-primary mb-2" />
                   <CardTitle>Board Elections</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -428,7 +425,6 @@ const BoardInfo = () => {
 
               <Card>
                 <CardHeader>
-                  <Users className="h-10 w-10 text-primary mb-2" />
                   <CardTitle>Committee Volunteers</CardTitle>
                 </CardHeader>
                 <CardContent>
