@@ -6,12 +6,13 @@ import {
   inHouseFeeRange,
   inHouseSeasonShort,
   inHouseWeeklySummary,
+  travelAgeGroupsLine,
   travelTryoutDates,
 } from "@/config/season2027";
 
 /** In-House vs Travel, one row per fact. There is no Travel fee in the season config, so that cell links to the Travel page. */
 const ROWS: [string, ReactNode, ReactNode][] = [
-  ["Age Groups", `Ages ${inHouseAgeSpanShort} (${inHouseDivisionSpan})`, "Ages 8-14 (8U through 14U)"],
+  ["Age Groups", `Ages ${inHouseAgeSpanShort} (${inHouseDivisionSpan})`, travelAgeGroupsLine],
   [
     "Registration Fee",
     <>

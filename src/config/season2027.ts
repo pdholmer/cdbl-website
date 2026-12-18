@@ -167,6 +167,15 @@ export const inHouseWeeklyFor = (divisionName: string) =>
   IN_HOUSE_WEEKLY.find((w) => w.divisions.toLowerCase().includes(divisionName.toLowerCase()))?.load ?? "";
 export const inHouseWeeklySummary = "1-2 games plus practices per week, varies by division";
 
+/** Rockets Travel ages, said from one place. */
+export const TRAVEL_AGES = { min: 8, max: 14 } as const;
+/** "8 to 14" */
+export const travelAgeSpan = `${TRAVEL_AGES.min} to ${TRAVEL_AGES.max}`;
+/** "8–14" */
+export const travelAgeSpanDash = `${TRAVEL_AGES.min}–${TRAVEL_AGES.max}`;
+/** "Ages 8-14 (8U through 14U)" */
+export const travelAgeGroupsLine = `Ages ${TRAVEL_AGES.min}-${TRAVEL_AGES.max} (${TRAVEL_AGES.min}U through ${TRAVEL_AGES.max}U)`;
+
 /** Travel season, said one way everywhere. */
 export const travelWinterTrainingLine = `Winter training starts in January (Elburn facility ${monthDay(SEASON_2027.travelWinterTrainingStarts)}, CHS practices ${monthDay(SEASON_2027.travelChsPracticesStart)}).`;
 export const travelGamesLine = "Games and 5-8 weekend tournaments run April through July.";
@@ -230,6 +239,10 @@ export const inHouseKickoffDates = SEASON_DATES.filter((d) =>
 
 /** "Game schedules are posted on SportsConnect after the March 13 draft." */
 export const gameSchedulesLine = `Game schedules are posted on SportsConnect after the ${monthDay(SEASON_2027.draftDay)} draft.`;
+export type TravelTryoutState = "before" | "open" | "over";
+/** Before June 1 there is nothing to sign up for; after the last tryout day the window is over. */
+export const travelTryoutState = (today: string = todayISO()): TravelTryoutState =>
+  today < SEASON_2027.travelTryoutRegistrationOpens ? "before" : today <= SEASON_2027.travelTryoutsEnd ? "open" : "over";
 /** "Tryout sign-up opens June 1" */
 export const travelTryoutSignUpOpensLine = `Tryout sign-up opens ${monthDay(SEASON_2027.travelTryoutRegistrationOpens)}`;
 
@@ -243,6 +256,6 @@ export const homeHeroBody = (today: string = todayISO()) =>
 /** "Ages 4 to 18. No tryouts. Every player gets a team, games April to late June." */
 export const homeInHouseLine = `Ages ${inHouseAgeSpan}. No tryouts. Every player gets a team, games ${inHouseSeasonShort}.`;
 /** "Ages 8 to 14. Tryouts July 13 to 20. Tryout sign-up opens June 1." */
-export const homeTravelLine = `Ages 8 to 14. Tryouts ${monthDay(SEASON_2027.travelTryoutsStart)} to ${
+export const homeTravelLine = `Ages ${travelAgeSpan}. Tryouts ${monthDay(SEASON_2027.travelTryoutsStart)} to ${
   parts(SEASON_2027.travelTryoutsStart).m === parts(SEASON_2027.travelTryoutsEnd).m ? parts(SEASON_2027.travelTryoutsEnd).d : monthDay(SEASON_2027.travelTryoutsEnd)
 }. ${travelTryoutSignUpOpensLine}.`;

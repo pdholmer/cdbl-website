@@ -104,6 +104,17 @@ describe("homepage", () => {
   });
 });
 
+describe("travel tryout sign-up", () => {
+  it("says it opens June 1 only before June 1, and is over after the last tryout day", async () => {
+    const { travelTryoutState, travelAgeGroupsLine } = await import("./season2027");
+    expect(travelTryoutState("2027-05-31")).toBe("before");
+    expect(travelTryoutState("2027-06-01")).toBe("open");
+    expect(travelTryoutState("2027-07-20")).toBe("open");
+    expect(travelTryoutState("2027-07-21")).toBe("over");
+    expect(travelAgeGroupsLine).toBe("Ages 8-14 (8U through 14U)");
+  });
+});
+
 describe("full 2027 date list", () => {
   it("is in calendar order, with travel sign-up before the tournament and the Championship", async () => {
     const { SEASON_DATES } = await import("./season2027");

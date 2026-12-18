@@ -48,7 +48,7 @@ const FALLBACK_FAQS = [
     id: "volunteer",
     question: "What volunteer commitments are required?",
     answer:
-      "All families are asked to volunteer for 2 concession stand shifts per season and help with one league event (opening day, field cleanup, etc.). Coaching and assistant coaching positions are always welcome but not required.",
+      "All families are asked to volunteer for 2 concession stand shifts per season and help with one league event (Opening Day, field cleanup, etc.). Coaching and assistant coaching positions are always welcome but not required.",
   },
 ];
 

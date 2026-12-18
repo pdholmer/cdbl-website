@@ -8,18 +8,19 @@ import {
   travelGamesLine,
   travelPracticesLine,
   travelTryoutDatesLine,
-  travelTryoutRegistrationIsOpen,
+  travelAgeSpanDash,
+  travelTryoutState,
   travelTryoutSignUpOpensLine,
   travelWinterTrainingLine,
 } from "@/config/season2027";
 
-/** Until tryout sign-up opens there is nothing to register for, so the page says when it opens instead of offering the button. */
-const TryoutSignUp = ({ className = "" }: { className?: string }) =>
-  travelTryoutRegistrationIsOpen() ? (
-    <RegisterButton className={className} />
-  ) : (
-    <p className={`v1-label inline-flex min-h-11 items-center ${className}`} data-testid="tryout-sign-up-opens">{travelTryoutSignUpOpensLine}</p>
-  );
+/** Before June 1 the page says when sign-up opens instead of offering the button; after the last tryout day it shows neither. */
+const TryoutSignUp = ({ className = "" }: { className?: string }) => {
+  const state = travelTryoutState();
+  if (state === "open") return <RegisterButton className={className} />;
+  if (state === "over") return null;
+  return <p className={`v1-label inline-flex min-h-11 items-center ${className}`} data-testid="tryout-sign-up-opens">{travelTryoutSignUpOpensLine}</p>;
+};
 
 const Travel = () => {
   return (
@@ -29,7 +30,7 @@ const Travel = () => {
         {/* Page top: the one rocket on this page. */}
         <RocketsPanel heading="CDBL Rockets" headingLevel="h1" page>
           <p className="v1-dek">Travel baseball building the pipeline to Burlington Central High School and beyond.</p>
-          <p className="mt-4 max-w-[46ch] font-semibold">Tryouts required. Ages 8–14. {travelTryoutDatesLine}</p>
+          <p className="mt-4 max-w-[46ch] font-semibold">Tryouts required. Ages {travelAgeSpanDash}. {travelTryoutDatesLine}</p>
           <div className="mt-6 flex flex-col gap-x-5 gap-y-2.5 sm:flex-row sm:items-center">
             <Link to="/travel/registration" className="btn-white">Tryout info</Link>
             <TryoutSignUp />

@@ -1,4 +1,4 @@
-import { inHouseRegistrationRange } from "@/config/season2027";
+import { inHouseRegistrationRange, travelFeesPendingLine, travelSeasonLine, travelTryoutLine } from "@/config/season2027";
 import { searchSiteContent, getTopResults } from "@/utils/searchUtils";
 
 export interface SearchPage {
@@ -152,17 +152,17 @@ export const faqs: FAQ[] = [
   },
   {
     question: "What's the time commitment for travel teams?",
-    answer: "Travel teams require 2-3 practices per week, 2-3 games per week, and 8-15 weekend tournaments per season running March through August.",
+    answer: travelSeasonLine,
     link: "/travel#commitment"
   },
   {
     question: "How much does travel baseball cost?",
-    answer: "Travel baseball costs approximately $600 registration plus $1,500-2,500 in tournament fees, totaling $2,500-3,500 per season plus travel expenses.",
+    answer: travelFeesPendingLine,
     link: "/travel#costs"
   },
   {
     question: "When are travel team tryouts?",
-    answer: "Travel tryouts are July 13–20, 2027. Tryout registration opens June 1, 2027.",
+    answer: travelTryoutLine,
     link: "/travel#tryouts"
   },
   {

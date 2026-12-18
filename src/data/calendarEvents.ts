@@ -521,7 +521,7 @@ export const calendarEvents: CalendarEvent[] = [
   },
   {
     id: "jun-29-championship",
-    title: "Championship Monday",
+    title: "Championship",
     date: "2026-06-29",
     time: "6:00 PM",
     location: "Plato Fields - 41 Russell Road, Elgin, IL",
