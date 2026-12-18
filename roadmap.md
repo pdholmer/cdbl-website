@@ -34,3 +34,8 @@
 - [x] Replace photo surfaces and separate dates band; preserve pass 1 and all copy.
 - [x] Add proof bar with only the founding year; apply public daylight tokens.
 - [x] Check public pages at 360/768/1280, contrast, photo loading and unchanged restricted paths.
+
+# CDBL Design Language v1 (public pages)
+- [x] Stage 1: tokens, type, shared parts, top bar + menu, footer, Home
+- [ ] Stage 2 and 3: remaining public pages (waiting on Paul's prompts)
+- [ ] Division SportsConnect program links: waiting on Paul (empty in `divisionRegistrationUrls`)
