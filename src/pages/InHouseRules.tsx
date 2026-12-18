@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import Header from "@/components/Header";
+import PageHero from "@/components/brand/PageHero";
 import Footer from "@/components/Footer";
 import { useState } from "react";
 
@@ -17,23 +18,16 @@ const InHouseRules = () => {
   ];
 
   return (
-    <div className="min-h-screen">
+    <div className="on-ink min-h-screen">
       <Header />
-      <main>
-        {/* Hero Section */}
-        <section 
-          className="relative py-16 md:py-24 text-primary-foreground overflow-hidden"
-          style={{ background: 'var(--gradient-hero)' }}
-        >
-          <div className="container">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">In-House Rules & Policies</h1>
-            <p className="text-xl max-w-2xl">Playing rules and league policies for all In-House divisions.</p>
-          </div>
-        </section>
+      <main className="v1">
+        <PageHero heading="In-House Rules & Policies">
+          <p className="v1-dek">Playing rules and league policies for all In-House divisions.</p>
+        </PageHero>
 
         {/* Rules Content */}
-        <section className="py-16 bg-background">
-          <div className="container max-w-6xl">
+        <section className="on-paper v1-doc bg-muted py-8 lg:py-14">
+          <div className="v1-wrap">
             <Tabs value={selectedLeague} onValueChange={setSelectedLeague} className="w-full">
               {/* Mobile/Tablet Dropdown */}
               <div className="lg:hidden mb-8">

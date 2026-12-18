@@ -37,5 +37,6 @@
 
 # CDBL Design Language v1 (public pages)
 - [x] Stage 1: tokens, type, shared parts, top bar + menu, footer, Home
-- [ ] Stage 2 and 3: remaining public pages (waiting on Paul's prompts)
-- [ ] Division SportsConnect program links: waiting on Paul (empty in `divisionRegistrationUrls`)
+- [x] Stage 2: Registration, In-House, Teams, Rules, Schedule, Fields; Colt card; SportsConnect hand-off steps
+- [ ] Stage 3: remaining public pages (waiting on Paul's prompt)
+- [ ] Waiting on Paul: mockup headlines ("Register for 2027." etc.), T-Ball team names on the Teams page, Colt in the division finder and rules

@@ -25,7 +25,7 @@ const DivisionRow = ({ ages, name, type, fee, href }: DivisionRowProps) => {
     </>
   );
   return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="v1-division-row" aria-label={`${name}, ages ${ages}, ${fee}. Register on SportsConnect`}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className="v1-division-row" aria-label={`${name}, ages ${ages}, ${fee}. Register on SportsConnect (opens in a new tab)`}>
       {inner}
     </a>
   ) : (

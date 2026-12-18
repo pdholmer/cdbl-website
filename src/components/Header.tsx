@@ -7,6 +7,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import UserMenu from "@/components/UserMenu";
 import { useHiddenSlugs } from "@/hooks/usePageVisibility";
 import { useTrainingAccess } from "@/hooks/useTraining";
+import ExternalMark from "@/components/brand/ExternalMark";
 import { visibleNav } from "@/lib/publicNav";
 import { searchContent } from "@/data/searchData";
 import { FOUNDED_YEAR, SPORTSCONNECT_PORTAL_URL } from "@/config/season2027";
@@ -19,8 +20,8 @@ const Logo = ({ onClick }: { onClick?: () => void }) => (
 );
 
 const RegisterButton = ({ className = "" }: { className?: string }) => (
-  <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer" className={`btn-primary ${className}`}>
-    Register
+  <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer" className={`btn-primary max-[399px]:!px-3.5 ${className}`} aria-label="Register on SportsConnect (opens in a new tab)">
+    Register <ExternalMark />
   </a>
 );
 
@@ -100,7 +101,7 @@ const Header = () => {
 
                 <div className="v1-wrap pb-10 pt-4">
                   <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="btn-primary btn-lg w-full">
-                    Register on SportsConnect <span aria-hidden="true">→</span>
+                    Register on SportsConnect <ExternalMark />
                   </a>
 
                   <nav aria-label="Site map" className="mt-2">

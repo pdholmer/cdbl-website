@@ -1,5 +1,10 @@
 import { Link } from "react-router-dom";
-import { SEASON_2027, schedulePendingMessage, shortDate } from "@/config/season2027";
+import { SEASON_2027, schedulePendingMessage, shortMonthDay } from "@/config/season2027";
+import DateRows from "@/components/brand/DateRows";
+import ExternalMark from "@/components/brand/ExternalMark";
+import PageHero from "@/components/brand/PageHero";
+import PhotoSection from "@/components/brand/PhotoSection";
+import { PHOTOS } from "@/components/brand/photos";
 import { useState, useMemo, useEffect } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -250,41 +255,19 @@ const Schedule = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="on-ink min-h-screen flex flex-col">
       <Header />
-      
-      <main className="flex-grow">
-        {/* Hero Section */}
-        <section className="daylight-page-top py-16 bg-background text-foreground">
-          <div className="container relative z-10">
-            <div className="max-w-3xl">
-              <h1>League Schedule</h1>
-              <p className="mt-6 mb-8">
-                Your one-stop view of practices, games, and league events.
-              </p>
 
-              <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
-                <Button 
-                  variant="default" 
-                  size="lg"
-                  onClick={() => setTeamModalOpen(true)}
-                  className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
-                >
-                  Find My Team
-                </Button>
-                <Button 
-                  variant="outline" 
-                  size="lg"
-                  onClick={scrollToSchedule}
-                  className="border border-primary bg-background text-primary hover:bg-muted font-semibold"
-                >
-                  View Calendar
-                </Button>
-              </div>
-            </div>
+      <main className="v1 flex-grow">
+        <PageHero heading="League Schedule">
+          <p className="v1-dek">Your one-stop view of practices, games, and league events.</p>
+          <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+            <button type="button" onClick={() => setTeamModalOpen(true)} className="btn-primary">Find My Team</button>
+            <button type="button" onClick={scrollToSchedule} className="btn-outline">View Calendar</button>
           </div>
-        </section>
+        </PageHero>
 
+        <div className="on-paper v1-doc bg-background">
         {/* Featured Upcoming Section */}
         {upcomingEvents.length > 0 && (
           <FeaturedEventsCarousel 
@@ -294,11 +277,11 @@ const Schedule = () => {
         )}
 
         {/* Interactive Schedule Section */}
-        <section id="schedule-section" className="py-12 md:py-16 bg-background" tabIndex={-1}>
-          <div className="container mx-auto px-4">
+        <section id="schedule-section" className="py-10 lg:py-16" tabIndex={-1}>
+          <div className="v1-wrap">
             <div className="mb-8">
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-3xl md:text-4xl font-heading font-bold">Interactive Schedule</h2>
+                <h2 className="v1-display v1-d3">Interactive Schedule</h2>
                 {isAdmin && (
                   <Button asChild variant="outline" size="sm">
                     <Link to="/admin/schedule">
@@ -382,88 +365,48 @@ const Schedule = () => {
           </div>
         </section>
 
-        {/* Important Dates Section */}
-        <section className="py-12 md:py-16 bg-background">
-          <div className="container mx-auto px-4">
-            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-8 md:mb-12 text-center">Important Dates - 2027 Season</h2>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 max-w-6xl mx-auto">
-              {[
-                
-                { date: shortDate(SEASON_2027.draftDay), title: "Draft Day", desc: "In-House teams are drafted" },
-                { date: shortDate(SEASON_2027.practicesBegin), title: "Practices begin", desc: "In-House practices start" },
-                { date: shortDate(SEASON_2027.openingDay), title: "Opening Day", desc: "Parade and first games" }
-              ].map((item, idx) => (
-                <Card key={idx}>
-                  <CardContent className="p-6 text-center">
-                    <p className="label-caps !text-xl text-primary mb-2">{item.date}</p>
-                    <h3 className="font-heading font-semibold text-lg mb-1">{item.title}</h3>
-                    <p className="text-sm text-muted-foreground font-sans">{item.desc}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+        </div>
+
+        {/* Important dates */}
+        <section aria-label="Important Dates - 2027 Season" className="lg:py-12">
+          <div className="lg:v1-wrap lg:grid lg:grid-cols-2 lg:items-center lg:gap-6">
+            <PhotoSection photo={PHOTOS.chalkLine} heading="Important Dates - 2027 Season" headingSize="v1-d3" className="min-h-[220px] lg:min-h-[300px] lg:rounded-[10px]" />
+            <DateRows
+              className="lg:rounded-[10px]"
+              items={[
+                { date: shortMonthDay(SEASON_2027.draftDay), label: "Draft Day: In-House teams are drafted" },
+                { date: shortMonthDay(SEASON_2027.practicesBegin), label: "Practices begin: In-House practices start" },
+                { date: shortMonthDay(SEASON_2027.openingDay), label: "Opening Day: Parade and first games", openingDay: true },
+              ]}
+            />
           </div>
         </section>
 
-        {/* Footer CTA Section */}
-        <section className="py-16 text-white" style={{ background: "var(--gradient-hero)" }}>
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-10 md:mb-12">
-              <h2 className="text-3xl md:text-5xl font-heading font-bold mb-4">Access Your Team Schedule</h2>
-              <p className="text-base md:text-xl max-w-2xl mx-auto opacity-95 font-sans leading-relaxed">
-                View complete schedules, game results, and standings on SportsConnect once the season begins.
-              </p>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 max-w-5xl mx-auto">
-              <Card className="bg-transparent border-white/20 shadow-none">
-                <CardContent className="p-6 md:p-8 text-center">
-                  <h3 className="text-2xl font-heading font-bold mb-3 text-white">SportsConnect</h3>
-                  <p className="text-white/90 mb-6 font-sans">
-                    Access team schedules, standings, and game results in real-time.
-                  </p>
-                  <Button 
-                    size="lg" 
-                    className="w-full bg-white text-primary hover:bg-white/90 font-heading font-semibold"
-                    onClick={() => window.open('https://leagues.bluesombrero.com/Default.aspx?tabid=2121019', '_blank')}
-                  >
-                    Open SportsConnect
-                  </Button>
-                </CardContent>
-              </Card>
-              
-              <Card className="bg-transparent border-white/20 shadow-none">
-                <CardContent className="p-6 md:p-8 text-center">
-                  <h3 className="text-2xl font-heading font-bold mb-3 text-white">Fields & Maps</h3>
-                  <p className="text-white/90 mb-6 font-sans">
-                    Find field locations, directions, and parking information.
-                  </p>
-                  <Button 
-                    size="lg" 
-                    className="w-full bg-white text-primary hover:bg-white/90 font-heading font-semibold"
-                    asChild
-                  >
-                    <Link to="/fields">View All Fields</Link>
-                  </Button>
-                </CardContent>
-              </Card>
-              
-              <Card className="bg-transparent border-white/20 shadow-none">
-                <CardContent className="p-6 md:p-8 text-center">
-                  <h3 className="text-2xl font-heading font-bold mb-3 text-white">Volunteer</h3>
-                  <p className="text-white/90 mb-6 font-sans">
-                    Help make game day special by volunteering for various roles.
-                  </p>
-                  <Button 
-                    size="lg" 
-                    className="w-full bg-white text-primary hover:bg-white/90 font-heading font-semibold"
-                    asChild
-                  >
-                    <Link to="/volunteer">Get Involved</Link>
-                  </Button>
-                </CardContent>
-              </Card>
+        {/* Where to go next */}
+        <section aria-labelledby="team-schedule" className="py-10 lg:pb-16 lg:pt-4">
+          <div className="v1-wrap">
+            <h2 id="team-schedule" className="v1-display v1-d3">Access Your Team Schedule</h2>
+            <p className="mt-3 max-w-[62ch] text-lg text-muted-foreground">
+              View complete schedules, game results, and standings on SportsConnect once the season begins.
+            </p>
+            <div className="mt-6 grid gap-2.5 md:grid-cols-3">
+              <div className="v1-tile flex flex-col">
+                <h3 className="v1-display v1-d4">SportsConnect</h3>
+                <p className="mt-2 flex-1">Access team schedules, standings, and game results in real-time.</p>
+                <a href="https://leagues.bluesombrero.com/Default.aspx?tabid=2121019" target="_blank" rel="noopener noreferrer" className="btn-primary mt-4">
+                  Open SportsConnect <ExternalMark />
+                </a>
+              </div>
+              <div className="v1-tile flex flex-col">
+                <h3 className="v1-display v1-d4">Fields & Maps</h3>
+                <p className="mt-2 flex-1">Find field locations, directions, and parking information.</p>
+                <Link to="/fields" className="btn-outline mt-4">View All Fields</Link>
+              </div>
+              <div className="v1-tile flex flex-col">
+                <h3 className="v1-display v1-d4">Volunteer</h3>
+                <p className="mt-2 flex-1">Help make game day special by volunteering for various roles.</p>
+                <Link to="/volunteer" className="btn-outline mt-4">Get Involved</Link>
+              </div>
             </div>
           </div>
         </section>

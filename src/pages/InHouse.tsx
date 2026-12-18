@@ -1,167 +1,119 @@
-import { Button } from "@/components/ui/button";
-import { IN_HOUSE_FEES_2027, IN_HOUSE_WEEKLY, feeLabel, feesNote, inHouseRegistrationRangeShort, inHouseSeasonLine, inHouseSeasonShort } from "@/config/season2027";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import InHouseAgeCards from "@/components/brand/InHouseAgeCards";
+import ActionBar from "@/components/brand/ActionBar";
+import DateRows from "@/components/brand/DateRows";
+import { InHouseDivisionRows } from "@/components/brand/InHouseAgeCards";
+import InHouseTeamTiles from "@/components/brand/InHouseTeamTiles";
+import LinkTile from "@/components/brand/LinkTile";
+import PageHero from "@/components/brand/PageHero";
+import PhotoSection from "@/components/brand/PhotoSection";
+import { HandoffBand } from "@/components/brand/SportsConnectSteps";
+import { PHOTOS } from "@/components/brand/photos";
+import {
+  IN_HOUSE_WEEKLY,
+  SEASON_2027,
+  SEASON_KEY_DATES,
+  SPORTSCONNECT_PORTAL_URL,
+  inHouseAgeSpanShort,
+  inHouseRegistrationRangeShort,
+  inHouseSeasonLine,
+  inHouseSeasonShort,
+} from "@/config/season2027";
 
 const InHouse = () => {
+  // The season itself: Draft Day through the Championship.
+  const seasonRows = SEASON_KEY_DATES.filter((d) => d.iso >= SEASON_2027.draftDay);
+
   return (
-    <div className="min-h-screen">
+    <div className="on-ink min-h-screen">
       <Header />
-      <main>
-        {/* Hero Section */}
-        <section className="daylight-page-top py-16 bg-background text-foreground">
-          <div className="container relative z-10">
-            <div className="max-w-3xl">
-              <h1>In-House Program</h1>
-              <p className="mt-6 mb-8">
-                Where every child plays, learns, and loves the game. Recreational baseball for ages 4-14 using MLB team names.
-              </p>
+      <main className="v1">
+        <PageHero photo={PHOTOS.park} heading="In-House Program">
+          <p className="v1-dek">
+            Where every child plays, learns, and loves the game. Recreational baseball for ages <span className="whitespace-nowrap">{inHouseAgeSpanShort}</span> using MLB team names.
+          </p>
+        </PageHero>
 
-              <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
-                <Button 
-                  variant="default" 
-                  size="lg"
-                  asChild
-                  className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
-                >
-                  <Link to="/in-house/schedule">View Schedule</Link>
-                </Button>
-                <Button 
-                  variant="outline" 
-                  size="lg"
-                  asChild
-                  className="border border-primary bg-background text-primary hover:bg-muted font-semibold"
-                >
-                  <Link to="/in-house/teams">View Teams</Link>
-                </Button>
-              </div>
+        <ActionBar href={SPORTSCONNECT_PORTAL_URL} title="Register now" detail="On SportsConnect" />
+        <HandoffBand />
+
+        {/* Divisions and fees. */}
+        <section className="on-paper bg-muted py-10 lg:py-16" aria-labelledby="fees">
+          <div className="v1-wrap">
+            <h2 id="fees" className="v1-display v1-d3">2027 fees</h2>
+            <InHouseDivisionRows className="mt-5 lg:mt-7" />
+          </div>
+        </section>
+
+        {/* Why In-House, then the teams. */}
+        <section aria-labelledby="why" className="py-10 lg:py-16">
+          <div className="v1-wrap lg:grid lg:grid-cols-2 lg:gap-12">
+            <div>
+              <h2 id="why" className="v1-display v1-d3">Why In-House?</h2>
+              <ul className="mt-5 grid grid-cols-2 gap-2.5">
+                {["No tryouts.", "Everyone plays.", "The fee includes a jersey and hat.", "Games are on CDBL fields."].map((fact) => (
+                  <li key={fact} className="v1-tile !text-white font-semibold leading-snug">{fact}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="mt-10 lg:mt-0">
+              <h2 className="v1-display v1-d3">Teams & Divisions</h2>
+              <InHouseTeamTiles className="mt-5" />
+              <Link to="/in-house/teams" className="btn-outline mt-5">View Teams</Link>
             </div>
           </div>
         </section>
 
-        {/* Sub-page Navigation Grid */}
-        <section className="py-10 bg-muted/50 border-b">
-          <div className="container">
-            <p className="label-caps text-muted-foreground mb-5">Explore the Program</p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {[
-                { to: "/in-house/teams", label: "Teams & Divisions", desc: "See all divisions and meet your team" },
-                { to: "/volunteer", label: "Volunteer", desc: "Help coach or support the league" },
-                { to: "/in-house/schedule", label: "Schedule", desc: "View game dates and times" },
-                { to: "/in-house/rules", label: "Rules & FAQ", desc: "Division rules and common questions" },
-              ].map(({ to, label, desc }) => (
-                <Link
-                  key={to}
-                  to={to}
-                  className="flex flex-col gap-2 p-4 rounded-lg border bg-card text-card-foreground shadow-sm hover:border-primary hover:shadow-md transition-all group"
-                >
-                  <span className="font-semibold text-sm leading-tight">{label}</span>
-                  <span className="text-xs text-muted-foreground leading-snug">{desc}</span>
-                </Link>
-              ))}
+        {/* What to expect. */}
+        <section aria-label="What to Expect" className="lg:pb-12">
+          <div className="lg:v1-wrap lg:grid lg:grid-cols-2 lg:items-stretch lg:gap-6">
+            <PhotoSection photo={PHOTOS.chalkLine} heading="What to Expect" headingSize="v1-d3" className="min-h-[220px] lg:min-h-[340px] lg:rounded-[10px]" />
+            <div>
+              <DateRows items={seasonRows} className="lg:rounded-[10px]" />
+            </div>
+          </div>
+          <div className="v1-wrap mt-6 grid gap-2.5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-6">
+            <div className="v1-tile">
+              <h3 className="v1-display v1-d4">2027 season: {inHouseSeasonShort}</h3>
+              <p className="mt-2 max-w-[62ch]">{inHouseSeasonLine}</p>
+              <p className="mt-4 font-semibold text-white">Typical week, by division</p>
+              <ul className="mt-2 space-y-1.5">
+                {IN_HOUSE_WEEKLY.map((w) => (
+                  <li key={w.divisions}><strong>{w.divisions}:</strong> {w.load}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="v1-tile">
+              <h3 className="v1-display v1-d4">What's Included</h3>
+              <ul className="mt-3 space-y-1.5">
+                <li>Official CDBL jersey</li>
+                <li>Team hat</li>
+                <li>Volunteer coaches</li>
+                <li>End-of-season tournament</li>
+              </ul>
             </div>
           </div>
         </section>
 
-        {/* The facts */}
-        <section className="py-16 bg-muted/30">
-          <div className="container max-w-3xl">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Why In-House?</h2>
-            <ul className="space-y-3 text-lg list-disc pl-6 marker:text-primary">
-              <li>No tryouts.</li>
-              <li>Everyone plays.</li>
-              <li>The fee includes a jersey and hat.</li>
-              <li>Games are on CDBL fields.</li>
-            </ul>
+        {/* The rest of the program. */}
+        <section aria-label="Explore the Program" className="py-6 lg:pb-12 lg:pt-0">
+          <div className="v1-wrap grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+            <LinkTile to="/in-house/teams" title="Teams & Divisions" line="See all divisions and meet your team" />
+            <LinkTile to="/volunteer" title="Volunteer" line="Help coach or support the league" />
+            <LinkTile to="/in-house/schedule" title="Schedule" line="View game dates and times" />
+            <LinkTile to="/in-house/rules" title="Rules & FAQ" line="Division rules and common questions" />
           </div>
         </section>
 
-        {/* Season Overview */}
-        <section className="py-16 bg-background">
-          <div className="container max-w-4xl">
-            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">What to Expect</h2>
-
-            <div className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle>2027 season: {inHouseSeasonShort}</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <p className="text-muted-foreground">{inHouseSeasonLine}</p>
-                  <div>
-                    <p className="font-semibold mb-2">Typical week, by division</p>
-                    <ul className="space-y-1 text-muted-foreground">
-                      {IN_HOUSE_WEEKLY.map((w) => (
-                        <li key={w.divisions}><strong>{w.divisions}:</strong> {w.load}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle>What's Included</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2 text-muted-foreground list-disc pl-5">
-                    <li>Official CDBL jersey</li>
-                    <li>Team hat</li>
-                    <li>Volunteer coaches</li>
-                    <li>End-of-season tournament</li>
-                  </ul>
-                </CardContent>
-              </Card>
-
-              <div>
-                <h3 className="mb-4">2027 fees</h3>
-                <InHouseAgeCards />
-              </div>
-            </div>
-
-            <div className="mt-12 text-center">
-              <Button size="lg" variant="hero" asChild>
-                <Link to="/in-house/schedule">View the Full Schedule</Link>
-              </Button>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-16 bg-primary text-primary-foreground">
-          <div className="container text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Play Ball?</h2>
-            <p className="text-xl mb-8 max-w-2xl mx-auto">
-              2027 In-House registration runs {inHouseRegistrationRangeShort}.
-            </p>
-            <div className="flex flex-wrap gap-4 justify-center">
-              <Button 
-                variant="default" 
-                size="lg"
-                asChild
-                className="bg-white text-primary hover:bg-white/90 shadow-lg font-semibold"
-              >
-                <Link to="/registration">Registration info</Link>
-              </Button>
-              <Button 
-                variant="outline" 
-                size="lg"
-                asChild
-                className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-carolina hover:border-white font-semibold"
-              >
-                <Link to="/schedule">View Schedule</Link>
-              </Button>
-              <Button 
-                variant="outline" 
-                size="lg"
-                asChild
-                className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-carolina hover:border-white font-semibold"
-              >
-                <Link to="/new-to-cdbl">New to CDBL?</Link>
-              </Button>
+        <section aria-labelledby="ready" className="border-t border-border py-10 lg:py-16">
+          <div className="v1-wrap">
+            <h2 id="ready" className="v1-display v1-d3">Ready to Play Ball?</h2>
+            <p className="mt-3 text-lg text-muted-foreground">2027 In-House registration runs {inHouseRegistrationRangeShort}.</p>
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+              <Link to="/registration" className="btn-white">Registration info</Link>
+              <Link to="/schedule" className="btn-outline">View Schedule</Link>
+              <Link to="/new-to-cdbl" className="btn-outline">New to CDBL?</Link>
             </div>
           </div>
         </section>

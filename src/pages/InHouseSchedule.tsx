@@ -1,183 +1,108 @@
-import { Button } from "@/components/ui/button";
-import { SEASON_2027, fullDate, schedulePendingMessage } from "@/config/season2027";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Calendar, Clock, MapPin, ExternalLink } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import DateRows from "@/components/brand/DateRows";
+import ExternalMark from "@/components/brand/ExternalMark";
+import PageHero from "@/components/brand/PageHero";
+import PhotoSection from "@/components/brand/PhotoSection";
+import { PHOTOS } from "@/components/brand/photos";
+import { IN_HOUSE_FEES_2027, SEASON_2027, schedulePendingMessage, shortMonthDay } from "@/config/season2027";
+
+const TEAM_SCHEDULE_URL = "https://leagues.bluesombrero.com/Default.aspx?tabid=2121019";
+
+/** "Ages 13-18" for a pair of divisions, read from the season config. */
+const agesFor = (first: string, last: string) => {
+  const low = IN_HOUSE_FEES_2027.find((d) => d.key === first)?.ages.split("-")[0];
+  const high = IN_HOUSE_FEES_2027.find((d) => d.key === last)?.ages.split("-")[1];
+  return `Ages ${low}-${high}`;
+};
+
+const GROUPS = [
+  {
+    title: `T-Ball & Pinto (${agesFor("tball", "pinto")})`,
+    times: ["Weekdays: 6:00 PM - 7:30 PM", "Saturdays: 9:00 AM - 12:00 PM"],
+    season: "12-14 games (April - June)",
+    location: "Plato Center Fields",
+  },
+  {
+    title: `Mustang & Bronco (${agesFor("mustang", "bronco")})`,
+    times: ["Weekdays: 6:00 PM - 8:00 PM", "Saturdays: 9:00 AM - 3:00 PM"],
+    season: "16-18 games (April - July)",
+    location: "Plato Center Fields",
+  },
+  {
+    title: `Pony & Colt (${agesFor("pony", "colt")})`,
+    times: ["Weekdays: 6:30 PM - 9:00 PM", "Weekends: Variable"],
+    season: "18-20 games (April - July)",
+    location: "Stonebrook Fields",
+  },
+];
 
 const InHouseSchedule = () => {
   return (
-    <div className="min-h-screen">
+    <div className="on-ink min-h-screen">
       <Header />
-      <main>
-        {/* Hero Section */}
-        <section 
-          className="relative py-16 md:py-24 text-primary-foreground overflow-hidden"
-          style={{ background: 'var(--gradient-hero)' }}
-        >
-          <div className="container">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">In-House League Schedule</h1>
-            <p className="text-xl mb-8 max-w-2xl">View game schedules and important dates for all In-House divisions.</p>
-            <Button 
-              size="lg" 
-              variant="hero"
-              onClick={() => window.open('https://leagues.bluesombrero.com/Default.aspx?tabid=2121019', '_blank')}
-              className="bg-background text-foreground hover:bg-background/90"
-            >
-              View Full Schedule on SportsConnect <ExternalLink className="ml-2 h-5 w-5" />
-            </Button>
+      <main className="v1">
+        <PageHero heading="In-House League Schedule">
+          <p className="v1-dek">View game schedules and important dates for all In-House divisions.</p>
+          <a href={TEAM_SCHEDULE_URL} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6 !whitespace-normal py-2 text-center">
+            View Full Schedule on SportsConnect <ExternalMark />
+          </a>
+        </PageHero>
+
+        <section aria-label="Important Dates - 2027 Season" className="lg:pb-12">
+          <div className="lg:v1-wrap lg:grid lg:grid-cols-2 lg:items-center lg:gap-6">
+            <PhotoSection photo={PHOTOS.chalkLine} heading="Important Dates - 2027 Season" headingSize="v1-d3" className="min-h-[220px] lg:min-h-[300px] lg:rounded-[10px]" />
+            <DateRows
+              className="lg:rounded-[10px]"
+              items={[
+                { date: shortMonthDay(SEASON_2027.draftDay), label: "Draft Day: In-House teams are drafted" },
+                { date: shortMonthDay(SEASON_2027.practicesBegin), label: "Practices begin: In-House practices start" },
+                { date: shortMonthDay(SEASON_2027.openingDay), label: "Opening Day: Parade and first games", openingDay: true },
+              ]}
+            />
           </div>
         </section>
 
-        {/* Key Dates Section */}
-        <section className="py-16 bg-background">
-          <div className="container">
-            <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">Important Dates - 2027 Season</h2>
-            
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-              {[
-                { date: fullDate(SEASON_2027.draftDay), title: "Draft Day", desc: "In-House teams are drafted" },
-                { date: fullDate(SEASON_2027.practicesBegin), title: "Practices begin", desc: "In-House practices start" },
-                { date: fullDate(SEASON_2027.openingDay), title: "Opening Day", desc: "Parade and first games" },
-              ].map((item) => (
-                <Card key={item.title}>
-                  <CardHeader>
-                    <Calendar className="h-8 w-8 text-primary mb-2" />
-                    <CardTitle>{item.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-2xl font-bold text-primary mb-2">{item.date}</p>
-                    <p className="text-muted-foreground">{item.desc}</p>
-                  </CardContent>
-                </Card>
+        <section className="on-paper bg-muted py-10 lg:py-16" aria-labelledby="by-division">
+          <div className="v1-wrap">
+            <h2 id="by-division" className="v1-display v1-d3">Game Schedules by Division</h2>
+            <p className="mt-3 max-w-[62ch] text-muted-foreground">
+              {schedulePendingMessage} Typical game times by division are shown below.
+            </p>
+
+            <div className="mt-6 grid gap-3 md:grid-cols-3 lg:gap-4">
+              {GROUPS.map((group) => (
+                <article key={group.title} className="rounded-[10px] bg-card p-5" style={{ boxShadow: "var(--v1-shadow-card)" }}>
+                  <h3 className="v1-display v1-d4">{group.title}</h3>
+                  <dl className="mt-4 space-y-3">
+                    <div>
+                      <dt className="v1-label text-primary">Game Times</dt>
+                      {group.times.map((t) => <dd key={t} className="text-muted-foreground">{t}</dd>)}
+                    </div>
+                    <div>
+                      <dt className="v1-label text-primary">Season Length</dt>
+                      <dd className="text-muted-foreground">{group.season}</dd>
+                    </div>
+                    <div>
+                      <dt className="v1-label text-primary">Locations</dt>
+                      <dd className="text-muted-foreground">{group.location}</dd>
+                    </div>
+                  </dl>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Game Schedule Info */}
-        <section className="py-16 bg-muted/30">
-          <div className="container">
-            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">Game Schedules by Division</h2>
-            <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-              {schedulePendingMessage} Typical game times by division are shown below.
-            </p>
-
-            <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-              <Card>
-                <CardHeader>
-                  <CardTitle>T-Ball & Pinto (Ages 4-8)</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    <div className="flex items-start gap-3">
-                      <Clock className="h-5 w-5 text-primary mt-0.5" />
-                      <div>
-                        <p className="font-semibold">Game Times</p>
-                        <p className="text-muted-foreground">Weekdays: 6:00 PM - 7:30 PM</p>
-                        <p className="text-muted-foreground">Saturdays: 9:00 AM - 12:00 PM</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <Calendar className="h-5 w-5 text-primary mt-0.5" />
-                      <div>
-                        <p className="font-semibold">Season Length</p>
-                        <p className="text-muted-foreground">12-14 games (April - June)</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <MapPin className="h-5 w-5 text-primary mt-0.5" />
-                      <div>
-                        <p className="font-semibold">Locations</p>
-                        <p className="text-muted-foreground">Plato Center Fields</p>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle>Mustang & Bronco (Ages 9-12)</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    <div className="flex items-start gap-3">
-                      <Clock className="h-5 w-5 text-primary mt-0.5" />
-                      <div>
-                        <p className="font-semibold">Game Times</p>
-                        <p className="text-muted-foreground">Weekdays: 6:00 PM - 8:00 PM</p>
-                        <p className="text-muted-foreground">Saturdays: 9:00 AM - 3:00 PM</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <Calendar className="h-5 w-5 text-primary mt-0.5" />
-                      <div>
-                        <p className="font-semibold">Season Length</p>
-                        <p className="text-muted-foreground">16-18 games (April - July)</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <MapPin className="h-5 w-5 text-primary mt-0.5" />
-                      <div>
-                        <p className="font-semibold">Locations</p>
-                        <p className="text-muted-foreground">Plato Center Fields</p>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle>Pony & Colt (Ages 13-14)</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    <div className="flex items-start gap-3">
-                      <Clock className="h-5 w-5 text-primary mt-0.5" />
-                      <div>
-                        <p className="font-semibold">Game Times</p>
-                        <p className="text-muted-foreground">Weekdays: 6:30 PM - 9:00 PM</p>
-                        <p className="text-muted-foreground">Weekends: Variable</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <Calendar className="h-5 w-5 text-primary mt-0.5" />
-                      <div>
-                        <p className="font-semibold">Season Length</p>
-                        <p className="text-muted-foreground">18-20 games (April - July)</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <MapPin className="h-5 w-5 text-primary mt-0.5" />
-                      <div>
-                        <p className="font-semibold">Locations</p>
-                        <p className="text-muted-foreground">Stonebrook Fields</p>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-16 bg-primary text-primary-foreground">
-          <div className="container text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">View Your Team Schedule</h2>
-            <p className="text-xl mb-8 max-w-2xl mx-auto">
+        <section aria-labelledby="team-schedule" className="py-10 lg:py-16">
+          <div className="v1-wrap">
+            <h2 id="team-schedule" className="v1-display v1-d3">View Your Team Schedule</h2>
+            <p className="mt-3 max-w-[62ch] text-lg text-muted-foreground">
               Once the season begins, you can view your team's complete schedule, game results, and standings on SportsConnect.
             </p>
-            <Button 
-              variant="default" 
-              size="lg"
-              onClick={() => window.open('https://leagues.bluesombrero.com/Default.aspx?tabid=2121019', '_blank')}
-              className="bg-white text-primary hover:bg-white/90 shadow-lg font-semibold"
-            >
-              Access SportsConnect <ExternalLink className="ml-2 h-5 w-5" />
-            </Button>
+            <a href={TEAM_SCHEDULE_URL} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6">
+              Access SportsConnect <ExternalMark />
+            </a>
           </div>
         </section>
       </main>

@@ -29,10 +29,10 @@ describe("2027 fees and season wording", () => {
   it("lists the board-confirmed 2027 In-House fees, with Bronco at the Mustang price", async () => {
     const { IN_HOUSE_FEES_2027, feeLabel, inHouseFeeFor, inHouseFeeRange } = await import("./season2027");
     expect(IN_HOUSE_FEES_2027.map((d) => `${d.name} ${feeLabel(d.fee)}`)).toEqual([
-      "T-Ball $195", "Pinto $250", "Mustang $275", "Bronco $275", "Pony $335", "Colt TBD",
+      "T-Ball $195", "Pinto $250", "Mustang $275", "Bronco $275", "Pony $335", "Colt $360",
     ]);
     expect(inHouseFeeFor("Bronco")).toBe(inHouseFeeFor("Mustang"));
-    expect(inHouseFeeRange).toBe("$195-$335");
+    expect(inHouseFeeRange).toBe("$195-$360");
   });
   it("states the In-House season dates one way", async () => {
     const { inHouseSeasonLine, inHouseWeeklyFor } = await import("./season2027");
@@ -59,27 +59,36 @@ describe("on deck dates", () => {
   });
 });
 
-describe("division registration links", () => {
-  it("has one entry per division and falls back to the parent portal until a link is supplied", async () => {
-    const { IN_HOUSE_FEES_2027, SPORTSCONNECT_PORTAL_URL, divisionRegistrationUrl, divisionRegistrationUrls } = await import("./season2027");
-    expect(Object.keys(divisionRegistrationUrls)).toEqual(["tball", "pinto", "mustang", "bronco", "pony", "colt"]);
-    expect(IN_HOUSE_FEES_2027.map((d) => d.key)).toEqual(Object.keys(divisionRegistrationUrls));
-    expect(divisionRegistrationUrl("pinto")).toBe(SPORTSCONNECT_PORTAL_URL);
-    const withLink = { ...divisionRegistrationUrls, pinto: "https://example.org/pinto" };
-    expect(divisionRegistrationUrl("pinto", withLink)).toBe("https://example.org/pinto");
-    expect(divisionRegistrationUrl("pony", withLink)).toBe(SPORTSCONNECT_PORTAL_URL);
+describe("SportsConnect hand-off", () => {
+  it("sends every division to the one parent portal", async () => {
+    const { SPORTSCONNECT_PORTAL_URL, inHouseRegistrationUrl } = await import("./season2027");
+    expect(inHouseRegistrationUrl).toBe("https://registration.bluesombrero.com/84830");
+    expect(inHouseRegistrationUrl).toBe(SPORTSCONNECT_PORTAL_URL);
   });
-  it("names divisions without a fee instead of showing a price", async () => {
-    const { noFeeDivisionsNote } = await import("./season2027");
-    expect(noFeeDivisionsNote).toBe("Colt, ages 15+: fee TBD.");
+  it("gives the three steps and the closing line", async () => {
+    const { SPORTSCONNECT_STEPS, registrationClosesLine } = await import("./season2027");
+    expect([...SPORTSCONNECT_STEPS]).toEqual([
+      "Sign in or create your SportsConnect account.",
+      'Choose "Register My Players".',
+      'Pick "2027 In-House Registration". We place your player by age.',
+    ]);
+    expect(registrationClosesLine).toBe("Registration closes March 6. No late sign-ups.");
+  });
+  it("lists Colt as ages 15 to 18 at $360, with no division left without a fee", async () => {
+    const { IN_HOUSE_FEES_2027, noFeeDivisionsNote, inHouseAgeSpan } = await import("./season2027");
+    const colt = IN_HOUSE_FEES_2027.find((d) => d.key === "colt");
+    expect(colt?.ages).toBe("15-18");
+    expect(colt?.fee).toBe(360);
+    expect(noFeeDivisionsNote).toBe("");
+    expect(inHouseAgeSpan).toBe("4 to 18");
   });
 });
 
 describe("homepage hero line", () => {
   it("gives the sign-up window from the board dates until registration closes", async () => {
     const { homeHeroSubline } = await import("./season2027");
-    expect(homeHeroSubline("2026-12-18")).toBe("Sign-ups run January 1 to March 6. Ages 4 to 14, no tryouts.");
-    expect(homeHeroSubline("2027-03-06")).toBe("Sign-ups run January 1 to March 6. Ages 4 to 14, no tryouts.");
+    expect(homeHeroSubline("2026-12-18")).toBe("Sign-ups run January 1 to March 6. Ages 4 to 18, no tryouts.");
+    expect(homeHeroSubline("2027-03-06")).toBe("Sign-ups run January 1 to March 6. Ages 4 to 18, no tryouts.");
     expect(homeHeroSubline("2027-03-07")).toBe("2027 In-House registration is closed.");
   });
 });

@@ -28,7 +28,7 @@ const AgeCard = ({ ages, name, type, fee, href }: AgeCardProps) => {
     </>
   );
   return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="v1-age-card" data-testid="age-card" aria-label={`${name}, ages ${ages}, ${fee}. Register on SportsConnect`}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className="v1-age-card" data-testid="age-card" aria-label={`${name}, ages ${ages}, ${fee}. Register on SportsConnect (opens in a new tab)`}>
       {inner}
     </a>
   ) : (

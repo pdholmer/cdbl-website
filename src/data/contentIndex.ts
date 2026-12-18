@@ -24,7 +24,7 @@ export const contentIndex: ContentItem[] = [
   {
     title: "In-House Baseball Program",
     path: "/in-house",
-    content: "In-House recreational baseball MLB teams Cardinals Cubs Dodgers Giants Athletics T-Ball Pinto Mustang Bronco Pony Colt ages 4-15+ no tryouts all skill levels $75-$155 local games weeknight Saturday affordable family friendly neighborhood baseball fundamentals sportsmanship teamwork April June July",
+    content: "In-House recreational baseball MLB teams Cardinals Cubs Dodgers Giants Athletics T-Ball Pinto Mustang Bronco Pony Colt ages 4-18 no tryouts all skill levels $75-$155 local games weeknight Saturday affordable family friendly neighborhood baseball fundamentals sportsmanship teamwork April June July",
     category: "Programs",
     priority: 100,
   },
@@ -51,7 +51,7 @@ export const contentIndex: ContentItem[] = [
   {
     title: "Teams & Rosters - In-House League",
     path: "/in-house/teams",
-    content: "Teams Rosters In-House League T-Ball Division Ages 4-6 Pinto Division Ages 7-8 Coach Pitch Division Ages 9-10 Player Pitch Mustang Bronco Division Ages 11-12 Pony Division Ages 13-14 Colt Division Ages 15+ recreational teams balanced competitive play 2026 season underway",
+    content: "Teams Rosters In-House League T-Ball Division Ages 4-6 Pinto Division Ages 7-8 Coach Pitch Division Ages 9-10 Player Pitch Mustang Bronco Division Ages 11-12 Pony Division Ages 13-14 Colt Division Ages 15-18 recreational teams balanced competitive play 2026 season underway",
     category: "Teams",
     priority: 95,
   },

@@ -1,33 +1,82 @@
-import { Button } from "@/components/ui/button";
-import { IN_HOUSE_FEES_2027, SEASON_2027, SPORTSCONNECT_PORTAL_URL, feeLabel, feesNote, fullDate, inHouseFeeRange, inHouseRegistrationMessage, inHouseRegistrationRange, inHouseRegistrationState, inHouseSeasonShort, inHouseTournamentDates, inHouseWeeklySummary, monthDay, travelTryoutDates } from "@/config/season2027";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import InHouseAgeCards from "@/components/brand/InHouseAgeCards";
+import ActionBar from "@/components/brand/ActionBar";
+import DateRows from "@/components/brand/DateRows";
+import { InHouseDivisionRows } from "@/components/brand/InHouseAgeCards";
+import LinkTile from "@/components/brand/LinkTile";
+import PageHero from "@/components/brand/PageHero";
+import RegisterButton from "@/components/brand/RegisterButton";
+import SportsConnectSteps, { HandoffBand } from "@/components/brand/SportsConnectSteps";
+import ExternalMark from "@/components/brand/ExternalMark";
+import { PHOTOS } from "@/components/brand/photos";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Skeleton } from "@/components/ui/skeleton";
 import { usePrograms } from "@/hooks/usePrograms";
 import { useAllPrograms } from "@/hooks/useAllPrograms";
 import { useFAQs } from "@/hooks/useFAQs";
-import { Skeleton } from "@/components/ui/skeleton";
+import {
+  SEASON_2027,
+  SPORTSCONNECT_PORTAL_URL,
+  inHouseAgeSpanShort,
+  inHouseDivisionSpan,
+  inHouseFeeRange,
+  inHouseRegistrationMessage,
+  inHouseRegistrationRange,
+  inHouseSeasonShort,
+  inHouseTournamentDates,
+  inHouseWeeklySummary,
+  shortMonthDay,
+  travelTryoutDates,
+} from "@/config/season2027";
+
+const shortRange = (text: string) => text.replace(/([A-Z][a-z]{2})[a-z]+ /g, "$1 ").replace(/, \d{4}$/, "");
+
+/** Shown only while the league's own questions are loading or missing. */
+const FALLBACK_FAQS = [
+  {
+    id: "scholarships",
+    question: "Are scholarships or financial assistance available?",
+    answer:
+      "Yes! CDBL is committed to making baseball accessible to all families. We offer need-based scholarships and payment plans. Contact our Treasurer at treasurer@cdbaseball.org or 847-531-3237 for confidential assistance.",
+  },
+  {
+    id: "siblings",
+    question: "Do you offer sibling discounts or family caps?",
+    answer:
+      "Yes! Families registering multiple children receive a 10% discount on the second child and 15% on additional children. Maximum family fee is capped at $400 for in-house programs.",
+  },
+  {
+    id: "equipment",
+    question: "What equipment does my child need?",
+    answer:
+      "CDBL provides jerseys and hats. Players need: glove, bat (or can borrow team bats), helmet (face guard optional), baseball pants, cleats (no metal under age 13), athletic cup (recommended for all players), and water bottle. Catchers gear is provided by the league.",
+  },
+  {
+    id: "volunteer",
+    question: "What volunteer commitments are required?",
+    answer:
+      "All families are asked to volunteer for 2 concession stand shifts per season and help with one league event (opening day, field cleanup, etc.). Coaching and assistant coaching positions are always welcome but not required.",
+  },
+];
 
 const Registration = () => {
   const { isLoading: programsLoading } = usePrograms();
   const { travelProgram } = useAllPrograms();
   const { faqs: allFaqs, isLoading: faqsLoading } = useFAQs();
   // In-House questions only; Travel questions live on /travel/faq.
-  const faqs = allFaqs?.filter((faq) => !travelProgram?.id || faq.program_id !== travelProgram.id);
+  const inHouseFaqs = allFaqs?.filter((faq) => !travelProgram?.id || faq.program_id !== travelProgram.id);
+  const faqs = inHouseFaqs && inHouseFaqs.length > 0 ? inHouseFaqs : FALLBACK_FAQS;
 
   const tryoutUrl = (travelProgram as any)?.tryout_registration_url?.trim() || null;
   const coachUrl = (travelProgram as any)?.coach_registration_url?.trim() || null;
   const showTravelBanner = Boolean(tryoutUrl || coachUrl);
 
   const isLoading = programsLoading || faqsLoading;
-  const registrationState = inHouseRegistrationState();
   const registrationMessage = inHouseRegistrationMessage();
 
   // In-House vs Travel, one row per fact. Phones show these as cards, wider screens as a table.
   const comparison: [string, string, string][] = [
-    ["Age Groups", "Ages 4-14 (T-Ball through Pony)", "Ages 8-14 (8U through 14U)"],
+    ["Age Groups", `Ages ${inHouseAgeSpanShort} (${inHouseDivisionSpan})`, "Ages 8-14 (8U through 14U)"],
     ["Registration Fee", `${inHouseFeeRange} per season`, "See Travel registration for fees"],
     ["Time Commitment", inHouseWeeklySummary, "Practices set by each team, plus games and 5-8 weekend tournaments"],
     ["Season Length", inHouseSeasonShort, "Winter training from January, games April through July"],
@@ -37,181 +86,131 @@ const Registration = () => {
     ["Best For", "Learning fundamentals, having fun, all skill levels", "Experienced players seeking advanced competition"],
   ];
 
+  const seasonDates = [
+    { date: shortMonthDay(SEASON_2027.inHouseRegistrationOpens), label: "In-House registration opens" },
+    { date: shortMonthDay(SEASON_2027.inHouseRegistrationCloses), label: "In-House registration closes" },
+    { date: shortMonthDay(SEASON_2027.draftDay), label: "In-House Draft Day" },
+    { date: shortMonthDay(SEASON_2027.practicesBegin), label: "In-House practices begin" },
+    { date: shortMonthDay(SEASON_2027.openingDay), label: "Opening Day parade and first games", openingDay: true },
+    { date: shortRange(inHouseTournamentDates), label: "In-House Tournament" },
+    { date: shortMonthDay(SEASON_2027.inHouseChampionship), label: "Championship" },
+    { date: shortMonthDay(SEASON_2027.travelTryoutRegistrationOpens), label: "Travel tryout registration opens" },
+    { date: shortRange(travelTryoutDates), label: "2027 Travel tryouts" },
+  ];
+
   return (
-    <div className="min-h-screen">
+    <div className="on-ink min-h-screen">
       <Header />
-      <main>
-        {/* Hero Section - Registration Closed */}
-        <section 
-          className="relative py-16 md:py-24 text-primary-foreground overflow-hidden"
-          style={{ background: 'var(--gradient-hero)' }}
-        >
-          <div className="container">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">{registrationMessage}</h1>
-            <p className="text-xl max-w-2xl mb-8">
-              2027 In-House registration runs {inHouseRegistrationRange} on SportsConnect.
-            </p>
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
-              {registrationState === "open" && (
-                <Button size="lg" asChild className="bg-white text-primary hover:bg-white/90 font-semibold">
-                  <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer">Register on SportsConnect</a>
-                </Button>
-              )}
-              <Button size="lg" asChild className="bg-white text-primary hover:bg-white/90 font-semibold">
-                <Link to="/schedule">View Schedule</Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-primary font-semibold">
-                <Link to="/in-house/teams">View Teams</Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-primary font-semibold">
-                <Link to="/volunteer">Volunteer</Link>
-              </Button>
-            </div>
-          </div>
+      <main className="v1">
+        <PageHero photo={PHOTOS.mound} heading={registrationMessage}>
+          <p className="v1-dek">2027 In-House registration runs {inHouseRegistrationRange} on SportsConnect.</p>
+        </PageHero>
+
+        <ActionBar href={SPORTSCONNECT_PORTAL_URL} title="Register now" detail="On SportsConnect" />
+        <HandoffBand />
+
+        {/* Opens and closes, side by side. */}
+        <section aria-label="Registration window" className="pb-6 lg:pb-10">
+          <div className="v1-wrap"><div className="grid grid-cols-2 gap-2.5 lg:max-w-2xl">
+            {[
+              { label: "Opens", iso: SEASON_2027.inHouseRegistrationOpens },
+              { label: "Closes", iso: SEASON_2027.inHouseRegistrationCloses },
+            ].map((item) => (
+              <div key={item.label} className="v1-tile">
+                <p className="v1-label !text-white/80">{item.label}</p>
+                <p className="v1-display v1-d3 mt-2 !text-white">{shortMonthDay(item.iso)}</p>
+              </div>
+            ))}
+          </div></div>
         </section>
 
-        {/* 2027 Travel Registration Open Announcement */}
+        {/* Travel sign-ups, shown only when the league has posted the links. */}
         {showTravelBanner && (
-          <section className="py-8 text-primary-foreground border-t border-white/20" style={{ background: 'var(--gradient-hero)' }}>
-            <div className="container">
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                <div className="flex items-start gap-3">
-                  <div>
-                    <p className="label-caps !text-xs inline-flex rounded-pill bg-white text-primary px-3 py-1 mb-2">Now Open</p>
-                    <h2 className="text-xl md:text-2xl font-bold leading-tight">
-                      2027 Travel Tryouts & Travel Coach Registration
-                    </h2>
-                    <p className="text-sm md:text-base opacity-90 mt-1">
-                      Sign up for the CDBL Rockets 2027 season. Tryouts are {travelTryoutDates}.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex flex-col sm:flex-row gap-2 w-full md:w-auto flex-shrink-0">
-                  {tryoutUrl && (
-                    <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90 font-semibold">
-                      <a href={tryoutUrl} target="_blank" rel="noopener noreferrer">
-                        Register for Tryouts
-                      </a>
-                    </Button>
-                  )}
-                  {coachUrl && (
-                    <Button asChild size="lg" variant="outline" className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-primary font-semibold">
-                      <a href={coachUrl} target="_blank" rel="noopener noreferrer">
-                        Coach Registration
-                      </a>
-                    </Button>
-                  )}
-                </div>
+          <section aria-labelledby="travel-open" style={{ background: "var(--v1-navy-field)" }} className="py-8 text-white">
+            <div className="v1-wrap flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+              <div>
+                <p className="v1-label">Now Open</p>
+                <h2 id="travel-open" className="v1-display v1-d4 mt-2">2027 Travel Tryouts & Travel Coach Registration</h2>
+                <p className="mt-2 max-w-[60ch]">Sign up for the CDBL Rockets 2027 season. Tryouts are {travelTryoutDates}.</p>
+              </div>
+              <div className="flex flex-col gap-2.5 sm:flex-row">
+                {tryoutUrl && (
+                  <a href={tryoutUrl} target="_blank" rel="noopener noreferrer" className="btn-white">Register for Tryouts <ExternalMark /></a>
+                )}
+                {coachUrl && (
+                  <a href={coachUrl} target="_blank" rel="noopener noreferrer" className="btn-outline">Coach Registration <ExternalMark /></a>
+                )}
               </div>
             </div>
           </section>
         )}
 
-        {/* Key Information Cards */}
-        <section className="py-16 bg-background">
-          <div className="container">
-            {isLoading ? (
-              <div className="grid md:grid-cols-3 gap-6 mb-12">
-                {[1, 2, 3].map((i) => (
-                  <Card key={i}>
-                    <CardHeader>
-                      <Skeleton className="h-6 w-32" />
-                    </CardHeader>
-                    <CardContent>
-                      <Skeleton className="h-4 w-full mb-2" />
-                      <Skeleton className="h-4 w-full mb-2" />
-                      <Skeleton className="h-4 w-3/4" />
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            ) : (
-              <div className="grid md:grid-cols-2 gap-6 mb-12">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Season Dates</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-2 text-muted-foreground">
-                      <li><strong>In-House registration opens:</strong> {fullDate(SEASON_2027.inHouseRegistrationOpens)}</li>
-                      <li><strong>In-House registration closes:</strong> {fullDate(SEASON_2027.inHouseRegistrationCloses)}</li>
-                      <li><strong>In-House Draft Day:</strong> {fullDate(SEASON_2027.draftDay)}</li>
-                      <li><strong>In-House practices begin:</strong> {fullDate(SEASON_2027.practicesBegin)}</li>
-                      <li><strong>Opening Day parade and first games:</strong> {fullDate(SEASON_2027.openingDay)}</li>
-                      <li><strong>In-House Tournament:</strong> {inHouseTournamentDates}, 2027</li>
-                      <li><strong>Championship:</strong> {fullDate(SEASON_2027.inHouseChampionship)}</li>
-                      <li><strong>Travel tryout registration opens:</strong> {fullDate(SEASON_2027.travelTryoutRegistrationOpens)}</li>
-                      <li><strong>2027 Travel tryouts:</strong> {travelTryoutDates}</li>
-                    </ul>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader>
-                    <CardTitle>What's Included</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-2 text-muted-foreground">
-                      <li>• Official CDBL jersey</li>
-                      <li>• MLB team hat</li>
-                      <li>• End-of-season tournament</li>
-                    </ul>
-                  </CardContent>
-                </Card>
-              </div>
-            )}
-
+        {/* Divisions and fees. */}
+        <section className="on-paper bg-muted py-10 lg:py-16" aria-labelledby="fees">
+          <div className="v1-wrap">
+            <h2 id="fees" className="v1-display v1-d3">2027 fees</h2>
+            <InHouseDivisionRows className="mt-5 lg:mt-7" />
           </div>
         </section>
 
-        {/* 2027 fees, one ticket stub per division */}
-        <section className="surface-white py-16">
-          <div className="container">
-            <h2 className="mb-6">2027 fees</h2>
-            <InHouseAgeCards />
+        {/* Season dates and what the fee covers. */}
+        <section aria-labelledby="season-dates" className="py-10 lg:py-16">
+          <div className="v1-wrap lg:grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start lg:gap-6">
+            <div>
+              <h2 id="season-dates" className="v1-display v1-d3">Season Dates</h2>
+              <DateRows items={seasonDates} className="mt-5 rounded-[10px]" />
+            </div>
+            <div className="v1-tile mt-6 lg:mt-0">
+              <h2 className="v1-display v1-d4">What's Included</h2>
+              <ul className="mt-3 space-y-1.5">
+                <li>Official CDBL jersey</li>
+                <li>MLB team hat</li>
+                <li>End-of-season tournament</li>
+              </ul>
+            </div>
           </div>
         </section>
 
-        {/* In-House vs Travel Comparison */}
-        <section className="py-16 bg-muted/30">
-          <div className="container">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">In-House vs Travel Baseball</h2>
-            <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+        {/* In-House vs Travel. */}
+        <section className="on-paper bg-muted py-10 lg:py-16" aria-labelledby="compare">
+          <div className="v1-wrap">
+            <h2 id="compare" className="v1-display v1-d3">In-House vs Travel Baseball</h2>
+            <p className="mt-3 max-w-[62ch] text-muted-foreground">
               Not sure which program is right for your child? Here's a quick comparison to help you decide.
             </p>
-            
+
             {/* Phones: one card per row of the comparison. */}
-            <div className="md:hidden space-y-3" data-testid="comparison-cards">
+            <div className="mt-6 space-y-2.5 md:hidden" data-testid="comparison-cards">
               {comparison.map(([feature, inHouse, travel]) => (
-                <div key={feature} className="rounded-card bg-card p-4">
-                  <p className="label-caps text-muted-foreground">{feature}</p>
+                <div key={feature} className="rounded-[10px] bg-card p-4" style={{ boxShadow: "var(--v1-shadow-card)" }}>
+                  <p className="v1-display v1-d4">{feature}</p>
                   <dl className="mt-3 space-y-3">
                     <div>
-                      <dt className="text-sm font-semibold text-primary">In-House League</dt>
-                      <dd>{inHouse}</dd>
+                      <dt className="v1-label text-primary">In-House League</dt>
+                      <dd className="mt-0.5">{inHouse}</dd>
                     </div>
                     <div>
-                      <dt className="text-sm font-semibold text-primary">Travel Baseball</dt>
-                      <dd>{travel}</dd>
+                      <dt className="v1-label text-primary">Travel Baseball</dt>
+                      <dd className="mt-0.5">{travel}</dd>
                     </div>
                   </dl>
                 </div>
               ))}
             </div>
 
-            <div className="hidden md:block">
-              <table className="w-full max-w-5xl mx-auto bg-card rounded-lg">
+            <div className="mt-8 hidden overflow-hidden rounded-[10px] bg-card md:block" style={{ boxShadow: "var(--v1-shadow-card)" }}>
+              <table className="w-full text-left">
                 <thead>
-                  <tr className="border-b">
-                    <th className="text-left p-4 font-bold">Feature</th>
-                    <th className="text-left p-4 font-bold text-primary">In-House League</th>
-                    <th className="text-left p-4 font-bold text-primary">Travel Baseball</th>
+                  <tr className="text-white" style={{ background: "var(--v1-navy-field)" }}>
+                    <th className="v1-label p-4">Feature</th>
+                    <th className="v1-label p-4">In-House League</th>
+                    <th className="v1-label p-4">Travel Baseball</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {comparison.map(([feature, inHouse, travel], i) => (
-                    <tr key={feature} className={`${i < comparison.length - 1 ? "border-b" : ""} ${i % 2 === 1 ? "bg-muted/30" : ""}`}>
-                      <td className="p-4 font-semibold">{feature}</td>
+                  {comparison.map(([feature, inHouse, travel]) => (
+                    <tr key={feature} className="border-t border-border align-top">
+                      <th scope="row" className="p-4 font-semibold">{feature}</th>
                       <td className="p-4">{inHouse}</td>
                       <td className="p-4">{travel}</td>
                     </tr>
@@ -222,143 +221,66 @@ const Registration = () => {
           </div>
         </section>
 
-        {/* All Players Welcome */}
-        <section className="py-16 bg-background">
-          <div className="container max-w-4xl text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">All Players Welcome!</h2>
-            <p className="text-xl text-muted-foreground mb-8">
-              In-House baseball has <strong>no tryouts</strong>. Every child who registers gets to play on a team.
+        {/* All players welcome. */}
+        <section aria-labelledby="all-welcome" className="py-10 lg:py-16">
+          <div className="v1-wrap">
+            <h2 id="all-welcome" className="v1-display v1-d3">All Players Welcome!</h2>
+            <p className="mt-3 max-w-[62ch] text-lg text-muted-foreground">
+              In-House baseball has <strong className="text-foreground">no tryouts</strong>. Every child who registers gets to play on a team.
               Teams are balanced by the player agent to ensure fair, competitive games.
             </p>
-            <div className="grid md:grid-cols-3 gap-6 max-w-3xl mx-auto">
-              <Card>
-                <CardContent className="pt-6">
-                  <p className="font-bold text-lg mb-2">✓ No Tryouts</p>
-                  <p className="text-sm text-muted-foreground">Everyone makes a team</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="pt-6">
-                  <p className="font-bold text-lg mb-2">✓ All Skill Levels</p>
-                  <p className="text-sm text-muted-foreground">Beginners to experienced</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="pt-6">
-                  <p className="font-bold text-lg mb-2">✓ Fair Play</p>
-                  <p className="text-sm text-muted-foreground">Balanced teams</p>
-                </CardContent>
-              </Card>
+            <div className="mt-6 grid gap-2.5 md:grid-cols-3">
+              {[
+                ["No Tryouts", "Everyone makes a team"],
+                ["All Skill Levels", "Beginners to experienced"],
+                ["Fair Play", "Balanced teams"],
+              ].map(([title, line]) => (
+                <div key={title} className="v1-tile">
+                  <p className="v1-display v1-d4 !text-white">{title}</p>
+                  <p className="mt-1">{line}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* FAQ Section */}
-        <section className="py-16 bg-primary">
-          <div className="container">
-            <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center text-primary-foreground">Frequently Asked Questions</h2>
-            
+        {/* Questions. */}
+        <section className="on-paper bg-background py-10 lg:py-16" aria-labelledby="faq">
+          <div className="v1-wrap lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
+            <h2 id="faq" className="v1-display v1-d3">Frequently Asked Questions</h2>
             {isLoading ? (
-              <div className="grid md:grid-cols-3 gap-6">
-                {[1, 2, 3, 4, 5, 6].map((i) => (
-                  <Card key={i} className="bg-background">
-                    <CardContent className="p-6">
-                      <Skeleton className="h-6 w-3/4 mb-2" />
-                      <Skeleton className="h-4 w-full mb-2" />
-                      <Skeleton className="h-4 w-full" />
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            ) : faqs && faqs.length > 0 ? (
-              <div className="grid md:grid-cols-3 gap-6">
-                {faqs.map((faq) => (
-                  <Card key={faq.id} className="bg-background min-w-0">
-                    <CardContent className="p-6">
-                      <h3 className="font-bold text-lg mb-3">{faq.question}</h3>
-                      <p className="text-muted-foreground text-sm [overflow-wrap:anywhere]">{faq.answer}</p>
-                    </CardContent>
-                  </Card>
-                ))}
+              <div className="mt-6 space-y-4 lg:mt-0">
+                {[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-12 w-full" />)}
               </div>
             ) : (
-              <div className="grid md:grid-cols-3 gap-6">
-                <Card className="bg-background">
-                  <CardContent className="p-6">
-                    <h3 className="font-bold text-lg mb-3">Are scholarships or financial assistance available?</h3>
-                    <p className="text-muted-foreground text-sm">
-                      Yes! CDBL is committed to making baseball accessible to all families. We offer need-based scholarships and payment plans. Contact our Treasurer at treasurer@cdbaseball.org or 847-531-3237 for confidential assistance.
-                    </p>
-                  </CardContent>
-                </Card>
-
-                <Card className="bg-background">
-                  <CardContent className="p-6">
-                    <h3 className="font-bold text-lg mb-3">Do you offer sibling discounts or family caps?</h3>
-                    <p className="text-muted-foreground text-sm">
-                      Yes! Families registering multiple children receive a 10% discount on the second child and 15% on additional children. Maximum family fee is capped at $400 for in-house programs.
-                    </p>
-                  </CardContent>
-                </Card>
-
-                <Card className="bg-background">
-                  <CardContent className="p-6">
-                    <h3 className="font-bold text-lg mb-3">What equipment does my child need?</h3>
-                    <p className="text-muted-foreground text-sm">
-                      CDBL provides jerseys and hats. Players need: glove, bat (or can borrow team bats), helmet (face guard optional), baseball pants, cleats (no metal under age 13), athletic cup (recommended for all players), and water bottle. Catchers gear is provided by the league.
-                    </p>
-                  </CardContent>
-                </Card>
-
-                <Card className="bg-background">
-                  <CardContent className="p-6">
-                    <h3 className="font-bold text-lg mb-3">What volunteer commitments are required?</h3>
-                    <p className="text-muted-foreground text-sm">
-                      All families are asked to volunteer for 2 concession stand shifts per season and help with one league event (opening day, field cleanup, etc.). Coaching and assistant coaching positions are always welcome but not required.
-                    </p>
-                  </CardContent>
-                </Card>
-
-              </div>
+              <Accordion type="single" collapsible className="v1-faq mt-4 border-t border-border lg:mt-0" data-testid="registration-faq">
+                {faqs.map((faq) => (
+                  <AccordionItem key={faq.id} value={String(faq.id)}>
+                    <AccordionTrigger>{faq.question}</AccordionTrigger>
+                    <AccordionContent>{faq.answer}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
             )}
           </div>
         </section>
 
-        {/* Next Steps CTA - replaces "How to Register" */}
-        <section className="py-16 bg-background">
-          <div className="container max-w-3xl text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Stay Connected</h2>
-            <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
+        {/* Stay connected. */}
+        <section aria-labelledby="stay-connected" className="py-10 lg:py-16">
+          <div className="v1-wrap">
+            <h2 id="stay-connected" className="v1-display v1-d3">Stay Connected</h2>
+            <p className="mt-3 max-w-[62ch] text-muted-foreground">
               {registrationMessage.replace(/\.$/, "")}. Here's how to stay involved with CDBL.
             </p>
-            <div className="grid sm:grid-cols-3 gap-4">
-              <Card className="hover:shadow-md transition-shadow">
-                <CardContent className="p-6 text-center">
-                  <h3 className="font-bold mb-2">Game Schedule</h3>
-                  <p className="text-sm text-muted-foreground mb-4">Find upcoming games and field assignments</p>
-                  <Button variant="outline" asChild className="w-full">
-                    <Link to="/schedule">View Schedule</Link>
-                  </Button>
-                </CardContent>
-              </Card>
-              <Card className="hover:shadow-md transition-shadow">
-                <CardContent className="p-6 text-center">
-                  <h3 className="font-bold mb-2">Find Your Team</h3>
-                  <p className="text-sm text-muted-foreground mb-4">See team rosters and divisions</p>
-                  <Button variant="outline" asChild className="w-full">
-                    <Link to="/in-house/teams">View Teams</Link>
-                  </Button>
-                </CardContent>
-              </Card>
-              <Card className="hover:shadow-md transition-shadow">
-                <CardContent className="p-6 text-center">
-                  <h3 className="font-bold mb-2">Volunteer</h3>
-                  <p className="text-sm text-muted-foreground mb-4">Help make the season great for everyone</p>
-                  <Button variant="outline" asChild className="w-full">
-                    <Link to="/volunteer">Sign Up</Link>
-                  </Button>
-                </CardContent>
-              </Card>
+            <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+              <LinkTile to="/schedule" title="Game Schedule" line="Find upcoming games and field assignments" />
+              <LinkTile to="/in-house/teams" title="Find Your Team" line="See team rosters and divisions" />
+              <LinkTile to="/volunteer" title="Volunteer" line="Help make the season great for everyone" />
+            </div>
+
+            <div className="mt-10 lg:grid lg:grid-cols-[auto_minmax(0,1fr)] lg:items-start lg:gap-8">
+              <RegisterButton className="btn-lg w-full lg:w-auto" />
+              <SportsConnectSteps layout="stack" className="mt-4 lg:mt-0" />
             </div>
           </div>
         </section>

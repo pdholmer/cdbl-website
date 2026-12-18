@@ -6,6 +6,8 @@ import DateRows from "@/components/brand/DateRows";
 import InHouseAgeCards from "@/components/brand/InHouseAgeCards";
 import LinkTile from "@/components/brand/LinkTile";
 import PhotoSection from "@/components/brand/PhotoSection";
+import RegisterButton from "@/components/brand/RegisterButton";
+import { HandoffBand } from "@/components/brand/SportsConnectSteps";
 import RocketsPanel from "@/components/brand/RocketsPanel";
 import { PHOTOS } from "@/components/brand/photos";
 import { SPORTSCONNECT_PORTAL_URL, homeHeroLabel, homeHeroSubline, travelTryoutLine, upcomingKeyDates } from "@/config/season2027";
@@ -36,16 +38,14 @@ const Index = () => {
             <h1 className="v1-display v1-d1 mt-3 max-w-[4.2em] lg:max-w-none">You're up.</h1>
             <p className="mt-4 max-w-[15rem] text-[1.0625rem] font-medium leading-snug lg:mt-8 lg:max-w-md lg:text-xl">{homeHeroSubline()}</p>
             <div className="mt-8 hidden items-center gap-4 lg:flex">
-              <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="btn-primary btn-lg">
-                Register now <span aria-hidden="true">→</span>
-              </a>
-              <span className="v1-label">On SportsConnect</span>
+              <RegisterButton className="btn-lg" />
             </div>
           </div>
         </section>
 
         {/* b) Action bar (phones and tablets; the desktop hero carries the same button). */}
         <ActionBar href={SPORTSCONNECT_PORTAL_URL} title="Register now" detail="On SportsConnect" className="lg:hidden" />
+        <HandoffBand />
 
         {/* c) Pick by age. */}
         <section className="on-paper bg-muted py-10 lg:py-16" aria-labelledby="pick-by-age">

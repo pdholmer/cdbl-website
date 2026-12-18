@@ -61,7 +61,7 @@ export const searchPages: SearchPage[] = [
   {
     title: "About CDBL",
     path: "/about",
-    description: "Learn about Chapel Hill-Durham Baseball League",
+    description: "Learn about Central District Baseball League",
     keywords: ["history", "mission", "information", "who we are"]
   },
   {

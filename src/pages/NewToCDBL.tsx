@@ -5,6 +5,8 @@ import { Printer } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import RegisterButton from "@/components/brand/RegisterButton";
+import SportsConnectSteps from "@/components/brand/SportsConnectSteps";
 import DivisionFinder from "@/components/DivisionFinder";
 import cdblLogo from "@/assets/cdbl-logo-main.png";
 
@@ -314,6 +316,10 @@ const NewToCDBL = () => {
             <p className="text-xl mb-8 max-w-2xl mx-auto">
               Register your child today and join the CDBL family for an unforgettable baseball season!
             </p>
+            <div className="mx-auto mb-8 max-w-xl text-left">
+              <RegisterButton className="btn-lg w-full" />
+              <SportsConnectSteps layout="stack" className="mt-4" />
+            </div>
             <div className="flex flex-wrap gap-4 justify-center">
               <Button 
                 variant="default" 

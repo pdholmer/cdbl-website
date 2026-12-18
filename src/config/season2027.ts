@@ -122,25 +122,33 @@ export const IN_HOUSE_FEES_2027: { key: DivisionKey; name: string; ages: string;
   { key: "mustang", name: "Mustang", ages: "9-10", format: "Player Pitch", fee: 275 },
   { key: "bronco", name: "Bronco", ages: "11-12", format: "Player Pitch", fee: 275 },
   { key: "pony", name: "Pony", ages: "13-14", format: "Player Pitch", fee: 335 },
-  { key: "colt", name: "Colt", ages: "15+", format: "", fee: null },
+  { key: "colt", name: "Colt", ages: "15-18", format: "Player Pitch", fee: 360 },
 ];
 
 /**
- * Each division's own SportsConnect program link. Empty means "use the parent portal".
- * Paul will supply the SportsConnect program link for each one.
+ * SportsConnect has ONE program for every In-House division and places each player by birth date.
+ * There are no per-division links: every division card opens the parent portal.
  */
-export const divisionRegistrationUrls: Record<DivisionKey, string> = {
-  tball: "", // Paul will supply the SportsConnect program link
-  pinto: "", // Paul will supply the SportsConnect program link
-  mustang: "", // Paul will supply the SportsConnect program link
-  bronco: "", // Paul will supply the SportsConnect program link
-  pony: "", // Paul will supply the SportsConnect program link
-  colt: "", // Paul will supply the SportsConnect program link
-};
-/** The division's own link when set, otherwise the parent portal. */
-export const divisionRegistrationUrl = (key: DivisionKey, urls: Record<DivisionKey, string> = divisionRegistrationUrls) =>
-  urls[key]?.trim() || SPORTSCONNECT_PORTAL_URL;
-/** "Colt, ages 15+: fee TBD." for every division without a confirmed fee. */
+export const inHouseRegistrationUrl = SPORTSCONNECT_PORTAL_URL;
+
+/** What a family does after the jump to SportsConnect, in order. */
+export const SPORTSCONNECT_STEPS = [
+  "Sign in or create your SportsConnect account.",
+  'Choose "Register My Players".',
+  'Pick "2027 In-House Registration". We place your player by age.',
+] as const;
+/** "Registration closes March 6. No late sign-ups." */
+export const registrationClosesLine = `Registration closes ${monthDay(SEASON_2027.inHouseRegistrationCloses)}. No late sign-ups.`;
+
+/** Youngest and oldest In-House ages, read from the division list. */
+const inHouseAges = IN_HOUSE_FEES_2027.flatMap((d) => (d.ages.match(/\d+/g) ?? []).map(Number));
+/** "4 to 18" */
+export const inHouseAgeSpan = `${Math.min(...inHouseAges)} to ${Math.max(...inHouseAges)}`;
+/** "4-18" */
+export const inHouseAgeSpanShort = `${Math.min(...inHouseAges)}-${Math.max(...inHouseAges)}`;
+/** "T-Ball through Colt" */
+export const inHouseDivisionSpan = `${IN_HOUSE_FEES_2027[0].name} through ${IN_HOUSE_FEES_2027[IN_HOUSE_FEES_2027.length - 1].name}`;
+/** Names any division without a confirmed fee; empty when every fee is set. */
 export const noFeeDivisionsNote = IN_HOUSE_FEES_2027.filter((d) => d.fee == null)
   .map((d) => `${d.name}, ages ${d.ages}: fee TBD.`)
   .join(" ");
@@ -209,4 +217,4 @@ export const homeHeroLabel = "2027 In-House registration";
 export const homeHeroSubline = (today: string = todayISO()) =>
   inHouseRegistrationState(today) === "closed"
     ? `${inHouseRegistrationMessage(today)}.`
-    : `Sign-ups run ${inHouseRegistrationRangeShort}. Ages 4 to 14, no tryouts.`;
+    : `Sign-ups run ${inHouseRegistrationRangeShort}. Ages ${inHouseAgeSpan}, no tryouts.`;
