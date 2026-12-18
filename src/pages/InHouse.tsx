@@ -4,8 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import SeamStitch from "@/components/graphics/SeamStitch";
-import TicketStub from "@/components/TicketStub";
+import InHouseAgeCards from "@/components/brand/InHouseAgeCards";
 
 const InHouse = () => {
   return (
@@ -17,7 +16,6 @@ const InHouse = () => {
           <div className="container relative z-10">
             <div className="max-w-3xl">
               <h1>In-House Program</h1>
-              <SeamStitch className="mt-5 block w-56" />
               <p className="mt-6 mb-8">
                 Where every child plays, learns, and loves the game. Recreational baseball for ages 4-14 using MLB team names.
               </p>
@@ -120,12 +118,7 @@ const InHouse = () => {
 
               <div>
                 <h3 className="mb-4">2027 fees</h3>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                  {IN_HOUSE_FEES_2027.map((division) => (
-                    <TicketStub key={division.name} name={division.name} ages={division.ages} fee={feeLabel(division.fee)} />
-                  ))}
-                </div>
-                <p className="text-sm text-muted-foreground mt-4">{feesNote}</p>
+                <InHouseAgeCards />
               </div>
             </div>
 

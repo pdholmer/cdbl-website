@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import TicketStub from "@/components/TicketStub";
+import InHouseAgeCards from "@/components/brand/InHouseAgeCards";
 import { usePrograms } from "@/hooks/usePrograms";
 import { useAllPrograms } from "@/hooks/useAllPrograms";
 import { useFAQs } from "@/hooks/useFAQs";
@@ -168,12 +168,7 @@ const Registration = () => {
         <section className="surface-white py-16">
           <div className="container">
             <h2 className="mb-6">2027 fees</h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-              {IN_HOUSE_FEES_2027.map((division) => (
-                <TicketStub key={division.name} name={division.name} ages={division.ages} fee={feeLabel(division.fee)} />
-              ))}
-            </div>
-            <p className="mt-4 text-sm text-muted-foreground">{feesNote}</p>
+            <InHouseAgeCards />
           </div>
         </section>
 

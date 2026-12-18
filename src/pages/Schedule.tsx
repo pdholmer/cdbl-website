@@ -1,4 +1,3 @@
-import SeamStitch from "@/components/graphics/SeamStitch";
 import { Link } from "react-router-dom";
 import { SEASON_2027, schedulePendingMessage, shortDate } from "@/config/season2027";
 import { useState, useMemo, useEffect } from "react";
@@ -260,7 +259,6 @@ const Schedule = () => {
           <div className="container relative z-10">
             <div className="max-w-3xl">
               <h1>League Schedule</h1>
-              <SeamStitch className="mt-5 block w-56" />
               <p className="mt-6 mb-8">
                 Your one-stop view of practices, games, and league events.
               </p>

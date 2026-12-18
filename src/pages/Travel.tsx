@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import SeamStitch from "@/components/graphics/SeamStitch";
 
 const subPages = [
   { to: "/travel/registration", label: "Tryouts & Registration", desc: "Dates, eligibility & process" },
@@ -21,7 +20,6 @@ const Travel = () => {
           <div className="container relative z-10">
             <div className="max-w-3xl">
               <h1>CDBL Rockets</h1>
-              <SeamStitch className="mt-5 block w-56" />
               <p className="mt-6 mb-6">Travel baseball building the pipeline to Burlington Central High School and beyond.</p>
               <p className="mb-6 md:mb-8 font-semibold">Tryouts required. Ages 8–14. {travelTryoutDatesLine}</p>
               <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 md:gap-4">

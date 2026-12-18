@@ -1,205 +1,187 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import cdblLogo from "@/assets/cdbl-logo-main.png";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, ChevronDown, X } from "lucide-react";
-import DropdownNav from "@/components/DropdownNav";
-import SearchTray from "@/components/SearchTray";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import * as Dialog from "@radix-ui/react-dialog";
+import cdblLogo from "@/assets/cdbl-footer-logo.png";
+import cdblSeal from "@/assets/cdbl-seal.png";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import UserMenu from "@/components/UserMenu";
-import {
-  Collapsible, CollapsibleContent, CollapsibleTrigger,
-} from "@/components/ui/collapsible";
 import { useHiddenSlugs } from "@/hooks/usePageVisibility";
 import { useTrainingAccess } from "@/hooks/useTraining";
+import { visibleNav } from "@/lib/publicNav";
+import { searchContent } from "@/data/searchData";
+import { FOUNDED_YEAR, SPORTSCONNECT_PORTAL_URL } from "@/config/season2027";
 
+/** White letters, blue stripe: the logo for ink and black. */
+const Logo = ({ onClick }: { onClick?: () => void }) => (
+  <Link to="/" onClick={onClick} className="-ml-1.5 flex shrink-0 items-center" aria-label="CDBL home">
+    <img src={cdblLogo} alt="CDBL" width={1500} height={449} className="h-10 w-auto lg:h-12" />
+  </Link>
+);
+
+const RegisterButton = ({ className = "" }: { className?: string }) => (
+  <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer" className={`btn-primary ${className}`}>
+    Register
+  </a>
+);
+
+/**
+ * Public top bar: the only navigation, always at the top. Phones and tablets get Register + Menu;
+ * from 1024px the site map sits inline (Menu stays until 1280px, where Search and the account links fit too). The menu is a full-screen ink panel that also holds the site search.
+ */
 const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [open, setOpen] = useState(false);
+  const [focusSearch, setFocusSearch] = useState(false);
+  const [query, setQuery] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
   const hidden = useHiddenSlugs();
   const { canView: canViewTraining } = useTrainingAccess();
-  const show = (slug: string) => !hidden.has(slug);
+  const { pathname } = useLocation();
+  const nav = visibleNav(hidden);
+  const close = () => setOpen(false);
 
+  // Any navigation closes the menu.
+  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => { if (!open) { setQuery(""); setFocusSearch(false); } }, [open]);
 
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    element?.scrollIntoView({ behavior: "smooth" });
-    setIsMenuOpen(false);
-  };
-
-  const mobileLink = (to: string, label: string) => (
-    <Link to={to} className="block text-left text-base font-medium text-foreground hover:text-primary transition-colors py-2 px-3 rounded-md hover:bg-muted" onClick={() => setIsMenuOpen(false)}>
-      {label}
-    </Link>
-  );
+  const results = query.trim() ? searchContent(query) : null;
 
   return (
-    <header className="sticky top-0 z-50 w-full shadow-md">
-      {/* Blue Header */}
-      <div className="bg-primary border-b border-primary-foreground/10">
-        <div className="container relative flex h-20 items-center justify-between px-4 gap-3">
-          {/* Phones: logo sits left so it never runs under SHOP / DONATE. Tablets and up: centered. */}
-          <Link to="/" className="min-w-0 shrink md:absolute md:left-1/2 md:-translate-x-1/2">
-            <img src={cdblLogo} alt="CDBL Logo" className="h-11 sm:h-14 w-auto max-w-full object-contain object-left cursor-pointer hover:opacity-80 transition-opacity" />
-          </Link>
-          <div className="flex items-center gap-6 z-10 ml-auto shrink-0">
-            {show('shop') && <Link to="/shop" className="hidden md:block text-primary-foreground hover:text-primary-foreground/80 transition-colors text-[0.8625rem] font-bold uppercase">SHOP</Link>}
-            {show('donate') && <Link to="/donate" className="hidden md:block text-primary-foreground hover:text-primary-foreground/80 transition-colors text-[0.8625rem] font-bold uppercase">DONATE</Link>}
-            {/* Mobile: show both, side-by-side */}
-            <div className="flex md:hidden items-center gap-2">
-              {show('shop') && (
-                <Link to="/shop" className="text-primary-foreground hover:text-primary-foreground/80 transition-colors text-[0.75rem] font-bold uppercase">
-                  SHOP
-                </Link>
-              )}
-              {show('shop') && show('donate') && (
-                <span aria-hidden="true" className="h-3 w-px bg-primary-foreground/40" />
-              )}
-              {show('donate') && (
-                <Link to="/donate" className="text-primary-foreground hover:text-primary-foreground/80 transition-colors text-[0.75rem] font-bold uppercase">
-                  DONATE
-                </Link>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
+    <header className="on-ink v1-topbar sticky top-0 z-50 w-full">
+      <div className="v1-wrap flex h-[60px] items-center gap-3 lg:h-[72px] lg:gap-6">
+        <Logo />
 
-      {/* White Header */}
-      <div className="bg-background border-b border-border">
-        <div className="container flex h-16 items-center px-4 gap-6 lg:gap-7 xl:gap-8">
-          <div className="relative flex-1 max-w-[11rem] sm:max-w-[14rem]">
-            <input
-              type="search"
-              placeholder="Search..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              onFocus={() => setIsSearchOpen(true)}
-              className="w-full h-10 px-4 pr-10 rounded-md bg-muted text-foreground placeholder:text-muted-foreground border border-border focus:outline-none focus:ring-2 focus:ring-ring text-base md:text-sm touch-action-manipulation"
-              aria-label="Search"
-            />
-            {isSearchOpen && (
-              <button onClick={() => { setIsSearchOpen(false); setSearchQuery(""); }} className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-md hover:bg-accent transition-colors" aria-label="Close search">
-                <X className="h-4 w-4 text-muted-foreground hover:text-foreground" />
-              </button>
-            )}
-          </div>
+        <nav aria-label="Main" className="ml-auto hidden items-center gap-5 lg:flex 2xl:gap-7">
+          {nav.filter((item) => !item.menuOnly).map((item) =>
+            item.children ? (
+              <DropdownMenu key={item.label}>
+                <DropdownMenuTrigger className="v1-nav-link">{item.label}</DropdownMenuTrigger>
+                <DropdownMenuContent align="start" sideOffset={4} className="on-ink z-[55] w-56 border-border bg-card text-foreground">
+                  {item.children.map((child) => (
+                    <DropdownMenuItem key={child.label} asChild>
+                      <Link to={child.to} className="min-h-10 w-full cursor-pointer">{child.label}</Link>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Link key={item.label} to={item.to} className="v1-nav-link">{item.label}</Link>
+            ),
+          )}
+          {canViewTraining && <Link to="/training" className="v1-nav-link !hidden xl:!inline-flex">Training</Link>}
+          <button type="button" className="v1-nav-link !hidden xl:!inline-flex" onClick={() => { setFocusSearch(true); setOpen(true); }}>Search</button>
+        </nav>
 
-          <div className="hidden lg:flex items-center gap-7 xl:gap-8 flex-shrink-0 ml-auto">
-            {show('registration') && (
-              <>
-                <Link to="/registration" className="inline-flex h-10 items-center rounded-pill bg-[#003DA5] px-5 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#00338A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-                  Register
-                </Link>
-              </>
-            )}
-            <DropdownNav />
-            {show('schedule') && (
-              <Link to="/schedule" className="text-[0.9375rem] font-medium text-foreground hover:text-primary transition-colors">
-                Schedule
-              </Link>
-            )}
-            {canViewTraining && (
-              <>
-                <Link to="/training" className="text-[0.9375rem] font-medium text-foreground hover:text-primary transition-colors">
-                  Training
-                </Link>
-              </>
-            )}
-            <UserMenu variant="desktop" />
-          </div>
-
-          {/* Mobile: sign-in door without opening MENU */}
-
-          {/* Mobile Menu */}
-          <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
-            <SheetTrigger asChild>
-              <button className="lg:hidden ml-auto flex items-center gap-2 min-h-[44px] text-foreground font-semibold flex-shrink-0" aria-label="Open menu">
-                <Menu className="h-6 w-6" />
-                <span className="text-sm">MENU</span>
-              </button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[280px] sm:w-[350px]">
-              <div className="flex flex-col gap-4 mt-8">
-                <nav className="flex flex-col gap-2">
-                  {show('registration') && mobileLink("/registration", "Register")}
-                  {/* In-House Program */}
-                  <Collapsible>
-                    <CollapsibleTrigger className="flex items-center justify-between w-full py-2 px-3 text-sm font-semibold uppercase text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted">
-                      <span>In-House Program</span>
-                      <ChevronDown className="h-4 w-4 transition-transform duration-200 [&[data-state=open]]:rotate-180" />
-                    </CollapsibleTrigger>
-                    <CollapsibleContent className="pl-3 pt-2 space-y-1">
-                      {show('in-house') && mobileLink("/in-house", "Overview")}
-                      {show('in-house-teams') && mobileLink("/in-house/teams", "Teams & Divisions")}
-                      {show('registration') && mobileLink("/in-house/registration", "Registration")}
-                      {show('in-house-schedule') && mobileLink("/in-house/schedule", "Schedule")}
-                      {show('in-house-rules') && mobileLink("/in-house/rules", "Rules & FAQ")}
-                    </CollapsibleContent>
-                  </Collapsible>
-
-                  {/* Travel Program */}
-                  <Collapsible>
-                    <CollapsibleTrigger className="flex items-center justify-between w-full py-2 px-3 text-sm font-semibold uppercase text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted">
-                      <span>Travel Program</span>
-                      <ChevronDown className="h-4 w-4 transition-transform duration-200 [&[data-state=open]]:rotate-180" />
-                    </CollapsibleTrigger>
-                    <CollapsibleContent className="pl-3 pt-2 space-y-1">
-                      {show('travel') && mobileLink("/travel", "Overview")}
-                      {show('travel-registration') && mobileLink("/travel/registration", "Tryouts & Registration")}
-                      {show('schedule') && mobileLink("/schedule", "Schedule")}
-                      {show('travel-faq') && mobileLink("/travel/faq", "Travel FAQ")}
-                    </CollapsibleContent>
-                  </Collapsible>
-
-                  {/* About CDBL */}
-                  <Collapsible>
-                    <CollapsibleTrigger className="flex items-center justify-between w-full py-2 px-3 text-sm font-semibold uppercase text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted">
-                      <span>About CDBL</span>
-                      <ChevronDown className="h-4 w-4 transition-transform duration-200 [&[data-state=open]]:rotate-180" />
-                    </CollapsibleTrigger>
-                    <CollapsibleContent className="pl-3 pt-2 space-y-1">
-                      {show('new-to-cdbl') && mobileLink("/new-to-cdbl", "New to CDBL?")}
-                      {show('about') && mobileLink("/about", "About Us")}
-                      {show('board') && mobileLink("/board", "Board & Leadership")}
-                      {show('fields') && mobileLink("/fields", "Fields & Facilities")}
-                    </CollapsibleContent>
-                  </Collapsible>
-
-                  {/* Get Involved */}
-                  <Collapsible>
-                    <CollapsibleTrigger className="flex items-center justify-between w-full py-2 px-3 text-sm font-semibold uppercase text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted">
-                      <span>Get Involved</span>
-                      <ChevronDown className="h-4 w-4 transition-transform duration-200 [&[data-state=open]]:rotate-180" />
-                    </CollapsibleTrigger>
-                    <CollapsibleContent className="pl-3 pt-2 space-y-1">
-                      {show('volunteer') && mobileLink("/volunteer", "Volunteer")}
-                      {show('donate') && mobileLink("/donate", "Donate")}
-                      {show('sponsors') && mobileLink("/sponsors", "Sponsors")}
-                      {show('shop') && mobileLink("/shop", "Shop Spirit Wear")}
-                      {show('contact') && mobileLink("/contact", "Contact")}
-                    </CollapsibleContent>
-                  </Collapsible>
-                  {canViewTraining && (
-                    <div className="pt-2">{mobileLink("/training", "Training")}</div>
-                  )}
-                </nav>
-
-                <div className="border-t border-border pt-4 mt-2">
-                  <UserMenu variant="mobile" onMenuAction={() => setIsMenuOpen(false)} />
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          <div className="hidden xl:block"><UserMenu variant="desktop" /></div>
+          <RegisterButton />
+          <Dialog.Root open={open} onOpenChange={setOpen}>
+            <Dialog.Trigger asChild>
+              <button type="button" className="btn-outline xl:hidden">Menu</button>
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Content
+                aria-describedby={undefined}
+                data-testid="site-menu"
+                className="on-ink fixed inset-0 z-[60] overflow-y-auto overscroll-contain focus:outline-none"
+                onOpenAutoFocus={(e) => { if (focusSearch) { e.preventDefault(); searchRef.current?.focus(); } }}
+              >
+                <Dialog.Title className="sr-only">Menu</Dialog.Title>
+                <div className="on-ink v1-topbar sticky top-0 z-10">
+                  <div className="v1-wrap flex h-[60px] items-center gap-3 lg:h-[72px]">
+                    <Logo onClick={close} />
+                    <div className="ml-auto flex items-center gap-2">
+                      <RegisterButton />
+                      <Dialog.Close asChild>
+                        <button type="button" className="btn-outline">Close</button>
+                      </Dialog.Close>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </SheetContent>
-          </Sheet>
+
+                <div className="v1-wrap pb-10 pt-4">
+                  <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="btn-primary btn-lg w-full">
+                    Register on SportsConnect <span aria-hidden="true">→</span>
+                  </a>
+
+                  <nav aria-label="Site map" className="mt-2">
+                    {nav.map((item) => {
+                      const children = item.children?.filter((c) => c.label !== "Overview") ?? [];
+                      return (
+                        <div key={item.label} className="v1-menu-row">
+                          <Link to={item.to} onClick={close} className="v1-menu-title v1-display v1-d3">{item.label}</Link>
+                          {children.length > 0 && (
+                            <div className="v1-menu-children">
+                              {children.map((child) => (
+                                <Link key={child.label} to={child.to} onClick={close}>{child.label}</Link>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                    {canViewTraining && (
+                      <div className="v1-menu-row">
+                        <Link to="/training" onClick={close} className="v1-menu-title v1-display v1-d3">Training</Link>
+                      </div>
+                    )}
+                  </nav>
+
+                  <div className="mt-4">
+                    <UserMenu variant="mobile" onMenuAction={close} />
+                  </div>
+
+                  <div className="mt-6" role="search">
+                    <label htmlFor="site-search" className="v1-label mb-2 block text-muted-foreground">Search</label>
+                    <input
+                      id="site-search"
+                      ref={searchRef}
+                      type="search"
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      placeholder="Search..."
+                      autoComplete="off"
+                      className="v1-field"
+                    />
+                    {results && (
+                      <ul className="mt-3" aria-label="Search results" data-testid="search-results">
+                        {results.pages.map((page) => (
+                          <li key={`p-${page.path}`} className="border-b border-border">
+                            <Link to={page.path} onClick={close} className="block py-3">
+                              <span className="block font-semibold">{page.title}</span>
+                              <span className="v1-small block text-muted-foreground">{page.description}</span>
+                            </Link>
+                          </li>
+                        ))}
+                        {results.faqs.map((faq) => (
+                          <li key={`f-${faq.question}`} className="border-b border-border">
+                            <Link to={faq.link} onClick={close} className="block py-3">
+                              <span className="block font-semibold">{faq.question}</span>
+                              <span className="v1-small block text-muted-foreground">{faq.answer}</span>
+                            </Link>
+                          </li>
+                        ))}
+                        {results.pages.length === 0 && results.faqs.length === 0 && (
+                          <li className="py-3 text-muted-foreground">No results found</li>
+                        )}
+                      </ul>
+                    )}
+                  </div>
+
+                  <div className="mt-8 flex items-center gap-4 border-t border-border pt-6">
+                    <img src={cdblSeal} alt="" width={60} height={60} className="h-[60px] w-[60px] shrink-0" loading="lazy" />
+                    <p className="v1-small text-muted-foreground">
+                      <span className="block">Central District Baseball League</span>
+                      <span className="block">Burlington & Plato Center, IL · Since {FOUNDED_YEAR}</span>
+                      <a href="mailto:Communications@cdbaseball.org" className="block break-all hover:text-foreground">Communications@cdbaseball.org</a>
+                      <a href="tel:8475313237" className="block hover:text-foreground">847-531-3237</a>
+                    </p>
+                  </div>
+                </div>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
         </div>
       </div>
-
-      <SearchTray 
-        isOpen={isSearchOpen} 
-        searchQuery={searchQuery}
-        onClose={() => { setIsSearchOpen(false); setSearchQuery(""); }}
-      />
     </header>
   );
 };

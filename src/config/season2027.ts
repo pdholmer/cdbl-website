@@ -115,14 +115,35 @@ export const inHouseChampionshipLabel = `Championship ${weekday(SEASON_2027.inHo
 export const inHouseSeasonLine = `Practices begin ${monthDay(SEASON_2027.practicesBegin)}, Opening Day is ${monthDay(SEASON_2027.openingDay)}, the In-House Tournament is ${inHouseTournamentDates}, and Championship ${weekday(SEASON_2027.inHouseChampionship)} is ${fullDate(SEASON_2027.inHouseChampionship)}.`;
 
 /** 2027 In-House fees, confirmed by the board. `fee: null` shows as "TBD". */
-export const IN_HOUSE_FEES_2027: { name: string; ages: string; fee: number | null }[] = [
-  { name: "T-Ball", ages: "4-6", fee: 195 },
-  { name: "Pinto", ages: "7-8", fee: 250 },
-  { name: "Mustang", ages: "9-10", fee: 275 },
-  { name: "Bronco", ages: "11-12", fee: 275 },
-  { name: "Pony", ages: "13-14", fee: 335 },
-  { name: "Colt", ages: "15+", fee: null },
+export type DivisionKey = "tball" | "pinto" | "mustang" | "bronco" | "pony" | "colt";
+export const IN_HOUSE_FEES_2027: { key: DivisionKey; name: string; ages: string; format: string; fee: number | null }[] = [
+  { key: "tball", name: "T-Ball", ages: "4-6", format: "Tee Ball", fee: 195 },
+  { key: "pinto", name: "Pinto", ages: "7-8", format: "Coach Pitch", fee: 250 },
+  { key: "mustang", name: "Mustang", ages: "9-10", format: "Player Pitch", fee: 275 },
+  { key: "bronco", name: "Bronco", ages: "11-12", format: "Player Pitch", fee: 275 },
+  { key: "pony", name: "Pony", ages: "13-14", format: "Player Pitch", fee: 335 },
+  { key: "colt", name: "Colt", ages: "15+", format: "", fee: null },
 ];
+
+/**
+ * Each division's own SportsConnect program link. Empty means "use the parent portal".
+ * Paul will supply the SportsConnect program link for each one.
+ */
+export const divisionRegistrationUrls: Record<DivisionKey, string> = {
+  tball: "", // Paul will supply the SportsConnect program link
+  pinto: "", // Paul will supply the SportsConnect program link
+  mustang: "", // Paul will supply the SportsConnect program link
+  bronco: "", // Paul will supply the SportsConnect program link
+  pony: "", // Paul will supply the SportsConnect program link
+  colt: "", // Paul will supply the SportsConnect program link
+};
+/** The division's own link when set, otherwise the parent portal. */
+export const divisionRegistrationUrl = (key: DivisionKey, urls: Record<DivisionKey, string> = divisionRegistrationUrls) =>
+  urls[key]?.trim() || SPORTSCONNECT_PORTAL_URL;
+/** "Colt, ages 15+: fee TBD." for every division without a confirmed fee. */
+export const noFeeDivisionsNote = IN_HOUSE_FEES_2027.filter((d) => d.fee == null)
+  .map((d) => `${d.name}, ages ${d.ages}: fee TBD.`)
+  .join(" ");
 export const feeLabel = (fee: number | null) => (fee == null ? "TBD" : `$${fee}`);
 export const inHouseFeeFor = (divisionName: string) =>
   feeLabel(IN_HOUSE_FEES_2027.find((d) => d.name.toLowerCase() === divisionName.toLowerCase())?.fee ?? null);
@@ -153,15 +174,6 @@ export const travelSeasonLine = `${travelWinterTrainingLine} ${travelGamesLine} 
 export const FOUNDED_YEAR = 1987;
 export const SEASON_NUMBER_2027 = "40th";
 
-/** Homepage scoreboard, in order. */
-export const HOME_KEY_DATES = [
-  { label: "Reg opens", date: shortMonthDay(SEASON_2027.inHouseRegistrationOpens) },
-  { label: "Reg closes", date: shortMonthDay(SEASON_2027.inHouseRegistrationCloses) },
-  { label: "Draft", date: shortMonthDay(SEASON_2027.draftDay) },
-  { label: "Practices", date: shortMonthDay(SEASON_2027.practicesBegin) },
-  { label: "Opening Day", date: shortMonthDay(SEASON_2027.openingDay) },
-];
-
 /** "Fees are posted when tryout registration opens June 1, 2027." */
 export const travelFeesPendingLine = `Fees are posted when tryout registration opens ${fullDate(SEASON_2027.travelTryoutRegistrationOpens)}.`;
 
@@ -174,3 +186,27 @@ export const PROOF_STATS = {
 } as const;
 export const visibleProofStats = (stats: Record<string, string> = PROOF_STATS) =>
   Object.entries(stats).filter(([, value]) => value.trim().length > 0);
+
+/** Season dates for the "On deck" rows, in order. `openingDay` marks the one red row. */
+export const SEASON_KEY_DATES: { iso: string; date: string; label: string; openingDay?: boolean }[] = [
+  { iso: SEASON_2027.inHouseRegistrationOpens, date: shortMonthDay(SEASON_2027.inHouseRegistrationOpens), label: "Registration opens" },
+  { iso: SEASON_2027.inHouseRegistrationCloses, date: shortMonthDay(SEASON_2027.inHouseRegistrationCloses), label: "Registration closes" },
+  { iso: SEASON_2027.draftDay, date: shortMonthDay(SEASON_2027.draftDay), label: "Draft Day" },
+  { iso: SEASON_2027.practicesBegin, date: shortMonthDay(SEASON_2027.practicesBegin), label: "Practices begin" },
+  { iso: SEASON_2027.openingDay, date: shortMonthDay(SEASON_2027.openingDay), label: "Opening Day", openingDay: true },
+  {
+    iso: SEASON_2027.inHouseTournamentEnd,
+    date: `${shortMonthDay(SEASON_2027.inHouseTournamentStart)}–${parts(SEASON_2027.inHouseTournamentEnd).d}`,
+    label: "In-House Tournament",
+  },
+  { iso: SEASON_2027.inHouseChampionship, date: shortMonthDay(SEASON_2027.inHouseChampionship), label: `Championship ${weekday(SEASON_2027.inHouseChampionship)}` },
+];
+/** Dates that are today or later. */
+export const upcomingKeyDates = (today: string = todayISO()) => SEASON_KEY_DATES.filter((d) => d.iso >= today);
+
+/** Homepage hero. */
+export const homeHeroLabel = "2027 In-House registration";
+export const homeHeroSubline = (today: string = todayISO()) =>
+  inHouseRegistrationState(today) === "closed"
+    ? `${inHouseRegistrationMessage(today)}.`
+    : `Sign-ups run ${inHouseRegistrationRangeShort}. Ages 4 to 14, no tryouts.`;

@@ -15,8 +15,8 @@ export default {
     extend: {
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        display: ['"Big Shoulders Display"', 'system-ui', 'sans-serif'],
-        label: ['"Barlow Semi Condensed"', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
+        label: ['var(--font-label)', 'system-ui', 'sans-serif'],
         heading: ['var(--font-heading)', 'system-ui', 'sans-serif'],
       },
       colors: {

@@ -6,7 +6,6 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import DivisionFinder from "@/components/DivisionFinder";
-import BaseballDiamond from "@/components/graphics/BaseballDiamond";
 import cdblLogo from "@/assets/cdbl-logo-main.png";
 
 const NewToCDBL = () => {
@@ -16,7 +15,7 @@ const NewToCDBL = () => {
       <main>
         {/* Hero Section */}
         <section className="daylight-page-top py-16 bg-background text-foreground">
-          <div className="container grid items-center gap-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+          <div className="container">
           <div className="min-w-0">
           <h1 className="text-4xl md:text-6xl font-bold mb-6">New to CDBL?</h1>
             <p className="text-xl max-w-2xl mb-8">Everything you need to know to get started with your child's baseball journey.</p>
@@ -29,7 +28,6 @@ const NewToCDBL = () => {
               Print Getting Started Checklist
             </Button>
           </div>
-          <BaseballDiamond className="w-full max-w-[440px] justify-self-center md:justify-self-end" />
           </div>
         </section>
 

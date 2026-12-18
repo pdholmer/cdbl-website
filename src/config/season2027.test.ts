@@ -41,12 +41,46 @@ describe("2027 fees and season wording", () => {
   });
 });
 
-describe("homepage key dates", () => {
-  it("shows registration, draft, practices and Opening Day from the board dates", async () => {
-    const { HOME_KEY_DATES } = await import("./season2027");
-    expect(HOME_KEY_DATES.map((d) => `${d.label} ${d.date}`)).toEqual([
-      "Reg opens Jan 1", "Reg closes Mar 6", "Draft Mar 13", "Practices Apr 5", "Opening Day Apr 24",
+describe("on deck dates", () => {
+  it("lists the board dates in order and marks only Opening Day", async () => {
+    const { SEASON_KEY_DATES } = await import("./season2027");
+    expect(SEASON_KEY_DATES.map((d) => `${d.date} ${d.label}`)).toEqual([
+      "Jan 1 Registration opens", "Mar 6 Registration closes", "Mar 13 Draft Day", "Apr 5 Practices begin",
+      "Apr 24 Opening Day", "Jun 25–27 In-House Tournament", "Jun 28 Championship Monday",
     ]);
+    expect(SEASON_KEY_DATES.filter((d) => d.openingDay).map((d) => d.label)).toEqual(["Opening Day"]);
+  });
+  it("shows only dates that are today or later", async () => {
+    const { upcomingKeyDates } = await import("./season2027");
+    expect(upcomingKeyDates("2026-12-18")).toHaveLength(7);
+    expect(upcomingKeyDates("2027-03-13").map((d) => d.label)[0]).toBe("Draft Day");
+    expect(upcomingKeyDates("2027-06-26").map((d) => d.label)).toEqual(["In-House Tournament", "Championship Monday"]);
+    expect(upcomingKeyDates("2027-06-29")).toEqual([]);
+  });
+});
+
+describe("division registration links", () => {
+  it("has one entry per division and falls back to the parent portal until a link is supplied", async () => {
+    const { IN_HOUSE_FEES_2027, SPORTSCONNECT_PORTAL_URL, divisionRegistrationUrl, divisionRegistrationUrls } = await import("./season2027");
+    expect(Object.keys(divisionRegistrationUrls)).toEqual(["tball", "pinto", "mustang", "bronco", "pony", "colt"]);
+    expect(IN_HOUSE_FEES_2027.map((d) => d.key)).toEqual(Object.keys(divisionRegistrationUrls));
+    expect(divisionRegistrationUrl("pinto")).toBe(SPORTSCONNECT_PORTAL_URL);
+    const withLink = { ...divisionRegistrationUrls, pinto: "https://example.org/pinto" };
+    expect(divisionRegistrationUrl("pinto", withLink)).toBe("https://example.org/pinto");
+    expect(divisionRegistrationUrl("pony", withLink)).toBe(SPORTSCONNECT_PORTAL_URL);
+  });
+  it("names divisions without a fee instead of showing a price", async () => {
+    const { noFeeDivisionsNote } = await import("./season2027");
+    expect(noFeeDivisionsNote).toBe("Colt, ages 15+: fee TBD.");
+  });
+});
+
+describe("homepage hero line", () => {
+  it("gives the sign-up window from the board dates until registration closes", async () => {
+    const { homeHeroSubline } = await import("./season2027");
+    expect(homeHeroSubline("2026-12-18")).toBe("Sign-ups run January 1 to March 6. Ages 4 to 14, no tryouts.");
+    expect(homeHeroSubline("2027-03-06")).toBe("Sign-ups run January 1 to March 6. Ages 4 to 14, no tryouts.");
+    expect(homeHeroSubline("2027-03-07")).toBe("2027 In-House registration is closed.");
   });
 });
 

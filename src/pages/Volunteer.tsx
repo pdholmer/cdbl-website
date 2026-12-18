@@ -3,7 +3,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import SeamStitch from "@/components/graphics/SeamStitch";
 import VolunteerSignupModal from "@/components/VolunteerSignupModal";
 import { Link } from "react-router-dom";
 
@@ -24,7 +23,6 @@ const Volunteer = () => {
         <section className="daylight-page-top py-16 bg-background text-foreground">
           <div className="container">
             <h1>Volunteer & Support</h1>
-            <SeamStitch className="mt-5 block w-56" />
             <p className="mt-6 max-w-2xl">CDBL runs on community support. Join our team of dedicated volunteers making a difference!</p>
           </div>
         </section>

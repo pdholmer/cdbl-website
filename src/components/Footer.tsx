@@ -1,153 +1,64 @@
 import { Link } from "react-router-dom";
-import { SPORTSCONNECT_PORTAL_URL } from "@/config/season2027";
-import cdblLogo from "@/assets/cdbl-footer-logo.png";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { FOUNDED_YEAR, SPORTSCONNECT_PORTAL_URL } from "@/config/season2027";
+import cdblSeal from "@/assets/cdbl-seal.png";
 
+const links = [
+  { label: "New to CDBL?", to: "/new-to-cdbl" },
+  { label: "About CDBL", to: "/about" },
+  { label: "Registration", to: "/registration" },
+  { label: "Teams", to: "/in-house/teams" },
+  { label: "Schedule", to: "/schedule" },
+  { label: "Fields", to: "/fields" },
+  { label: "Rules & Policies", to: "/rules" },
+  { label: "Shop", to: "/shop" },
+  { label: "Board", to: "/board" },
+  { label: "Volunteer", to: "/volunteer" },
+  { label: "Donate", to: "/donate" },
+  { label: "Sponsors", to: "/sponsors" },
+  { label: "Contact", to: "/contact" },
+];
+
+/**
+ * Public footer on ink. The bottom padding clears the floating help bubble
+ * (48px at 16px from the edge on phones, 56px at 24px from 768px) plus 16px.
+ */
 const Footer = () => {
   return (
-    <footer id="contact" className="bg-foreground text-background pt-12 pb-24 md:pb-12">
-      <div className="container">
-        <div className="grid md:grid-cols-5 lg:grid-cols-[1fr_1fr_0.8fr_0.8fr_1.3fr] gap-8 mb-8">
-          <div className="md:col-span-2">
-            <img loading="lazy" decoding="async"
-              src={cdblLogo} 
-              alt="CDBL Logo" 
-              className="h-16 w-auto mb-4"
-            />
-            <p className="text-sm opacity-80 mb-4">
-              Central District Baseball League - Burlington & Plato Center, IL
-            </p>
-            <p className="text-sm opacity-80">
-              Since 1987, CDBL has been dedicated to fostering the love of baseball in our community.
-            </p>
+    <footer id="contact" className="on-ink border-t border-border pb-20 pt-8 md:pb-24 md:pt-10">
+      <div className="v1-wrap">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          <div className="flex items-start gap-4">
+            <img src={cdblSeal} alt="CDBL seal" width={60} height={60} loading="lazy" decoding="async" className="h-[60px] w-[60px] shrink-0" />
+            <div className="min-w-0 text-[0.9375rem] leading-relaxed text-muted-foreground">
+              <p className="font-semibold text-foreground">Central District Baseball League</p>
+              <p>Burlington & Plato Center, IL · Since {FOUNDED_YEAR}</p>
+              <a href="mailto:Communications@cdbaseball.org" className="flex min-h-9 items-center break-all hover:text-foreground">Communications@cdbaseball.org</a>
+              <a href="tel:8475313237" className="flex min-h-9 items-center hover:text-foreground">847-531-3237</a>
+            </div>
           </div>
 
-          <div>
-            <h4 className="font-bold mb-4">Quick Links</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link to="/new-to-cdbl" className="opacity-80 hover:opacity-100 transition-opacity">
-                  New to CDBL?
-                </Link>
-              </li>
-              <li>
-                <Link to="/about" className="opacity-80 hover:opacity-100 transition-opacity">
-                  About CDBL
-                </Link>
-              </li>
-              <li>
-                <Link to="/registration" className="opacity-80 hover:opacity-100 transition-opacity">
-                  Registration
-                </Link>
-              </li>
-              <li>
-                <Link to="/in-house/teams" className="opacity-80 hover:opacity-100 transition-opacity">
-                  Teams
-                </Link>
-              </li>
-              <li>
-                <Link to="/schedule" className="opacity-80 hover:opacity-100 transition-opacity">
-                  Schedule
-                </Link>
-              </li>
-              <li>
-                <Link to="/fields" className="opacity-80 hover:opacity-100 transition-opacity">
-                  Fields
-                </Link>
-              </li>
-              <li>
-                <Link to="/rules" className="opacity-80 hover:opacity-100 transition-opacity">
-                  Rules & Policies
-                </Link>
-              </li>
+          <nav aria-label="Footer">
+            <ul className="grid grid-cols-2 gap-x-8">
+              {links.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} className="flex min-h-11 items-center text-[0.9375rem] text-muted-foreground hover:text-foreground">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
-
-          <div>
-            <h4 className="font-bold mb-4">More</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link to="/shop" className="opacity-80 hover:opacity-100 transition-opacity">
-                  Shop
-                </Link>
-              </li>
-              <li>
-                <Link to="/rules" className="opacity-80 hover:opacity-100 transition-opacity">
-                  Rules
-                </Link>
-              </li>
-              <li>
-                <Link to="/board" className="opacity-80 hover:opacity-100 transition-opacity">
-                  Board
-                </Link>
-              </li>
-              <li>
-                <Link to="/volunteer" className="opacity-80 hover:opacity-100 transition-opacity">
-                  Volunteer
-                </Link>
-              </li>
-              <li>
-                <Link to="/donate" className="opacity-80 hover:opacity-100 transition-opacity">
-                  Donate
-                </Link>
-              </li>
-              <li>
-                <Link to="/sponsors" className="opacity-80 hover:opacity-100 transition-opacity">
-                  Sponsors
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="opacity-80 hover:opacity-100 transition-opacity">
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="min-w-0">
-            <h4 className="font-bold mb-4">Connect With Us</h4>
-            <ul className="space-y-3 text-sm">
-              <li className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                <span className="opacity-80">Burlington & Plato Center, IL</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Mail className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                <a href="mailto:Communications@cdbaseball.org" className="min-w-0 break-all opacity-80 hover:opacity-100 transition-opacity">
-                  Communications@cdbaseball.org
-                </a>
-              </li>
-              <li className="flex items-start gap-2">
-                <Phone className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                <a href="tel:8475313237" className="opacity-80 hover:opacity-100 transition-opacity">847-531-3237</a>
-              </li>
-            </ul>
-          </div>
+          </nav>
         </div>
 
-        <div className="border-t border-white/10 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm opacity-80">
-            <p>
-              © {new Date().getFullYear()} Central District Baseball League. All rights reserved.
-            </p>
-            <div className="flex gap-6">
-              <a 
-                href={SPORTSCONNECT_PORTAL_URL} 
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:opacity-100 transition-opacity"
-              >
-                Sports Connect Portal
-              </a>
-              <a 
-                href="https://strawberrycreekcreations.com/collections/cdbl_spiritwear" 
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:opacity-100 transition-opacity"
-              >
-                Spirit Wear Store
-              </a>
-            </div>
+        <div className="mt-8 flex flex-col gap-2 border-t border-border pt-6 text-[0.8125rem] text-muted-foreground md:flex-row md:items-center md:justify-between">
+          <p>© {new Date().getFullYear()} Central District Baseball League. All rights reserved.</p>
+          <div className="flex flex-wrap gap-x-6">
+            <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center hover:text-foreground">
+              Sports Connect Portal
+            </a>
+            <a href="https://strawberrycreekcreations.com/collections/cdbl_spiritwear" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center hover:text-foreground">
+              Spirit Wear Store
+            </a>
           </div>
         </div>
       </div>
