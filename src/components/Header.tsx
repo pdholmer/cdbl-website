@@ -1,14 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import * as Dialog from "@radix-ui/react-dialog";
 import cdblLogo from "@/assets/cdbl-footer-logo.png";
 import cdblSeal from "@/assets/cdbl-seal.png";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import UserMenu from "@/components/UserMenu";
 import { useHiddenSlugs } from "@/hooks/usePageVisibility";
-import { useTrainingAccess } from "@/hooks/useTraining";
 import ExternalMark from "@/components/brand/ExternalMark";
-import { visibleNav } from "@/lib/publicNav";
+import { isBackEndPath, visibleNav } from "@/lib/publicNav";
 import { searchContent } from "@/data/searchData";
 import { FOUNDED_YEAR, SPORTSCONNECT_PORTAL_URL } from "@/config/season2027";
 
@@ -26,23 +23,21 @@ const RegisterButton = ({ className = "" }: { className?: string }) => (
 );
 
 /**
- * Public top bar: the only navigation, always at the top. Phones and tablets get Register + Menu;
- * from 1024px the site map sits inline (Menu stays until 1280px, where Search and the account links fit too). The menu is a full-screen ink panel that also holds the site search.
+ * Public top bar: the only navigation, always at the top. Logo, four plain links from 1024px,
+ * Register and Menu at every width. The menu is a full-screen ink panel that also holds the site search.
+ * Nothing here links to the sign-in screens or the signed-in app.
  */
 const Header = () => {
   const [open, setOpen] = useState(false);
-  const [focusSearch, setFocusSearch] = useState(false);
   const [query, setQuery] = useState("");
-  const searchRef = useRef<HTMLInputElement>(null);
   const hidden = useHiddenSlugs();
-  const { canView: canViewTraining } = useTrainingAccess();
   const { pathname } = useLocation();
   const nav = visibleNav(hidden);
   const close = () => setOpen(false);
 
   // Any navigation closes the menu.
   useEffect(() => { setOpen(false); }, [pathname]);
-  useEffect(() => { if (!open) { setQuery(""); setFocusSearch(false); } }, [open]);
+  useEffect(() => { if (!open) setQuery(""); }, [open]);
 
   const results = query.trim() ? searchContent(query) : null;
 
@@ -51,40 +46,23 @@ const Header = () => {
       <div className="v1-wrap flex h-[60px] items-center gap-3 lg:h-[72px] lg:gap-6">
         <Logo />
 
-        <nav aria-label="Main" className="ml-auto hidden items-center gap-5 lg:flex 2xl:gap-7">
-          {nav.filter((item) => !item.menuOnly).map((item) =>
-            item.children ? (
-              <DropdownMenu key={item.label}>
-                <DropdownMenuTrigger className="v1-nav-link">{item.label}</DropdownMenuTrigger>
-                <DropdownMenuContent align="start" sideOffset={4} className="on-ink z-[55] w-56 border-border bg-card text-foreground">
-                  {item.children.map((child) => (
-                    <DropdownMenuItem key={child.label} asChild>
-                      <Link to={child.to} className="min-h-10 w-full cursor-pointer">{child.label}</Link>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <Link key={item.label} to={item.to} className="v1-nav-link">{item.label}</Link>
-            ),
-          )}
-          {canViewTraining && <Link to="/training" className="v1-nav-link !hidden xl:!inline-flex">Training</Link>}
-          <button type="button" className="v1-nav-link !hidden xl:!inline-flex" onClick={() => { setFocusSearch(true); setOpen(true); }}>Search</button>
+        <nav aria-label="Main" className="ml-auto hidden items-center gap-7 lg:flex">
+          {nav.filter((item) => item.bar).map((item) => (
+            <Link key={item.label} to={item.to} className="v1-nav-link">{item.label}</Link>
+          ))}
         </nav>
 
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
-          <div className="hidden xl:block"><UserMenu variant="desktop" /></div>
           <RegisterButton />
           <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger asChild>
-              <button type="button" className="btn-outline xl:hidden">Menu</button>
+              <button type="button" className="btn-outline">Menu</button>
             </Dialog.Trigger>
             <Dialog.Portal>
               <Dialog.Content
                 aria-describedby={undefined}
                 data-testid="site-menu"
                 className="on-ink fixed inset-0 z-[60] overflow-y-auto overscroll-contain focus:outline-none"
-                onOpenAutoFocus={(e) => { if (focusSearch) { e.preventDefault(); searchRef.current?.focus(); } }}
               >
                 <Dialog.Title className="sr-only">Menu</Dialog.Title>
                 <div className="on-ink v1-topbar sticky top-0 z-10">
@@ -105,37 +83,24 @@ const Header = () => {
                   </a>
 
                   <nav aria-label="Site map" className="mt-2">
-                    {nav.map((item) => {
-                      const children = item.children?.filter((c) => c.label !== "Overview") ?? [];
-                      return (
-                        <div key={item.label} className="v1-menu-row">
-                          <Link to={item.to} onClick={close} className="v1-menu-title v1-display v1-d3">{item.label}</Link>
-                          {children.length > 0 && (
-                            <div className="v1-menu-children">
-                              {children.map((child) => (
-                                <Link key={child.label} to={child.to} onClick={close}>{child.label}</Link>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                    {canViewTraining && (
-                      <div className="v1-menu-row">
-                        <Link to="/training" onClick={close} className="v1-menu-title v1-display v1-d3">Training</Link>
+                    {nav.map((item) => (
+                      <div key={item.label} className="v1-menu-row">
+                        <Link to={item.to} onClick={close} className="v1-menu-title v1-display v1-d3">{item.label}</Link>
+                        {item.children && item.children.length > 0 && (
+                          <div className="v1-menu-children">
+                            {item.children.map((child) => (
+                              <Link key={child.label} to={child.to} onClick={close}>{child.label}</Link>
+                            ))}
+                          </div>
+                        )}
                       </div>
-                    )}
+                    ))}
                   </nav>
-
-                  <div className="mt-4">
-                    <UserMenu variant="mobile" onMenuAction={close} />
-                  </div>
 
                   <div className="mt-6" role="search">
                     <label htmlFor="site-search" className="v1-label mb-2 block text-muted-foreground">Search</label>
                     <input
                       id="site-search"
-                      ref={searchRef}
                       type="search"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
@@ -145,7 +110,7 @@ const Header = () => {
                     />
                     {results && (
                       <ul className="mt-3" aria-label="Search results" data-testid="search-results">
-                        {results.pages.map((page) => (
+                        {results.pages.filter((page) => !isBackEndPath(page.path)).map((page) => (
                           <li key={`p-${page.path}`} className="border-b border-border">
                             <Link to={page.path} onClick={close} className="block py-3">
                               <span className="block font-semibold">{page.title}</span>

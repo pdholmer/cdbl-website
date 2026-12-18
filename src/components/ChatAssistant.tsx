@@ -60,7 +60,17 @@ const getPageContext = (pathname: string): { page: string; module: string } => {
   };
 };
 
+/** The assistant belongs to the signed-in app only; public pages and the sign-in screens never show it. */
+const ASSISTANT_PREFIXES = ["/household", "/account", "/training", "/coach", "/admin"];
+export const showsAssistant = (path: string) =>
+  path !== "/admin/login" && ASSISTANT_PREFIXES.some((p) => path === p || path.startsWith(p + "/"));
+
 export const ChatAssistant = () => {
+  const { pathname } = useLocation();
+  return showsAssistant(pathname) ? <ChatAssistantPanel /> : null;
+};
+
+const ChatAssistantPanel = () => {
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([

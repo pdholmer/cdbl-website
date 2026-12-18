@@ -18,13 +18,10 @@ const links = [
   { label: "Contact", to: "/contact" },
 ];
 
-/**
- * Public footer on ink. The bottom padding clears the floating help bubble
- * (48px at 16px from the edge on phones, 56px at 24px from 768px) plus 16px.
- */
+/** Public footer on ink. Public pages only: no links to the sign-in screens or the signed-in app. */
 const Footer = () => {
   return (
-    <footer id="contact" className="on-ink border-t border-border pb-20 pt-8 md:pb-24 md:pt-10">
+    <footer id="contact" className="on-ink border-t border-border pb-8 pt-8 md:pb-10 md:pt-10">
       <div className="v1-wrap">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
           <div className="flex items-start gap-4">

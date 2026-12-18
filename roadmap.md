@@ -40,3 +40,5 @@
 - [x] Stage 2: Registration, In-House, Teams, Rules, Schedule, Fields; Colt card; SportsConnect hand-off steps
 - [ ] Stage 3: remaining public pages (waiting on Paul's prompt)
 - [ ] Waiting on Paul: mockup headlines ("Register for 2027." etc.), T-Ball team names on the Teams page, Colt in the division finder and rules
+- [x] Stage 2b: short top bar, grouped menu, back-end features hidden from public pages
+- [ ] Waiting on Paul: keep or remove the public Contact and Volunteer forms
