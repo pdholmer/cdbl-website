@@ -88,11 +88,6 @@ export const schedulePendingMessage = `The 2027 schedule will be posted after th
 /** "2027 teams are set after the March 13 draft." */
 export const teamsPendingMessage = `2027 teams are set after the ${monthDay(SEASON_2027.draftDay)} draft.`;
 
-const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const weekday = (iso: string) => {
-  const { y, m, d } = parts(iso);
-  return WEEKDAYS[new Date(y, m - 1, d).getDay()];
-};
 /** "June 25–27" when both dates share a month */
 const dayRange = (startIso: string, endIso: string) => {
   const a = parts(startIso);
@@ -109,10 +104,10 @@ export const travelTryoutDatesLine = `2027 tryouts: ${travelTryoutDates}.`;
 export const inHouseSeasonShort = "April to late June";
 /** "June 25–27" */
 export const inHouseTournamentDates = dayRange(SEASON_2027.inHouseTournamentStart, SEASON_2027.inHouseTournamentEnd);
-/** "Championship Monday, June 28" */
-export const inHouseChampionshipLabel = `Championship ${weekday(SEASON_2027.inHouseChampionship)}, ${monthDay(SEASON_2027.inHouseChampionship)}`;
-/** "Practices begin April 5, Opening Day is April 24, the In-House Tournament is June 25–27, and Championship Monday is June 28, 2027." */
-export const inHouseSeasonLine = `Practices begin ${monthDay(SEASON_2027.practicesBegin)}, Opening Day is ${monthDay(SEASON_2027.openingDay)}, the In-House Tournament is ${inHouseTournamentDates}, and Championship ${weekday(SEASON_2027.inHouseChampionship)} is ${fullDate(SEASON_2027.inHouseChampionship)}.`;
+/** "Championship on June 28" */
+export const inHouseChampionshipLabel = `Championship on ${monthDay(SEASON_2027.inHouseChampionship)}`;
+/** "Practices begin April 5, Opening Day is April 24, the In-House Tournament is June 25–27, and the Championship is June 28, 2027." */
+export const inHouseSeasonLine = `Practices begin ${monthDay(SEASON_2027.practicesBegin)}, Opening Day is ${monthDay(SEASON_2027.openingDay)}, the In-House Tournament is ${inHouseTournamentDates}, and the Championship is ${fullDate(SEASON_2027.inHouseChampionship)}.`;
 
 /** 2027 In-House fees, confirmed by the board. `fee: null` shows as "TBD". */
 export type DivisionKey = "tball" | "pinto" | "mustang" | "bronco" | "pony" | "colt";
@@ -195,26 +190,59 @@ export const PROOF_STATS = {
 export const visibleProofStats = (stats: Record<string, string> = PROOF_STATS) =>
   Object.entries(stats).filter(([, value]) => value.trim().length > 0);
 
-/** Season dates for the "On deck" rows, in order. `openingDay` marks the one red row. */
-export const SEASON_KEY_DATES: { iso: string; date: string; label: string; openingDay?: boolean }[] = [
+export interface SeasonDate {
+  iso: string;
+  date: string;
+  label: string;
+  /** Marks the one red row. */
+  openingDay?: boolean;
+  /** Rockets Travel dates; the rest are In-House. */
+  travel?: boolean;
+}
+const shortDayRange = (startIso: string, endIso: string) => `${shortMonthDay(startIso)}–${parts(endIso).d}`;
+
+/**
+ * Every 2027 date, in calendar order. The full list is shown on the Schedule page;
+ * other pages show a few rows of it. One wording per date, used everywhere.
+ */
+export const SEASON_DATES: SeasonDate[] = [
   { iso: SEASON_2027.inHouseRegistrationOpens, date: shortMonthDay(SEASON_2027.inHouseRegistrationOpens), label: "Registration opens" },
   { iso: SEASON_2027.inHouseRegistrationCloses, date: shortMonthDay(SEASON_2027.inHouseRegistrationCloses), label: "Registration closes" },
   { iso: SEASON_2027.draftDay, date: shortMonthDay(SEASON_2027.draftDay), label: "Draft Day" },
   { iso: SEASON_2027.practicesBegin, date: shortMonthDay(SEASON_2027.practicesBegin), label: "Practices begin" },
   { iso: SEASON_2027.openingDay, date: shortMonthDay(SEASON_2027.openingDay), label: "Opening Day", openingDay: true },
-  {
-    iso: SEASON_2027.inHouseTournamentEnd,
-    date: `${shortMonthDay(SEASON_2027.inHouseTournamentStart)}–${parts(SEASON_2027.inHouseTournamentEnd).d}`,
-    label: "In-House Tournament",
-  },
-  { iso: SEASON_2027.inHouseChampionship, date: shortMonthDay(SEASON_2027.inHouseChampionship), label: `Championship ${weekday(SEASON_2027.inHouseChampionship)}` },
-];
-/** Dates that are today or later. */
-export const upcomingKeyDates = (today: string = todayISO()) => SEASON_KEY_DATES.filter((d) => d.iso >= today);
+  { iso: SEASON_2027.travelTryoutRegistrationOpens, date: shortMonthDay(SEASON_2027.travelTryoutRegistrationOpens), label: "Travel tryout sign-up opens", travel: true },
+  { iso: SEASON_2027.inHouseTournamentEnd, date: shortDayRange(SEASON_2027.inHouseTournamentStart, SEASON_2027.inHouseTournamentEnd), label: "In-House Tournament" },
+  { iso: SEASON_2027.inHouseChampionship, date: shortMonthDay(SEASON_2027.inHouseChampionship), label: "Championship" },
+  { iso: SEASON_2027.travelTryoutsEnd, date: shortDayRange(SEASON_2027.travelTryoutsStart, SEASON_2027.travelTryoutsEnd), label: "Travel tryouts", travel: true },
+].sort((a, b) => a.iso.localeCompare(b.iso));
 
-/** Homepage hero. */
-export const homeHeroLabel = "2027 In-House registration";
-export const homeHeroSubline = (today: string = todayISO()) =>
-  inHouseRegistrationState(today) === "closed"
-    ? `${inHouseRegistrationMessage(today)}.`
-    : `Sign-ups run ${inHouseRegistrationRangeShort}. Ages ${inHouseAgeSpan}, no tryouts.`;
+/** The In-House dates only. */
+export const SEASON_KEY_DATES: SeasonDate[] = SEASON_DATES.filter((d) => !d.travel);
+/** In-House dates that are today or later. */
+export const upcomingKeyDates = (today: string = todayISO()) => SEASON_KEY_DATES.filter((d) => d.iso >= today);
+/** The next few dates of any kind, for pages that point at the Schedule page for the rest. */
+export const nextSeasonDates = (count = 3, today: string = todayISO()) => SEASON_DATES.filter((d) => d.iso >= today).slice(0, count);
+/** Draft Day, first practices and Opening Day: the three dates a new In-House family needs. */
+export const inHouseKickoffDates = SEASON_DATES.filter((d) =>
+  [SEASON_2027.draftDay, SEASON_2027.practicesBegin, SEASON_2027.openingDay].includes(d.iso as never) && !d.travel,
+);
+
+/** "Game schedules are posted on SportsConnect after the March 13 draft." */
+export const gameSchedulesLine = `Game schedules are posted on SportsConnect after the ${monthDay(SEASON_2027.draftDay)} draft.`;
+/** "Tryout sign-up opens June 1" */
+export const travelTryoutSignUpOpensLine = `Tryout sign-up opens ${monthDay(SEASON_2027.travelTryoutRegistrationOpens)}`;
+
+/** Homepage. */
+export const homeHeroLabel = "Central District Baseball League";
+/** "Youth baseball for Burlington & Plato Center since 1987. Ages 4 to 18. 2027 sign-ups run January 1 to March 6." */
+export const homeHeroBody = (today: string = todayISO()) =>
+  `Youth baseball for Burlington & Plato Center since ${FOUNDED_YEAR}. Ages ${inHouseAgeSpan}. ${
+    inHouseRegistrationState(today) === "closed" ? `${inHouseRegistrationMessage(today)}.` : `2027 sign-ups run ${inHouseRegistrationRangeShort}.`
+  }`;
+/** "Ages 4 to 18. No tryouts. Every player gets a team, games April to late June." */
+export const homeInHouseLine = `Ages ${inHouseAgeSpan}. No tryouts. Every player gets a team, games ${inHouseSeasonShort}.`;
+/** "Ages 8 to 14. Tryouts July 13 to 20. Tryout sign-up opens June 1." */
+export const homeTravelLine = `Ages 8 to 14. Tryouts ${monthDay(SEASON_2027.travelTryoutsStart)} to ${
+  parts(SEASON_2027.travelTryoutsStart).m === parts(SEASON_2027.travelTryoutsEnd).m ? parts(SEASON_2027.travelTryoutsEnd).d : monthDay(SEASON_2027.travelTryoutsEnd)
+}. ${travelTryoutSignUpOpensLine}.`;

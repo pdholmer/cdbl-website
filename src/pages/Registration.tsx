@@ -6,7 +6,7 @@ import { InHouseDivisionRows } from "@/components/brand/InHouseAgeCards";
 import LinkTile from "@/components/brand/LinkTile";
 import PageHero from "@/components/brand/PageHero";
 import RegisterButton from "@/components/brand/RegisterButton";
-import SportsConnectSteps, { HandoffBand } from "@/components/brand/SportsConnectSteps";
+import SportsConnectSteps from "@/components/brand/SportsConnectSteps";
 import ExternalMark from "@/components/brand/ExternalMark";
 import { PHOTOS } from "@/components/brand/photos";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -16,20 +16,13 @@ import { useAllPrograms } from "@/hooks/useAllPrograms";
 import { useFAQs } from "@/hooks/useFAQs";
 import {
   SEASON_2027,
+  SEASON_DATES,
   SPORTSCONNECT_PORTAL_URL,
-  inHouseAgeSpanShort,
-  inHouseDivisionSpan,
-  inHouseFeeRange,
   inHouseRegistrationMessage,
   inHouseRegistrationRange,
-  inHouseSeasonShort,
-  inHouseTournamentDates,
-  inHouseWeeklySummary,
   shortMonthDay,
   travelTryoutDates,
 } from "@/config/season2027";
-
-const shortRange = (text: string) => text.replace(/([A-Z][a-z]{2})[a-z]+ /g, "$1 ").replace(/, \d{4}$/, "");
 
 /** Shown only while the league's own questions are loading or missing. */
 const FALLBACK_FAQS = [
@@ -74,30 +67,6 @@ const Registration = () => {
   const isLoading = programsLoading || faqsLoading;
   const registrationMessage = inHouseRegistrationMessage();
 
-  // In-House vs Travel, one row per fact. Phones show these as cards, wider screens as a table.
-  const comparison: [string, string, string][] = [
-    ["Age Groups", `Ages ${inHouseAgeSpanShort} (${inHouseDivisionSpan})`, "Ages 8-14 (8U through 14U)"],
-    ["Registration Fee", `${inHouseFeeRange} per season`, "See Travel registration for fees"],
-    ["Time Commitment", inHouseWeeklySummary, "Practices set by each team, plus games and 5-8 weekend tournaments"],
-    ["Season Length", inHouseSeasonShort, "Winter training from January, games April through July"],
-    ["Travel Required", "Local fields only", "Regional tournaments (weekend trips)"],
-    ["Tryouts", "No tryouts - all players accepted", `Tryouts required (${travelTryoutDates})`],
-    ["Competition Level", "Recreational, balanced teams", "Competitive"],
-    ["Best For", "Learning fundamentals, having fun, all skill levels", "Experienced players seeking advanced competition"],
-  ];
-
-  const seasonDates = [
-    { date: shortMonthDay(SEASON_2027.inHouseRegistrationOpens), label: "In-House registration opens" },
-    { date: shortMonthDay(SEASON_2027.inHouseRegistrationCloses), label: "In-House registration closes" },
-    { date: shortMonthDay(SEASON_2027.draftDay), label: "In-House Draft Day" },
-    { date: shortMonthDay(SEASON_2027.practicesBegin), label: "In-House practices begin" },
-    { date: shortMonthDay(SEASON_2027.openingDay), label: "Opening Day parade and first games", openingDay: true },
-    { date: shortRange(inHouseTournamentDates), label: "In-House Tournament" },
-    { date: shortMonthDay(SEASON_2027.inHouseChampionship), label: "Championship" },
-    { date: shortMonthDay(SEASON_2027.travelTryoutRegistrationOpens), label: "Travel tryout registration opens" },
-    { date: shortRange(travelTryoutDates), label: "2027 Travel tryouts" },
-  ];
-
   return (
     <div className="on-ink min-h-screen">
       <Header />
@@ -107,11 +76,10 @@ const Registration = () => {
         </PageHero>
 
         <ActionBar href={SPORTSCONNECT_PORTAL_URL} title="Register now" detail="On SportsConnect" />
-        <HandoffBand />
 
-        {/* Opens and closes, side by side. */}
-        <section aria-label="Registration window" className="pb-6 lg:pb-10">
-          <div className="v1-wrap"><div className="grid grid-cols-2 gap-2.5 lg:max-w-2xl">
+        {/* Opens and closes, side by side across the full row. */}
+        <section aria-label="Registration window" className="py-6 lg:py-10">
+          <div className="v1-wrap"><div className="grid grid-cols-2 gap-2.5 lg:gap-6">
             {[
               { label: "Opens", iso: SEASON_2027.inHouseRegistrationOpens },
               { label: "Closes", iso: SEASON_2027.inHouseRegistrationCloses },
@@ -145,11 +113,12 @@ const Registration = () => {
           </section>
         )}
 
-        {/* Divisions and fees. */}
+        {/* The one light block: how to register, then what it costs. The steps appear here and nowhere else. */}
         <section className="on-paper bg-muted py-10 lg:py-16" aria-labelledby="fees">
           <div className="v1-wrap">
-            <h2 id="fees" className="v1-display v1-d3">2027 fees</h2>
-            <InHouseDivisionRows className="mt-5 lg:mt-7" />
+            <SportsConnectSteps />
+            <h2 id="fees" className="v1-display v1-d3 mt-10 lg:mt-14">2027 fees</h2>
+            <InHouseDivisionRows fees className="mt-5 lg:mt-7" />
           </div>
         </section>
 
@@ -158,71 +127,21 @@ const Registration = () => {
           <div className="v1-wrap lg:grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start lg:gap-6">
             <div>
               <h2 id="season-dates" className="v1-display v1-d3">Season Dates</h2>
-              <DateRows items={seasonDates} className="mt-5 rounded-[10px]" />
+              <DateRows items={SEASON_DATES} className="mt-5 rounded-[10px]" />
             </div>
             <div className="v1-tile mt-6 lg:mt-0">
-              <h2 className="v1-display v1-d4">What's Included</h2>
+              <h3 className="v1-display v1-d4">What's Included</h3>
               <ul className="mt-3 space-y-1.5">
                 <li>Official CDBL jersey</li>
-                <li>MLB team hat</li>
+                <li>Team hat</li>
                 <li>End-of-season tournament</li>
               </ul>
             </div>
           </div>
         </section>
 
-        {/* In-House vs Travel. */}
-        <section className="on-paper bg-muted py-10 lg:py-16" aria-labelledby="compare">
-          <div className="v1-wrap">
-            <h2 id="compare" className="v1-display v1-d3">In-House vs Travel Baseball</h2>
-            <p className="mt-3 max-w-[62ch] text-muted-foreground">
-              Not sure which program is right for your child? Here's a quick comparison to help you decide.
-            </p>
-
-            {/* Phones: one card per row of the comparison. */}
-            <div className="mt-6 space-y-2.5 md:hidden" data-testid="comparison-cards">
-              {comparison.map(([feature, inHouse, travel]) => (
-                <div key={feature} className="rounded-[10px] bg-card p-4" style={{ boxShadow: "var(--v1-shadow-card)" }}>
-                  <p className="v1-display v1-d4">{feature}</p>
-                  <dl className="mt-3 space-y-3">
-                    <div>
-                      <dt className="v1-label text-primary">In-House League</dt>
-                      <dd className="mt-0.5">{inHouse}</dd>
-                    </div>
-                    <div>
-                      <dt className="v1-label text-primary">Travel Baseball</dt>
-                      <dd className="mt-0.5">{travel}</dd>
-                    </div>
-                  </dl>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 hidden overflow-hidden rounded-[10px] bg-card md:block" style={{ boxShadow: "var(--v1-shadow-card)" }}>
-              <table className="w-full text-left">
-                <thead>
-                  <tr className="text-white" style={{ background: "var(--v1-navy-field)" }}>
-                    <th className="v1-label p-4">Feature</th>
-                    <th className="v1-label p-4">In-House League</th>
-                    <th className="v1-label p-4">Travel Baseball</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {comparison.map(([feature, inHouse, travel]) => (
-                    <tr key={feature} className="border-t border-border align-top">
-                      <th scope="row" className="p-4 font-semibold">{feature}</th>
-                      <td className="p-4">{inHouse}</td>
-                      <td className="p-4">{travel}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
         {/* All players welcome. */}
-        <section aria-labelledby="all-welcome" className="py-10 lg:py-16">
+        <section aria-labelledby="all-welcome" className="pb-10 lg:pb-16">
           <div className="v1-wrap">
             <h2 id="all-welcome" className="v1-display v1-d3">All Players Welcome!</h2>
             <p className="mt-3 max-w-[62ch] text-lg text-muted-foreground">
@@ -245,7 +164,7 @@ const Registration = () => {
         </section>
 
         {/* Questions. */}
-        <section className="on-paper bg-background py-10 lg:py-16" aria-labelledby="faq">
+        <section className="border-t border-border py-10 lg:py-16" aria-labelledby="faq">
           <div className="v1-wrap lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
             <h2 id="faq" className="v1-display v1-d3">Frequently Asked Questions</h2>
             {isLoading ? (
@@ -266,7 +185,7 @@ const Registration = () => {
         </section>
 
         {/* Stay connected. */}
-        <section aria-labelledby="stay-connected" className="py-10 lg:py-16">
+        <section aria-labelledby="stay-connected" className="border-t border-border py-10 lg:py-16">
           <div className="v1-wrap">
             <h2 id="stay-connected" className="v1-display v1-d3">Stay Connected</h2>
             <p className="mt-3 max-w-[62ch] text-muted-foreground">
@@ -278,10 +197,7 @@ const Registration = () => {
               <LinkTile to="/volunteer" title="Volunteer" line="Help make the season great for everyone" />
             </div>
 
-            <div className="mt-10 lg:grid lg:grid-cols-[auto_minmax(0,1fr)] lg:items-start lg:gap-8">
-              <RegisterButton className="btn-lg w-full lg:w-auto" />
-              <SportsConnectSteps layout="stack" className="mt-4 lg:mt-0" />
-            </div>
+            <RegisterButton className="btn-lg mt-8 w-full sm:w-auto" />
           </div>
         </section>
       </main>

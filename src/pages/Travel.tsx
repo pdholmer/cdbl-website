@@ -1,124 +1,96 @@
-import { Button } from "@/components/ui/button";
-import { SPORTSCONNECT_PORTAL_URL, travelGamesLine, travelPracticesLine, travelTryoutDatesLine, travelTryoutRegistrationOpensLine, travelWinterTrainingLine } from "@/config/season2027";
 import { Link } from "react-router-dom";
-import { ChevronRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import LinkTile from "@/components/brand/LinkTile";
+import RegisterButton from "@/components/brand/RegisterButton";
+import RocketsPanel from "@/components/brand/RocketsPanel";
+import {
+  travelGamesLine,
+  travelPracticesLine,
+  travelTryoutDatesLine,
+  travelTryoutRegistrationIsOpen,
+  travelTryoutSignUpOpensLine,
+  travelWinterTrainingLine,
+} from "@/config/season2027";
 
-const subPages = [
-  { to: "/travel/registration", label: "Tryouts & Registration", desc: "Dates, eligibility & process" },
-  { to: "/schedule", label: "Schedule", desc: "View games, practices & events" },
-  { to: "/travel/faq", label: "Travel FAQ", desc: "Common questions answered" },
-];
+/** Until tryout sign-up opens there is nothing to register for, so the page says when it opens instead of offering the button. */
+const TryoutSignUp = ({ className = "" }: { className?: string }) =>
+  travelTryoutRegistrationIsOpen() ? (
+    <RegisterButton className={className} />
+  ) : (
+    <p className={`v1-label inline-flex min-h-11 items-center ${className}`} data-testid="tryout-sign-up-opens">{travelTryoutSignUpOpensLine}</p>
+  );
 
 const Travel = () => {
-  return <div className="min-h-screen">
+  return (
+    <div className="on-ink min-h-screen">
       <Header />
-      <main>
-        {/* Hero Section */}
-        <section className="daylight-page-top py-16 bg-background text-foreground">
-          <div className="container relative z-10">
-            <div className="max-w-3xl">
-              <h1>CDBL Rockets</h1>
-              <p className="mt-6 mb-6">Travel baseball building the pipeline to Burlington Central High School and beyond.</p>
-              <p className="mb-6 md:mb-8 font-semibold">Tryouts required. Ages 8–14. {travelTryoutDatesLine}</p>
-              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 md:gap-4">
-                <Button variant="default" size="lg" asChild className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold">
-                  <Link to="/travel/registration">Tryout info</Link>
-                </Button>
-                <Button variant="outline" size="lg" asChild className="border border-primary bg-background text-primary hover:bg-muted font-semibold">
-                  <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer">Register on SportsConnect</a>
-                </Button>
-                <p className="text-sm sm:text-base font-medium">{travelTryoutRegistrationOpensLine}</p>
+      <main className="v1">
+        {/* Page top: the one rocket on this page. */}
+        <RocketsPanel heading="CDBL Rockets" headingLevel="h1" page>
+          <p className="v1-dek">Travel baseball building the pipeline to Burlington Central High School and beyond.</p>
+          <p className="mt-4 max-w-[46ch] font-semibold">Tryouts required. Ages 8–14. {travelTryoutDatesLine}</p>
+          <div className="mt-6 flex flex-col gap-x-5 gap-y-2.5 sm:flex-row sm:items-center">
+            <Link to="/travel/registration" className="btn-white">Tryout info</Link>
+            <TryoutSignUp />
+          </div>
+        </RocketsPanel>
+
+        <section aria-label="Travel pages" className="py-6 lg:py-10">
+          <div className="v1-wrap grid gap-2.5 sm:grid-cols-3 lg:gap-6">
+            <LinkTile to="/travel/registration" title="Tryouts & Registration" line="Dates, eligibility & process" />
+            <LinkTile to="/schedule" title="Schedule" line="View games, practices & events" />
+            <LinkTile to="/travel/faq" title="Travel FAQ" line="Common questions answered" />
+          </div>
+        </section>
+
+        <section aria-labelledby="future-rockets" className="border-t border-border py-10 lg:py-16">
+          <div className="v1-wrap">
+            <h2 id="future-rockets" className="v1-display v1-d3">Building Future Rockets</h2>
+            <p className="mt-3 max-w-[62ch] text-lg text-muted-foreground">
+              Our travel program creates a direct pipeline to Burlington Central High School (District 301).
+            </p>
+          </div>
+        </section>
+
+        <section aria-labelledby="competitive" className="border-t border-border py-10 lg:py-16">
+          <div className="v1-wrap">
+            <h2 id="competitive" className="v1-display v1-d3">What Makes Rockets Competitive</h2>
+            <div className="mt-5 grid gap-2.5 md:grid-cols-2 lg:mt-7 lg:gap-6">
+              <div className="v1-tile">
+                <h3 className="v1-display v1-d4 text-white">Season</h3>
+                <p className="mt-2">{travelWinterTrainingLine} {travelGamesLine} {travelPracticesLine}</p>
+              </div>
+              <div className="v1-tile">
+                <h3 className="v1-display v1-d4 text-white">Coaching Staff</h3>
+                <p className="mt-2">Focus on advanced skill development and game strategy.</p>
+              </div>
+              <div className="v1-tile">
+                <h3 className="v1-display v1-d4 text-white">High School Pipeline</h3>
+                <p className="mt-2">Direct pathway to Burlington Central High School varsity program.</p>
+              </div>
+              <div className="v1-tile">
+                <h3 className="v1-display v1-d4 text-white">Player Development</h3>
+                <p className="mt-2">Advanced training in hitting mechanics, pitching development, defensive positioning, and mental game preparation.</p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Sub-page Navigation */}
-        <section className="py-10 bg-muted/30 border-b border-border">
-          <div className="container">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
-              {subPages.map(({ to, label, desc }) => (
-                <Link key={to} to={to} className="flex items-center gap-3 p-4 bg-background rounded-lg border border-border hover:border-primary hover:shadow-sm transition-all group">
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-sm">{label}</p>
-                    <p className="text-xs text-muted-foreground">{desc}</p>
-                  </div>
-                  <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0" />
-                </Link>
-              ))}
+        <section aria-labelledby="try-out" className="border-t border-border py-10 lg:py-16">
+          <div className="v1-wrap">
+            <h2 id="try-out" className="v1-display v1-d3">Ready to try out?</h2>
+            <p className="mt-3 text-lg font-semibold">{travelTryoutDatesLine}</p>
+            <div className="mt-6 flex flex-col gap-x-5 gap-y-2.5 sm:flex-row sm:items-center">
+              <Link to="/travel/registration" className="btn-white">Tryout info</Link>
+              <TryoutSignUp />
             </div>
-          </div>
-        </section>
-
-        {/* Building Future Rockets */}
-        <section className="py-16 bg-background">
-          <div className="container">
-            <div className="text-center">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">Building Future Rockets</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Our travel program creates a direct pipeline to Burlington Central High School (District 301).
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* What to expect */}
-        <section className="py-16 bg-muted/30">
-          <div className="container max-w-4xl">
-            <h2 className="text-3xl md:text-4xl font-bold mb-10 text-center">What Makes Rockets Competitive</h2>
-
-            <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
-              <div>
-                <h3 className="text-xl font-bold mb-2">Season</h3>
-                <p className="text-muted-foreground">
-                  {travelWinterTrainingLine} {travelGamesLine} {travelPracticesLine}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold mb-2">Coaching Staff</h3>
-                <p className="text-muted-foreground">
-                  Focus on advanced skill development and game strategy.
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold mb-2">High School Pipeline</h3>
-                <p className="text-muted-foreground">
-                  Direct pathway to Burlington Central High School varsity program.
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold mb-2">Player Development</h3>
-                <p className="text-muted-foreground">
-                  Advanced training in hitting mechanics, pitching development, defensive positioning, and mental game preparation.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-16 bg-primary text-primary-foreground">
-          <div className="container text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to try out?</h2>
-            <p className="text-lg font-semibold mb-8 max-w-2xl mx-auto">{travelTryoutDatesLine}</p>
-            <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
-              <Button variant="default" size="lg" asChild className="bg-white text-primary hover:bg-white/90 shadow-lg font-semibold">
-                <Link to="/travel/registration">Tryout info</Link>
-              </Button>
-              <Button variant="outline" size="lg" asChild className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-primary font-semibold">
-                <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer">Register on SportsConnect</a>
-              </Button>
-            </div>
-            <p className="mt-4 text-sm sm:text-base font-medium">{travelTryoutRegistrationOpensLine}</p>
           </div>
         </section>
       </main>
       <Footer />
-    </div>;
+    </div>
+  );
 };
+
 export default Travel;

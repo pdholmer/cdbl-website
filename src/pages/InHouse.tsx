@@ -1,30 +1,18 @@
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import ActionBar from "@/components/brand/ActionBar";
 import DateRows from "@/components/brand/DateRows";
 import { InHouseDivisionRows } from "@/components/brand/InHouseAgeCards";
 import InHouseTeamTiles from "@/components/brand/InHouseTeamTiles";
 import LinkTile from "@/components/brand/LinkTile";
 import PageHero from "@/components/brand/PageHero";
 import PhotoSection from "@/components/brand/PhotoSection";
-import { HandoffBand } from "@/components/brand/SportsConnectSteps";
+import RegisterButton from "@/components/brand/RegisterButton";
 import { PHOTOS } from "@/components/brand/photos";
-import {
-  IN_HOUSE_WEEKLY,
-  SEASON_2027,
-  SEASON_KEY_DATES,
-  SPORTSCONNECT_PORTAL_URL,
-  inHouseAgeSpanShort,
-  inHouseRegistrationRangeShort,
-  inHouseSeasonLine,
-  inHouseSeasonShort,
-} from "@/config/season2027";
+import { IN_HOUSE_WEEKLY, inHouseAgeSpanShort, inHouseKickoffDates, inHouseRegistrationRangeShort, inHouseSeasonShort } from "@/config/season2027";
 
+/** In-House has one job: explain the program. Fees and the sign-up steps are on Registration; the full date list is on Schedule. */
 const InHouse = () => {
-  // The season itself: Draft Day through the Championship.
-  const seasonRows = SEASON_KEY_DATES.filter((d) => d.iso >= SEASON_2027.draftDay);
-
   return (
     <div className="on-ink min-h-screen">
       <Header />
@@ -33,51 +21,51 @@ const InHouse = () => {
           <p className="v1-dek">
             Where every child plays, learns, and loves the game. Recreational baseball for ages <span className="whitespace-nowrap">{inHouseAgeSpanShort}</span> using MLB team names.
           </p>
+          <RegisterButton className="btn-lg mt-6 w-full sm:w-auto" />
         </PageHero>
 
-        <ActionBar href={SPORTSCONNECT_PORTAL_URL} title="Register now" detail="On SportsConnect" />
-        <HandoffBand />
-
-        {/* Divisions and fees. */}
-        <section className="on-paper bg-muted py-10 lg:py-16" aria-labelledby="fees">
-          <div className="v1-wrap">
-            <h2 id="fees" className="v1-display v1-d3">2027 fees</h2>
-            <InHouseDivisionRows className="mt-5 lg:mt-7" />
-          </div>
-        </section>
-
-        {/* Why In-House, then the teams. */}
+        {/* Why In-House. */}
         <section aria-labelledby="why" className="py-10 lg:py-16">
-          <div className="v1-wrap lg:grid lg:grid-cols-2 lg:gap-12">
-            <div>
-              <h2 id="why" className="v1-display v1-d3">Why In-House?</h2>
-              <ul className="mt-5 grid grid-cols-2 gap-2.5">
-                {["No tryouts.", "Everyone plays.", "The fee includes a jersey and hat.", "Games are on CDBL fields."].map((fact) => (
-                  <li key={fact} className="v1-tile !text-white font-semibold leading-snug">{fact}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="mt-10 lg:mt-0">
-              <h2 className="v1-display v1-d3">Teams & Divisions</h2>
-              <InHouseTeamTiles className="mt-5" />
-              <Link to="/in-house/teams" className="btn-outline mt-5">View Teams</Link>
+          <div className="v1-wrap">
+            <h2 id="why" className="v1-display v1-d3">Why In-House?</h2>
+            <ul className="mt-5 grid grid-cols-2 gap-2.5 lg:mt-7 lg:grid-cols-4 lg:gap-4">
+              {["No tryouts.", "Everyone plays.", "The fee includes a jersey and hat.", "Games are on CDBL fields."].map((fact) => (
+                <li key={fact} className="v1-tile !text-white font-semibold leading-snug">{fact}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Divisions and team names. */}
+        <section aria-labelledby="teams-divisions" className="border-t border-border py-10 lg:py-16">
+          <div className="v1-wrap">
+            <h2 id="teams-divisions" className="v1-display v1-d3">Teams & Divisions</h2>
+            <InHouseDivisionRows className="mt-5 lg:mt-7" />
+            <InHouseTeamTiles className="mt-6 lg:mt-8" />
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+              <Link to="/in-house/teams" className="btn-outline">View Teams</Link>
+              <Link to="/registration" className="btn-outline">Registration info</Link>
             </div>
           </div>
         </section>
 
-        {/* What to expect. */}
+        {/* What to expect: three key dates here, the full list on Schedule. */}
         <section aria-label="What to Expect" className="lg:pb-12">
           <div className="lg:v1-wrap lg:grid lg:grid-cols-2 lg:items-stretch lg:gap-6">
-            <PhotoSection photo={PHOTOS.chalkLine} heading="What to Expect" headingSize="v1-d3" className="min-h-[220px] lg:min-h-[340px] lg:rounded-[10px]" />
-            <div>
-              <DateRows items={seasonRows} className="lg:rounded-[10px]" />
+            <PhotoSection photo={PHOTOS.chalkLine} heading="What to Expect" className="min-h-[220px] lg:min-h-[300px] lg:rounded-[10px]" />
+            <div className="flex flex-col justify-center">
+              <DateRows items={inHouseKickoffDates} size="tall" className="lg:rounded-[10px]" />
+              <div className="px-4 lg:px-0">
+                <Link to="/schedule" className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
+                  See all 2027 dates <span aria-hidden="true">→</span>
+                </Link>
+              </div>
             </div>
           </div>
-          <div className="v1-wrap mt-6 grid gap-2.5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-6">
+          <div className="v1-wrap mt-6 grid gap-2.5 lg:grid-cols-2 lg:gap-6">
             <div className="v1-tile">
               <h3 className="v1-display v1-d4">2027 season: {inHouseSeasonShort}</h3>
-              <p className="mt-2 max-w-[62ch]">{inHouseSeasonLine}</p>
-              <p className="mt-4 font-semibold text-white">Typical week, by division</p>
+              <p className="mt-4 font-semibold !text-white">Typical week, by division</p>
               <ul className="mt-2 space-y-1.5">
                 {IN_HOUSE_WEEKLY.map((w) => (
                   <li key={w.divisions}><strong>{w.divisions}:</strong> {w.load}</li>

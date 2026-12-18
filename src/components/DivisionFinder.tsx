@@ -84,16 +84,16 @@ const DivisionFinder = () => {
   };
 
   return (
-    <Card className="border border-border bg-muted/40">
+    <Card className="border border-border bg-card lg:grid lg:grid-cols-2 lg:items-start">
       <CardHeader className="pb-4">
-        <CardTitle className="flex items-center gap-2 text-xl">
+        <CardTitle className="v1-display !text-[clamp(1.625rem,2.36vw,2.125rem)]">
           Find Your Division
         </CardTitle>
         <p className="text-sm text-muted-foreground">
           Select your child's birth year to instantly find the right division
         </p>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-4 lg:pt-6">
         <Select value={selectedYear} onValueChange={handleValueChange}>
           <SelectTrigger className="w-full">
             <SelectValue placeholder="Select birth year…" />
@@ -111,7 +111,7 @@ const DivisionFinder = () => {
           <div className="mt-4 space-y-4 animate-in fade-in-50 slide-in-from-bottom-2">
             <div className="p-4 rounded-lg bg-primary text-primary-foreground">
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-xl font-bold">{result.name}</h3>
+                <h3 className="v1-display v1-d4">{result.name}</h3>
                 <Badge variant="secondary" className="bg-white/20 text-white hover:bg-white/30">
                   {result.ageRange}
                 </Badge>

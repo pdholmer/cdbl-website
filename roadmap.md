@@ -43,3 +43,5 @@
 - [x] Stage 2b: short top bar, grouped menu, back-end features hidden from public pages
 - [x] Stage 2c: direct training addresses limited to staff; /teams redirects to /in-house/teams
 - [ ] Waiting on Paul: keep or remove the public Contact and Volunteer forms
+- [x] Stage 3A: Home rebuilt (five sections), three heading sizes, steps/fees only on Registration, full dates only on Schedule, Travel and New to CDBL restyled, menu tightened
+- [ ] Stage 3B: remaining light pages (About, Board, Volunteer, Donate, Sponsors, Shop, Contact, Travel FAQ, Travel Registration) and the Rules/Fields paper sections into ink (waiting on Paul)

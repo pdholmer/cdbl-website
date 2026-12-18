@@ -36,7 +36,7 @@ describe("2027 fees and season wording", () => {
   });
   it("states the In-House season dates one way", async () => {
     const { inHouseSeasonLine, inHouseWeeklyFor } = await import("./season2027");
-    expect(inHouseSeasonLine).toBe("Practices begin April 5, Opening Day is April 24, the In-House Tournament is June 25–27, and Championship Monday is June 28, 2027.");
+    expect(inHouseSeasonLine).toBe("Practices begin April 5, Opening Day is April 24, the In-House Tournament is June 25–27, and the Championship is June 28, 2027.");
     expect(inHouseWeeklyFor("Bronco")).toBe("2 practices + 1-2 games");
   });
 });
@@ -46,7 +46,7 @@ describe("on deck dates", () => {
     const { SEASON_KEY_DATES } = await import("./season2027");
     expect(SEASON_KEY_DATES.map((d) => `${d.date} ${d.label}`)).toEqual([
       "Jan 1 Registration opens", "Mar 6 Registration closes", "Mar 13 Draft Day", "Apr 5 Practices begin",
-      "Apr 24 Opening Day", "Jun 25–27 In-House Tournament", "Jun 28 Championship Monday",
+      "Apr 24 Opening Day", "Jun 25–27 In-House Tournament", "Jun 28 Championship",
     ]);
     expect(SEASON_KEY_DATES.filter((d) => d.openingDay).map((d) => d.label)).toEqual(["Opening Day"]);
   });
@@ -54,7 +54,7 @@ describe("on deck dates", () => {
     const { upcomingKeyDates } = await import("./season2027");
     expect(upcomingKeyDates("2026-12-18")).toHaveLength(7);
     expect(upcomingKeyDates("2027-03-13").map((d) => d.label)[0]).toBe("Draft Day");
-    expect(upcomingKeyDates("2027-06-26").map((d) => d.label)).toEqual(["In-House Tournament", "Championship Monday"]);
+    expect(upcomingKeyDates("2027-06-26").map((d) => d.label)).toEqual(["In-House Tournament", "Championship"]);
     expect(upcomingKeyDates("2027-06-29")).toEqual([]);
   });
 });
@@ -84,12 +84,40 @@ describe("SportsConnect hand-off", () => {
   });
 });
 
-describe("homepage hero line", () => {
-  it("gives the sign-up window from the board dates until registration closes", async () => {
-    const { homeHeroSubline } = await import("./season2027");
-    expect(homeHeroSubline("2026-12-18")).toBe("Sign-ups run January 1 to March 6. Ages 4 to 18, no tryouts.");
-    expect(homeHeroSubline("2027-03-06")).toBe("Sign-ups run January 1 to March 6. Ages 4 to 18, no tryouts.");
-    expect(homeHeroSubline("2027-03-07")).toBe("2027 In-House registration is closed.");
+describe("homepage", () => {
+  it("builds the hero line from the founding year, the division ages and the board dates", async () => {
+    const { homeHeroBody, homeHeroLabel } = await import("./season2027");
+    expect(homeHeroLabel).toBe("Central District Baseball League");
+    expect(homeHeroBody("2026-12-18")).toBe("Youth baseball for Burlington & Plato Center since 1987. Ages 4 to 18. 2027 sign-ups run January 1 to March 6.");
+    expect(homeHeroBody("2027-03-07")).toBe("Youth baseball for Burlington & Plato Center since 1987. Ages 4 to 18. 2027 In-House registration is closed.");
+  });
+  it("shows only the next three dates", async () => {
+    const { nextSeasonDates } = await import("./season2027");
+    expect(nextSeasonDates(3, "2026-12-18").map((d) => `${d.date} ${d.label}`)).toEqual(["Jan 1 Registration opens", "Mar 6 Registration closes", "Mar 13 Draft Day"]);
+    expect(nextSeasonDates(3, "2027-04-25").map((d) => d.label)).toEqual(["Travel tryout sign-up opens", "In-House Tournament", "Championship"]);
+    expect(nextSeasonDates(3, "2027-07-21")).toEqual([]);
+  });
+  it("words the two program cards from the config", async () => {
+    const { homeInHouseLine, homeTravelLine } = await import("./season2027");
+    expect(homeInHouseLine).toBe("Ages 4 to 18. No tryouts. Every player gets a team, games April to late June.");
+    expect(homeTravelLine).toBe("Ages 8 to 14. Tryouts July 13 to 20. Tryout sign-up opens June 1.");
+  });
+});
+
+describe("full 2027 date list", () => {
+  it("is in calendar order, with travel sign-up before the tournament and the Championship", async () => {
+    const { SEASON_DATES } = await import("./season2027");
+    expect(SEASON_DATES.map((d) => `${d.date} ${d.label}`)).toEqual([
+      "Jan 1 Registration opens", "Mar 6 Registration closes", "Mar 13 Draft Day", "Apr 5 Practices begin", "Apr 24 Opening Day",
+      "Jun 1 Travel tryout sign-up opens", "Jun 25–27 In-House Tournament", "Jun 28 Championship", "Jul 13–20 Travel tryouts",
+    ]);
+    expect([...SEASON_DATES].sort((a, b) => a.iso.localeCompare(b.iso))).toEqual(SEASON_DATES);
+  });
+  it("uses one wording: Opening Day and Championship", async () => {
+    const { SEASON_DATES, inHouseSeasonLine, inHouseKickoffDates } = await import("./season2027");
+    const text = SEASON_DATES.map((d) => d.label).join(" ") + inHouseSeasonLine;
+    expect(text).not.toMatch(/Monday|[Pp]arade/);
+    expect(inHouseKickoffDates.map((d) => d.label)).toEqual(["Draft Day", "Practices begin", "Opening Day"]);
   });
 });
 

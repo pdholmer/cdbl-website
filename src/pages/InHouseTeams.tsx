@@ -5,23 +5,16 @@ import { ageRange } from "@/components/brand/AgeCard";
 import ExternalMark from "@/components/brand/ExternalMark";
 import InHouseTeamTiles from "@/components/brand/InHouseTeamTiles";
 import PageHero from "@/components/brand/PageHero";
-import {
-  IN_HOUSE_FEES_2027,
-  feeLabel,
-  inHouseRegistrationRangeShort,
-  inHouseRegistrationUrl,
-  inHouseSeasonLine,
-  inHouseWeeklyFor,
-  teamsPendingMessage,
-} from "@/config/season2027";
+import { IN_HOUSE_FEES_2027, inHouseRegistrationRangeShort, inHouseRegistrationUrl, inHouseSeasonShort, inHouseWeeklyFor, teamsPendingMessage } from "@/config/season2027";
 
-/** What each division is like. Ages, play type and fee come from the season config. */
+/** What each division is like. Ages and play type come from the season config; fees are on the Registration page. */
 const DESCRIPTIONS: Record<string, string> = {
   tball: "Introduction to baseball fundamentals with emphasis on fun and learning. Players hit off a tee, learn basic throwing and fielding skills.",
   pinto: "Coach pitch baseball developing hitting and fielding skills. Games typically weeknights (6pm) and Saturdays.",
   mustang: "Player pitch baseball with focus on game strategy, teamwork, and advanced fundamentals. Pitch counts enforced for player safety.",
   bronco: "Player pitch baseball building on Mustang, with focus on game strategy, teamwork, and advanced fundamentals. Pitch counts enforced for player safety.",
   pony: "Advanced skills with increased competitive play. Strict pitch counts and proper mechanics emphasized.",
+  colt: "High school ages 15 to 18. Player pitch, full field.",
 };
 
 const InHouseTeams = () => {
@@ -50,10 +43,10 @@ const InHouseTeams = () => {
             <p className="mt-3 max-w-[62ch] text-muted-foreground">
               Our In-House program features recreational teams organized by age division. Teams are formed based on age, skill level, and availability to ensure balanced, competitive play.
             </p>
-            <p className="mt-3 max-w-[62ch] font-semibold">2027 season: {inHouseSeasonLine}</p>
+            <p className="mt-3 max-w-[62ch] font-semibold">2027 season: {inHouseSeasonShort}. <Link to="/schedule" className="underline underline-offset-4">See all 2027 dates</Link></p>
             <Link to="/new-to-cdbl" className="btn-outline mt-4">New to CDBL? Start Here</Link>
 
-            {/* Same structure in every card: age band, name, fee, weekly load, one link to register. */}
+            {/* Same structure in every card: age band, name, weekly load, description, one link to register. */}
             <div className="mt-7 grid gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-4" data-testid="division-cards">
               {IN_HOUSE_FEES_2027.map((d) => (
                 <article key={d.key} className="v1-age-card">
@@ -62,10 +55,7 @@ const InHouseTeams = () => {
                     <span className="v1-label pb-1.5">{d.format}</span>
                   </div>
                   <div className="flex flex-1 flex-col p-4">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="v1-display v1-d4">{d.name} Division</h3>
-                      <span className="v1-display v1-d4 v1-age-fee">{feeLabel(d.fee)}</span>
-                    </div>
+                    <h3 className="v1-display v1-d4">{d.name} Division</h3>
                     <dl className="mt-3 text-[0.9375rem]">
                       <dt className="v1-label text-muted-foreground">Time commitment</dt>
                       <dd className="mt-0.5">{inHouseWeeklyFor(d.name)} per week</dd>

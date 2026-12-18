@@ -4,7 +4,8 @@ interface DivisionRowProps {
   ages: string;
   name: string;
   type?: string;
-  fee: string;
+  /** Left out on pages that do not list fees. */
+  fee?: string;
   href?: string;
 }
 
@@ -20,12 +21,12 @@ const DivisionRow = ({ ages, name, type, fee, href }: DivisionRowProps) => {
           <span className="v1-display v1-d4 block">{name}</span>
           {type && <span className="v1-small v1-age-type block">{type}</span>}
         </span>
-        <span className="v1-display v1-d4 v1-age-fee">{fee}</span>
+        {fee && <span className="v1-display v1-d4 v1-age-fee">{fee}</span>}
       </span>
     </>
   );
   return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="v1-division-row" aria-label={`${name}, ages ${ages}, ${fee}. Register on SportsConnect (opens in a new tab)`}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className="v1-division-row" aria-label={`${name}, ages ${ages}${fee ? `, ${fee}` : ""}. Register on SportsConnect (opens in a new tab)`}>
       {inner}
     </a>
   ) : (

@@ -5,7 +5,8 @@ import ExternalMark from "@/components/brand/ExternalMark";
 import PageHero from "@/components/brand/PageHero";
 import PhotoSection from "@/components/brand/PhotoSection";
 import { PHOTOS } from "@/components/brand/photos";
-import { IN_HOUSE_FEES_2027, SEASON_2027, schedulePendingMessage, shortMonthDay } from "@/config/season2027";
+import { Link } from "react-router-dom";
+import { IN_HOUSE_FEES_2027, inHouseKickoffDates, schedulePendingMessage } from "@/config/season2027";
 
 const TEAM_SCHEDULE_URL = "https://leagues.bluesombrero.com/Default.aspx?tabid=2121019";
 
@@ -51,19 +52,19 @@ const InHouseSchedule = () => {
 
         <section aria-label="Important Dates - 2027 Season" className="lg:pb-12">
           <div className="lg:v1-wrap lg:grid lg:grid-cols-2 lg:items-center lg:gap-6">
-            <PhotoSection photo={PHOTOS.chalkLine} heading="Important Dates - 2027 Season" headingSize="v1-d3" className="min-h-[220px] lg:min-h-[300px] lg:rounded-[10px]" />
-            <DateRows
-              className="lg:rounded-[10px]"
-              items={[
-                { date: shortMonthDay(SEASON_2027.draftDay), label: "Draft Day: In-House teams are drafted" },
-                { date: shortMonthDay(SEASON_2027.practicesBegin), label: "Practices begin: In-House practices start" },
-                { date: shortMonthDay(SEASON_2027.openingDay), label: "Opening Day: Parade and first games", openingDay: true },
-              ]}
-            />
+            <PhotoSection photo={PHOTOS.chalkLine} heading="Important Dates - 2027 Season" className="min-h-[220px] lg:min-h-[300px] lg:rounded-[10px]" />
+            <div>
+              <DateRows items={inHouseKickoffDates} size="tall" className="lg:rounded-[10px]" />
+              <div className="px-4 lg:px-0">
+                <Link to="/schedule" className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
+                  See all 2027 dates <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="on-paper bg-muted py-10 lg:py-16" aria-labelledby="by-division">
+        <section className="py-10 lg:py-16" aria-labelledby="by-division">
           <div className="v1-wrap">
             <h2 id="by-division" className="v1-display v1-d3">Game Schedules by Division</h2>
             <p className="mt-3 max-w-[62ch] text-muted-foreground">
@@ -72,20 +73,20 @@ const InHouseSchedule = () => {
 
             <div className="mt-6 grid gap-3 md:grid-cols-3 lg:gap-4">
               {GROUPS.map((group) => (
-                <article key={group.title} className="rounded-[10px] bg-card p-5" style={{ boxShadow: "var(--v1-shadow-card)" }}>
+                <article key={group.title} className="v1-tile">
                   <h3 className="v1-display v1-d4">{group.title}</h3>
                   <dl className="mt-4 space-y-3">
                     <div>
-                      <dt className="v1-label text-primary">Game Times</dt>
-                      {group.times.map((t) => <dd key={t} className="text-muted-foreground">{t}</dd>)}
+                      <dt className="v1-label text-white">Game Times</dt>
+                      {group.times.map((t) => <dd key={t}>{t}</dd>)}
                     </div>
                     <div>
-                      <dt className="v1-label text-primary">Season Length</dt>
-                      <dd className="text-muted-foreground">{group.season}</dd>
+                      <dt className="v1-label text-white">Season Length</dt>
+                      <dd>{group.season}</dd>
                     </div>
                     <div>
-                      <dt className="v1-label text-primary">Locations</dt>
-                      <dd className="text-muted-foreground">{group.location}</dd>
+                      <dt className="v1-label text-white">Locations</dt>
+                      <dd>{group.location}</dd>
                     </div>
                   </dl>
                 </article>
@@ -94,7 +95,7 @@ const InHouseSchedule = () => {
           </div>
         </section>
 
-        <section aria-labelledby="team-schedule" className="py-10 lg:py-16">
+        <section aria-labelledby="team-schedule" className="border-t border-border py-10 lg:py-16">
           <div className="v1-wrap">
             <h2 id="team-schedule" className="v1-display v1-d3">View Your Team Schedule</h2>
             <p className="mt-3 max-w-[62ch] text-lg text-muted-foreground">

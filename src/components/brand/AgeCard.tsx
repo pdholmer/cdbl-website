@@ -11,7 +11,7 @@ interface AgeCardProps {
   href?: string;
 }
 
-/** White card with a royal or navy band: age range, then division name, play type and fee. */
+/** White card with a royal or navy band: age range, then division name, then play type (left) and fee (right). */
 const AgeCard = ({ ages, name, type, fee, href }: AgeCardProps) => {
   const inner = (
     <>
@@ -19,11 +19,11 @@ const AgeCard = ({ ages, name, type, fee, href }: AgeCardProps) => {
         <span className="v1-display v1-d3">{ageRange(ages)}</span>
       </span>
       <span className="v1-age-body">
-        <span className="min-w-0">
-          <span className="v1-display v1-d4 block">{name}</span>
-          {type && <span className="v1-small v1-age-type block">{type}</span>}
+        <span className="v1-display v1-d4 block">{name}</span>
+        <span className="v1-age-row">
+          <span className="v1-small v1-age-type">{type}</span>
+          <span className="v1-display v1-d4 v1-age-fee">{fee}</span>
         </span>
-        <span className="v1-display v1-d4 v1-age-fee">{fee}</span>
       </span>
     </>
   );
@@ -36,9 +36,9 @@ const AgeCard = ({ ages, name, type, fee, href }: AgeCardProps) => {
   );
 };
 
-/** Phone: 2 columns, a last odd card spans both. Tablet and up: all cards in one row. */
-export const AgeCardGrid = ({ children, columns, className = "" }: { children: ReactNode; columns: number; className?: string }) => (
-  <div className={`v1-age-grid ${className}`} style={{ ["--v1-cols" as string]: columns }}>
+/** Phone: 2 columns. Tablet and up: 3 columns, so six divisions sit 3 by 2. */
+export const AgeCardGrid = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
+  <div className={`v1-age-grid ${className}`} data-testid="age-cards">
     {children}
   </div>
 );

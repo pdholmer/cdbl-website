@@ -16,6 +16,19 @@ const About = () => {
           </div>
         </section>
 
+        {/* Welcome note (moved here from Home, unchanged). */}
+        <section className="py-16 bg-background">
+          <div className="container">
+            <h2 className="mb-6">Welcome to CDBL</h2>
+            <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
+              The Central District Baseball League has served Burlington & Plato Center, IL since 1987 — a 501(c)(3) non-profit committed to skill development, teamwork, and the pure joy of baseball.
+            </p>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              Whether your child is just starting out or ready to compete at the travel level, CDBL has a program built for every player.
+            </p>
+          </div>
+        </section>
+
         {/* Mission & History */}
         <section className="py-20 bg-background">
           <div className="container">

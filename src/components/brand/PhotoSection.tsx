@@ -8,7 +8,7 @@ interface PhotoSectionProps {
   /** Makes the whole panel a link. */
   to?: string;
   headingLevel?: "h1" | "h2";
-  headingSize?: "v1-d2" | "v1-d3";
+  headingSize?: "v1-d3" | "v1-d4";
   /** How wide the photo is drawn, for choosing the file size. */
   sizes?: string;
   /** Load at once (page tops only). */
@@ -17,7 +17,7 @@ interface PhotoSectionProps {
 }
 
 /** A photo with a dark gradient and a heading. Text always sits on the gradient. */
-const PhotoSection = ({ photo, heading, label, to, headingLevel: Heading = "h2", headingSize = "v1-d2", sizes = "(min-width: 1024px) 600px, 100vw", priority, className = "" }: PhotoSectionProps) => {
+const PhotoSection = ({ photo, heading, label, to, headingLevel: Heading = "h2", headingSize = "v1-d3", sizes = "(min-width: 1024px) 600px, 100vw", priority, className = "" }: PhotoSectionProps) => {
   const inner = (
     <>
       <img src={photo.src} srcSet={photo.srcSet} sizes={sizes} alt="" loading={priority ? "eager" : "lazy"} decoding="async" />

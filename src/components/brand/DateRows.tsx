@@ -6,10 +6,10 @@ export interface DateRowItem {
 }
 
 /** Slate rows with the date on a darker cell. */
-const DateRows = ({ items, className = "" }: { items: DateRowItem[]; className?: string }) => {
+const DateRows = ({ items, size, className = "" }: { items: DateRowItem[]; size?: "tall"; className?: string }) => {
   if (!items.length) return null;
   return (
-    <ol className={`v1-date-rows ${className}`} data-testid="date-rows">
+    <ol className={`v1-date-rows ${className}`} data-size={size} data-testid="date-rows">
       {items.map((item) => (
         <li key={`${item.date}-${item.label}`} className="v1-date-row" data-opening-day={item.openingDay ? "true" : undefined}>
           <span className="v1-date-cell">

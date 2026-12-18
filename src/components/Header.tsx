@@ -77,28 +77,35 @@ const Header = () => {
                   </div>
                 </div>
 
-                <div className="v1-wrap pb-10 pt-4">
+                <div className="v1-wrap pb-6 pt-3 md:pb-10 md:pt-4">
                   <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="btn-primary btn-lg w-full">
                     Register on SportsConnect <ExternalMark />
                   </a>
 
-                  <nav aria-label="Site map" className="mt-2">
+                  <nav aria-label="Site map" className="mt-1 md:mt-2">
                     {nav.map((item) => (
                       <div key={item.label} className="v1-menu-row">
-                        <Link to={item.to} onClick={close} className="v1-menu-title v1-display v1-d3">{item.label}</Link>
-                        {item.children && item.children.length > 0 && (
-                          <div className="v1-menu-children">
-                            {item.children.map((child) => (
-                              <Link key={child.label} to={child.to} onClick={close}>{child.label}</Link>
-                            ))}
+                        {item.children && item.children.length > 0 ? (
+                          <>
+                            <Link to={item.to} onClick={close} className="v1-menu-title v1-display v1-d4">{item.label}</Link>
+                            <div className="v1-menu-children">
+                              {item.children.map((child) => (
+                                <Link key={child.label} to={child.to} onClick={close}>{child.label}</Link>
+                              ))}
+                            </div>
+                          </>
+                        ) : (
+                          /* A page with nothing under it reads as a link, not a section heading. */
+                          <div className="v1-menu-children" data-single>
+                            <Link to={item.to} onClick={close}>{item.label} <span aria-hidden="true">→</span></Link>
                           </div>
                         )}
                       </div>
                     ))}
                   </nav>
 
-                  <div className="mt-6" role="search">
-                    <label htmlFor="site-search" className="v1-label mb-2 block text-muted-foreground">Search</label>
+                  <div className="mt-3 md:mt-6" role="search">
+                    <label htmlFor="site-search" className="sr-only">Search</label>
                     <input
                       id="site-search"
                       type="search"
@@ -133,7 +140,7 @@ const Header = () => {
                     )}
                   </div>
 
-                  <div className="mt-8 flex items-center gap-4 border-t border-border pt-6">
+                  <div className="mt-3 flex items-center gap-4 md:mt-8 md:border-t md:border-border md:pt-6">
                     <img src={cdblSeal} alt="" width={60} height={60} className="h-[60px] w-[60px] shrink-0" loading="lazy" />
                     <p className="v1-small text-muted-foreground">
                       <span className="block">Central District Baseball League</span>

@@ -1,0 +1,353 @@
+import { useState, useMemo } from "react";
+import { schedulePendingMessage } from "@/config/season2027";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
+import { DivisionScheduleTable } from "@/components/DivisionScheduleTable";
+import { EventDetailModal } from "@/components/EventDetailModal";
+import { CalendarGrid } from "@/components/CalendarGrid";
+import { FeaturedEventsCarousel } from "@/components/FeaturedEventsCarousel";
+import { FindMyTeamModal } from "@/components/FindMyTeamModal";
+import { UnifiedScheduleToolbar } from "@/components/UnifiedScheduleToolbar";
+import { CalendarEvent } from "@/data/calendarEvents";
+import { useScheduleEvents } from "@/hooks/useScheduleEvents";
+import { useTeamHierarchy } from "@/hooks/useTeamHierarchy";
+import { isAfter, parseISO, startOfToday } from "date-fns";
+
+/**
+ * The filterable list and calendar of games, practices and events, with Find My Team.
+ * Not shown on the public Schedule page for now (Paul, Dec 18 2026): it only held old practices.
+ * Render it there again once the 2027 game schedule is loaded.
+ */
+const InteractiveSchedule = () => {
+  // State management for modals and UI
+  const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState("all");
+  const [viewMode, setViewMode] = useState<"calendar" | "list">("list");
+  const [teamModalOpen, setTeamModalOpen] = useState(false);
+
+  // Dynamic events from database + static
+  const { events: allEvents, isLoading: eventsLoading } = useScheduleEvents();
+  
+  // Filter state - Program > Division > Team hierarchy
+  const [programFilter, setProgramFilter] = useState<string | 'all'>('all');
+  const [divisionFilter, setDivisionFilter] = useState<string | 'all'>('all');
+  const [teamFilter, setTeamFilter] = useState<string | 'all'>('all');
+  const [locationFilter, setLocationFilter] = useState<string | 'all'>('all');
+
+  // Get hierarchical team data
+  const { 
+    programs, 
+    getDivisionsByProgram, 
+    getTeamsByDivision,
+    getAllTeams 
+  } = useTeamHierarchy();
+
+  // Get upcoming events (future events only)
+  const upcomingEvents = useMemo(() => {
+    const today = startOfToday();
+    return allEvents
+      .filter(event => {
+        // Exclude practices — Featured Events should only show items relevant to everyone
+        if (event.category === 'practice') return false;
+        const eventDate = parseISO(event.date);
+        return isAfter(eventDate, today) || eventDate.toDateString() === today.toDateString();
+      })
+      .sort((a, b) => parseISO(a.date).getTime() - parseISO(b.date).getTime())
+      .slice(0, 6);
+  }, [allEvents]);
+
+  // Dynamic divisions based on program filter
+  const availableDivisions = useMemo(() => {
+    if (programFilter === 'all') {
+      return programs?.flatMap(p => p.divisions || []) || [];
+    }
+    return getDivisionsByProgram(programFilter);
+  }, [programFilter, programs, getDivisionsByProgram]);
+
+  // Dynamic teams based on division filter
+  const availableTeams = useMemo(() => {
+    if (divisionFilter === 'all') {
+      return availableDivisions.flatMap(d => d.teams || []);
+    }
+    return getTeamsByDivision(divisionFilter);
+  }, [divisionFilter, availableDivisions, getTeamsByDivision]);
+
+  // Filter events by category, program, division, and team
+  const filteredEvents = useMemo(() => {
+    const today = startOfToday();
+    let events = allEvents;
+    
+    // Only events dated today or later are shown.
+    events = events.filter(event => {
+      const eventDate = parseISO(event.date);
+      return isAfter(eventDate, today) || eventDate.toDateString() === today.toDateString();
+    });
+    
+    // Filter by category tab
+    if (activeTab !== "all") {
+      events = events.filter(event => event.category === activeTab);
+    }
+    
+    // Filter by program
+    if (programFilter !== 'all') {
+      events = events.filter(event => 
+        !event.programId || event.programId === programFilter
+      );
+    }
+    
+    // Filter by division
+    if (divisionFilter !== 'all') {
+      events = events.filter(event => 
+        !event.divisionId || event.divisionId === divisionFilter
+      );
+    }
+    
+    // Filter by team
+    if (teamFilter !== 'all') {
+      events = events.filter(event => 
+        !event.teamId ||
+        event.teamId === teamFilter ||
+        event.homeTeamId === teamFilter ||
+        event.awayTeamId === teamFilter
+      );
+    }
+    
+    // Filter by location (categorical: stonecrest/plato/burlington/other)
+    if (locationFilter !== 'all') {
+      // Map each category to the substrings that should match it.
+      // Plato includes the Russell Road address (41W625 Russell Road = Plato Center).
+      const locationKeywords: Record<string, string[]> = {
+        stonecrest: ['stonecrest'],
+        plato: ['plato', 'russell', '41w625'],
+        burlington: ['burlington'],
+      };
+      const allKnown = Object.values(locationKeywords).flat();
+      events = events.filter(event => {
+        const loc = (event.location || '').toLowerCase();
+        if (locationFilter === 'other') {
+          return !allKnown.some(k => loc.includes(k));
+        }
+        const keywords = locationKeywords[locationFilter] || [locationFilter.toLowerCase()];
+        return keywords.some(k => loc.includes(k));
+      });
+    }
+    
+    // Sort by date
+    return events.sort((a, b) => parseISO(a.date).getTime() - parseISO(b.date).getTime());
+  }, [allEvents, activeTab, programFilter, divisionFilter, teamFilter, locationFilter]);
+
+  const handleEventClick = (event: CalendarEvent) => {
+    setSelectedEvent(event);
+    setModalOpen(true);
+  };
+
+  const handleTeamSelected = (teamId: string, teamName: string, divisionId: string, programId: string) => {
+    // Update all filter states to match selection
+    setProgramFilter(programId);
+    setDivisionFilter(divisionId);
+    setTeamFilter(teamId);
+    setActiveTab('all');
+  };
+
+  const handleClearAllFilters = () => {
+    setActiveTab('all');
+    setProgramFilter('all');
+    setDivisionFilter('all');
+    setTeamFilter('all');
+    setLocationFilter('all');
+  };
+
+  const handleProgramChange = (programId: string | 'all') => {
+    setProgramFilter(programId);
+    setDivisionFilter('all');
+    setTeamFilter('all');
+  };
+
+  const handleDivisionChange = (divisionId: string | 'all') => {
+    setDivisionFilter(divisionId);
+    setTeamFilter('all');
+  };
+
+  const hasActiveFilters = useMemo(() => {
+    return programFilter !== 'all' || 
+           divisionFilter !== 'all' || 
+           teamFilter !== 'all' ||
+           locationFilter !== 'all';
+  }, [programFilter, divisionFilter, teamFilter, locationFilter]);
+
+  const activeFilterText = useMemo(() => {
+    const parts: string[] = [];
+    
+    if (programFilter !== 'all') {
+      const program = programs?.find(p => p.id === programFilter);
+      if (program) parts.push(program.name);
+    }
+    
+    if (divisionFilter !== 'all') {
+      const division = availableDivisions.find(d => d.id === divisionFilter);
+      if (division) parts.push(division.name);
+    }
+    
+    if (teamFilter !== 'all') {
+      const team = availableTeams.find(t => t.id === teamFilter);
+      if (team) parts.push(team.name);
+    }
+    
+    if (activeTab !== 'all') {
+      parts.push(activeTab + 's');
+    }
+    
+    if (locationFilter !== 'all') {
+      const labelMap: Record<string, string> = {
+        stonecrest: 'Stonecrest',
+        plato: 'Plato',
+        burlington: 'Burlington',
+        other: 'Other',
+      };
+      parts.push(`${labelMap[locationFilter] || locationFilter}`);
+    }
+    
+    return parts.length > 0 ? parts.join(' → ') : undefined;
+  }, [programFilter, divisionFilter, teamFilter, locationFilter, activeTab, programs, availableDivisions, availableTeams]);
+
+  const scrollToSchedule = () => {
+    const scheduleSection = document.getElementById('schedule-section');
+    if (scheduleSection) {
+      scheduleSection.scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+      });
+      
+      // Add focus for accessibility
+      setTimeout(() => {
+        scheduleSection.setAttribute('tabindex', '-1');
+        scheduleSection.focus({ preventScroll: true });
+        
+        // Add highlight animation
+        scheduleSection.classList.add('highlight-pulse');
+        setTimeout(() => {
+          scheduleSection.classList.remove('highlight-pulse');
+        }, 2000);
+      }, 600);
+    }
+  };
+
+  return (
+    <>
+      <div className="v1-wrap flex flex-col gap-2.5 pb-6 sm:flex-row">
+        <button type="button" onClick={() => setTeamModalOpen(true)} className="btn-primary">Find My Team</button>
+        <button type="button" onClick={scrollToSchedule} className="btn-outline">View Calendar</button>
+      </div>
+        <div className="on-paper v1-doc bg-background">
+        {/* Featured Upcoming Section */}
+        {upcomingEvents.length > 0 && (
+          <FeaturedEventsCarousel 
+            events={upcomingEvents}
+            onEventClick={handleEventClick}
+          />
+        )}
+
+        {/* Interactive Schedule Section */}
+        <section id="schedule-section" className="py-10 lg:py-16" tabIndex={-1}>
+          <div className="v1-wrap">
+            <div className="mb-8">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="v1-display v1-d3">Interactive Schedule</h2>
+              </div>
+              {/* Unified Filter Toolbar */}
+              <UnifiedScheduleToolbar
+                activeCategory={activeTab as 'all' | 'event' | 'practice' | 'game'}
+                onCategoryChange={(category) => setActiveTab(category)}
+                viewMode={viewMode}
+                onViewModeChange={setViewMode}
+                selectedProgram={programFilter}
+                onProgramChange={handleProgramChange}
+                availablePrograms={programs || []}
+                selectedDivision={divisionFilter}
+                onDivisionChange={handleDivisionChange}
+                availableDivisions={availableDivisions}
+                selectedTeam={teamFilter}
+                onTeamChange={setTeamFilter}
+                availableTeams={availableTeams}
+                selectedLocation={locationFilter}
+                onLocationChange={setLocationFilter}
+                
+                hasActiveFilters={hasActiveFilters}
+                onClearFilters={handleClearAllFilters}
+                activeFilterText={activeFilterText}
+              />
+            </div>
+            
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+
+              <TabsContent value={activeTab} className="mt-0">
+                {viewMode === "calendar" ? (
+                  <div className="hidden md:block">
+                    <CalendarGrid 
+                      events={filteredEvents}
+                      onEventClick={handleEventClick}
+                    />
+                  </div>
+                ) : null}
+                
+                {viewMode === "list" || viewMode === "calendar" ? (
+                  <div className={viewMode === "calendar" ? "md:hidden" : ""}>
+                    {filteredEvents.length === 0 ? (
+                      <Card className="p-12 text-center">
+                        <div className="flex flex-col items-center gap-4">
+                          <div>
+                            <h3 className="text-xl font-semibold mb-2">
+                              {hasActiveFilters 
+                                ? "No events match your filters"
+                                : schedulePendingMessage
+                              }
+                            </h3>
+                            {hasActiveFilters && (
+                              <p className="text-muted-foreground mb-4">
+                                Try adjusting your league, team, or event type filters
+                              </p>
+                            )}
+                            {hasActiveFilters && (
+                              <Button variant="outline" onClick={handleClearAllFilters}>
+                                Clear All Filters
+                              </Button>
+                            )}
+                          </div>
+                        </div>
+                      </Card>
+                    ) : (
+                      <DivisionScheduleTable 
+                        events={filteredEvents}
+                        onEventClick={handleEventClick}
+                      />
+                    )}
+                  </div>
+                ) : null}
+              </TabsContent>
+            </Tabs>
+          </div>
+        </section>
+
+        </div>
+
+      {/* Event Detail Modal */}
+      <EventDetailModal 
+        event={selectedEvent}
+        open={modalOpen}
+        onOpenChange={setModalOpen}
+      />
+      
+      {/* Find My Team Modal */}
+      <FindMyTeamModal
+        open={teamModalOpen}
+        onOpenChange={setTeamModalOpen}
+        onTeamSelected={handleTeamSelected}
+        onScrollToSchedule={scrollToSchedule}
+      />
+    </>
+  );
+};
+
+export default InteractiveSchedule;
