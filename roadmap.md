@@ -41,4 +41,5 @@
 - [ ] Stage 3: remaining public pages (waiting on Paul's prompt)
 - [ ] Waiting on Paul: mockup headlines ("Register for 2027." etc.), T-Ball team names on the Teams page, Colt in the division finder and rules
 - [x] Stage 2b: short top bar, grouped menu, back-end features hidden from public pages
+- [x] Stage 2c: direct training addresses limited to staff; /teams redirects to /in-house/teams
 - [ ] Waiting on Paul: keep or remove the public Contact and Volunteer forms

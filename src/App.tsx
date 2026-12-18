@@ -11,7 +11,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import { PageGate } from "./components/PageGate";
 import Index from "./pages/Index";
 import Registration from "./pages/Registration";
-import Teams from "./pages/Teams";
+import { TeamsRedirect } from "./components/TeamsRedirect";
 import Schedule from "./pages/Schedule";
 import Fields from "./pages/Fields";
 import Shop from "./pages/Shop";
@@ -69,6 +69,7 @@ import CommitteeTasks from "./pages/admin/CommitteeTasks";
 import Concessions from "./pages/admin/Concessions";
 import Communication from "./pages/admin/Communication";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { TrainingStaffRoute } from "./components/TrainingStaffRoute";
 import { ChatAssistant } from "./components/ChatAssistant";
 import { CoachLayout } from "./components/CoachLayout";
 import CoachDashboard from "./pages/coach/Dashboard";
@@ -107,7 +108,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
           <Route path="/registration" element={<PageGate slug="registration"><Registration /></PageGate>} />
-          <Route path="/teams" element={<PageGate slug="teams"><Teams /></PageGate>} />
+          <Route path="/teams" element={<TeamsRedirect />} />
           <Route path="/schedule" element={<PageGate slug="schedule"><Schedule /></PageGate>} />
           <Route path="/fields" element={<PageGate slug="fields"><Fields /></PageGate>} />
           <Route path="/shop" element={<PageGate slug="shop"><Shop /></PageGate>} />
@@ -133,8 +134,8 @@ const App = () => (
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/two-step/setup" element={<TwoStepSetup />} />
           <Route path="/two-step/verify" element={<TwoStepVerify />} />
-          <Route path="/training" element={<Training />} />
-          <Route path="/training/:slug" element={<SituationDetail />} />
+          <Route path="/training" element={<TrainingStaffRoute><Training /></TrainingStaffRoute>} />
+          <Route path="/training/:slug" element={<TrainingStaffRoute><SituationDetail /></TrainingStaffRoute>} />
           <Route path="/account" element={<Account />} />
           <Route path="/household" element={<Household />} />
           <Route path="/household/new" element={<HouseholdNew />} />
