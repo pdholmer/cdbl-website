@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Users, Heart, ClipboardCheck, Megaphone, Wrench, DollarSign } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import VolunteerSignupModal from "@/components/VolunteerSignupModal";
@@ -38,35 +37,9 @@ const Volunteer = () => {
         <section className="py-16 bg-background">
           <div className="container max-w-4xl">
             <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">Why Volunteer with CDBL?</h2>
-            <p className="text-lg text-muted-foreground text-center mb-12">
-              CDBL is a 100% volunteer-run organization. Every hour you contribute directly impacts the experience of our 400+ young athletes. Whether you have baseball expertise or just want to help out, there's a place for you!
+            <p className="text-lg text-muted-foreground text-center">
+              CDBL is a volunteer-run organization. Every hour you contribute directly impacts the experience of our young athletes. Whether you have baseball expertise or just want to help out, there's a place for you!
             </p>
-
-            <div className="grid md:grid-cols-3 gap-6 mb-12">
-              <Card>
-                <CardContent className="pt-6 text-center">
-                  <Heart className="h-10 w-10 text-primary mx-auto mb-4" />
-                  <h3 className="font-bold text-lg mb-2">Make an Impact</h3>
-                  <p className="text-muted-foreground text-sm">Shape young lives through sports and mentorship</p>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardContent className="pt-6 text-center">
-                  <Users className="h-10 w-10 text-primary mx-auto mb-4" />
-                  <h3 className="font-bold text-lg mb-2">Build Community</h3>
-                  <p className="text-muted-foreground text-sm">Connect with other families and create lasting friendships</p>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardContent className="pt-6 text-center">
-                  <ClipboardCheck className="h-10 w-10 text-primary mx-auto mb-4" />
-                  <h3 className="font-bold text-lg mb-2">Flexible Options</h3>
-                  <p className="text-muted-foreground text-sm">Choose roles that fit your schedule and interests</p>
-                </CardContent>
-              </Card>
-            </div>
           </div>
         </section>
 
@@ -78,7 +51,6 @@ const Volunteer = () => {
             <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
               <Card>
                 <CardHeader>
-                  <Users className="h-8 w-8 text-primary mb-2" />
                   <CardTitle className="text-2xl">Coaching</CardTitle>
                   <CardDescription>Lead and mentor a team of players</CardDescription>
                 </CardHeader>
@@ -100,7 +72,6 @@ const Volunteer = () => {
 
               <Card>
                 <CardHeader>
-                  <Megaphone className="h-8 w-8 text-primary mb-2" />
                   <CardTitle className="text-2xl">Umpiring</CardTitle>
                   <CardDescription>Call the games and keep things fair</CardDescription>
                 </CardHeader>
@@ -122,7 +93,6 @@ const Volunteer = () => {
 
               <Card>
                 <CardHeader>
-                  <ClipboardCheck className="h-8 w-8 text-primary mb-2" />
                   <CardTitle className="text-2xl">Field Operations</CardTitle>
                   <CardDescription>Help maintain our beautiful complex</CardDescription>
                 </CardHeader>
@@ -144,7 +114,6 @@ const Volunteer = () => {
 
               <Card>
                 <CardHeader>
-                  <Wrench className="h-8 w-8 text-primary mb-2" />
                   <CardTitle className="text-2xl">Event Support</CardTitle>
                   <CardDescription>Help run tournaments and special events</CardDescription>
                 </CardHeader>
@@ -166,7 +135,6 @@ const Volunteer = () => {
 
               <Card>
                 <CardHeader>
-                  <Megaphone className="h-8 w-8 text-primary mb-2" />
                   <CardTitle className="text-2xl">Team Parent</CardTitle>
                   <CardDescription>Coordinate team communication and activities</CardDescription>
                 </CardHeader>
@@ -188,7 +156,6 @@ const Volunteer = () => {
 
               <Card>
                 <CardHeader>
-                  <ClipboardCheck className="h-8 w-8 text-primary mb-2" />
                   <CardTitle className="text-2xl">Board Positions</CardTitle>
                   <CardDescription>Lead CDBL at the organizational level</CardDescription>
                 </CardHeader>
@@ -219,7 +186,6 @@ const Volunteer = () => {
             <div className="grid md:grid-cols-2 gap-8">
               <Card className="border-2 border-primary">
                 <CardHeader>
-                  <DollarSign className="h-10 w-10 text-primary mb-2" />
                   <CardTitle className="text-2xl">Make a Donation</CardTitle>
                   <CardDescription>Financial support helps us grow and improve</CardDescription>
                 </CardHeader>
@@ -228,7 +194,6 @@ const Volunteer = () => {
                     Your tax-deductible donation helps fund field improvements, equipment purchases, scholarship programs, and keeps registration fees affordable for all families.
                   </p>
                   <ul className="space-y-2 text-muted-foreground mb-6">
-                    <li>• 100% of donations go directly to the league</li>
                     <li>• Tax-deductible (501(c)(3) non-profit)</li>
                     <li>• Recognition opportunities available</li>
                     <li>• One-time or recurring options</li>
@@ -243,7 +208,6 @@ const Volunteer = () => {
 
               <Card className="border-2 border-primary">
                 <CardHeader>
-                  <Users className="h-10 w-10 text-primary mb-2" />
                   <CardTitle className="text-2xl">Become a Sponsor</CardTitle>
                   <CardDescription>Partner with CDBL and gain visibility</CardDescription>
                 </CardHeader>
@@ -252,7 +216,7 @@ const Volunteer = () => {
                     Local businesses can sponsor teams, fields, or events. Sponsorships provide valuable funding while promoting your business to our community.
                   </p>
                   <ul className="space-y-2 text-muted-foreground mb-6">
-                    <li>• Team sponsorships ($250-$500)</li>
+                    <li>• Team sponsorships ($250-$700)</li>
                     <li>• Field banners and signage</li>
                     <li>• Tournament sponsorships</li>
                     <li>• Logo on website and materials</li>

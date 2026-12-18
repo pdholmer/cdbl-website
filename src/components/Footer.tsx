@@ -5,7 +5,7 @@ import { Mail, Phone, MapPin } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer id="contact" className="bg-foreground text-background py-12">
+    <footer id="contact" className="bg-foreground text-background pt-12 pb-24 md:pb-12">
       <div className="container">
         <div className="grid md:grid-cols-5 lg:grid-cols-[1fr_1fr_0.8fr_0.8fr_1.3fr] gap-8 mb-8">
           <div className="md:col-span-2">
@@ -18,7 +18,7 @@ const Footer = () => {
               Central District Baseball League - Burlington & Plato Center, IL
             </p>
             <p className="text-sm opacity-80">
-              For 38 years, CDBL has been dedicated to fostering the love of baseball in our community.
+              Since 1987, CDBL has been dedicated to fostering the love of baseball in our community.
             </p>
           </div>
 

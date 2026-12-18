@@ -11,6 +11,11 @@ export const SEASON_2027 = {
   draftDay: "2027-03-13",
   practicesBegin: "2027-04-05",
   openingDay: "2027-04-24",
+  inHouseTournamentStart: "2027-06-25",
+  inHouseTournamentEnd: "2027-06-27",
+  inHouseChampionship: "2027-06-28",
+  travelWinterTrainingStarts: "2027-01-02",
+  travelChsPracticesStart: "2027-01-10",
   travelTryoutRegistrationOpens: "2027-06-01",
   travelTryoutsStart: "2027-07-13",
   travelTryoutsEnd: "2027-07-20",
@@ -79,3 +84,68 @@ export const schedulePendingMessage = `The 2027 schedule will be posted after th
 
 /** "2027 teams are set after the March 13 draft." */
 export const teamsPendingMessage = `2027 teams are set after the ${monthDay(SEASON_2027.draftDay)} draft.`;
+
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const weekday = (iso: string) => {
+  const { y, m, d } = parts(iso);
+  return WEEKDAYS[new Date(y, m - 1, d).getDay()];
+};
+/** "June 25–27" when both dates share a month */
+const dayRange = (startIso: string, endIso: string) => {
+  const a = parts(startIso);
+  const b = parts(endIso);
+  return a.m === b.m && a.y === b.y ? `${MONTHS[a.m - 1]} ${a.d}–${b.d}` : `${monthDay(startIso)} – ${monthDay(endIso)}`;
+};
+
+/** "Tryout registration opens June 1, 2027" */
+export const travelTryoutRegistrationOpensLine = `Tryout registration opens ${fullDate(SEASON_2027.travelTryoutRegistrationOpens)}`;
+/** "2027 tryouts: July 13–20, 2027." */
+export const travelTryoutDatesLine = `2027 tryouts: ${travelTryoutDates}.`;
+
+/** In-House season, said one way everywhere. */
+export const inHouseSeasonShort = "April to late June";
+/** "June 25–27" */
+export const inHouseTournamentDates = dayRange(SEASON_2027.inHouseTournamentStart, SEASON_2027.inHouseTournamentEnd);
+/** "Championship Monday, June 28" */
+export const inHouseChampionshipLabel = `Championship ${weekday(SEASON_2027.inHouseChampionship)}, ${monthDay(SEASON_2027.inHouseChampionship)}`;
+/** "Practices begin April 5, Opening Day is April 24, the In-House Tournament is June 25–27, and Championship Monday is June 28, 2027." */
+export const inHouseSeasonLine = `Practices begin ${monthDay(SEASON_2027.practicesBegin)}, Opening Day is ${monthDay(SEASON_2027.openingDay)}, the In-House Tournament is ${inHouseTournamentDates}, and Championship ${weekday(SEASON_2027.inHouseChampionship)} is ${fullDate(SEASON_2027.inHouseChampionship)}.`;
+
+/** 2027 In-House fees, confirmed by the board. `fee: null` shows as "TBD". */
+export const IN_HOUSE_FEES_2027: { name: string; ages: string; fee: number | null }[] = [
+  { name: "T-Ball", ages: "4-6", fee: 195 },
+  { name: "Pinto", ages: "7-8", fee: 250 },
+  { name: "Mustang", ages: "9-10", fee: 275 },
+  { name: "Bronco", ages: "11-12", fee: 275 },
+  { name: "Pony", ages: "13-14", fee: 335 },
+  { name: "Colt", ages: "15+", fee: null },
+];
+export const feeLabel = (fee: number | null) => (fee == null ? "TBD" : `$${fee}`);
+export const inHouseFeeFor = (divisionName: string) =>
+  feeLabel(IN_HOUSE_FEES_2027.find((d) => d.name.toLowerCase() === divisionName.toLowerCase())?.fee ?? null);
+/** "$195-$335" */
+export const inHouseFeeRange = (() => {
+  const fees = IN_HOUSE_FEES_2027.map((d) => d.fee).filter((f): f is number => f != null);
+  return `$${Math.min(...fees)}-$${Math.max(...fees)}`;
+})();
+export const feesNote = "SportsConnect shows the final amount at checkout.";
+
+/** In-House weekly load, by division. */
+export const IN_HOUSE_WEEKLY = [
+  { divisions: "T-Ball", load: "1 practice + Saturday games" },
+  { divisions: "Pinto, Mustang and Bronco", load: "2 practices + 1-2 games" },
+  { divisions: "Pony and Colt", load: "2-3 practices + 2 games" },
+] as const;
+export const inHouseWeeklyFor = (divisionName: string) =>
+  IN_HOUSE_WEEKLY.find((w) => w.divisions.toLowerCase().includes(divisionName.toLowerCase()))?.load ?? "";
+export const inHouseWeeklySummary = "1-2 games plus practices per week, varies by division";
+
+/** Travel season, said one way everywhere. */
+export const travelWinterTrainingLine = `Winter training starts in January (Elburn facility ${monthDay(SEASON_2027.travelWinterTrainingStarts)}, CHS practices ${monthDay(SEASON_2027.travelChsPracticesStart)}).`;
+export const travelGamesLine = "Games and 5-8 weekend tournaments run April through July.";
+export const travelPracticesLine = "Practices are set by each team.";
+export const travelSeasonLine = `${travelWinterTrainingLine} ${travelGamesLine} ${travelPracticesLine}`;
+
+/** League age. */
+export const FOUNDED_YEAR = 1987;
+export const SEASON_NUMBER_2027 = "40th";

@@ -1,13 +1,8 @@
-import { Heart } from "lucide-react";
-
 const SponsorsSection = () => {
   return (
     <section id="sponsors" className="py-12 md:py-20 bg-gradient-to-b from-background to-muted/20">
       <div className="container">
         <div className="text-center mb-8 md:mb-12">
-          <div className="inline-flex items-center justify-center w-14 h-14 md:w-16 md:h-16 bg-carolina/10 rounded-full mb-4">
-            <Heart className="w-7 h-7 md:w-8 md:h-8 text-carolina" />
-          </div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4">
             Support CDBL
           </h2>

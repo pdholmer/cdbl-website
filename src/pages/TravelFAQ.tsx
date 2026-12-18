@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { SEASON_2027, fullDate } from "@/config/season2027";
+import { SEASON_2027, fullDate, inHouseSeasonShort, travelGamesLine, travelPracticesLine, travelTryoutDates, travelWinterTrainingLine } from "@/config/season2027";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
@@ -35,10 +35,10 @@ const TravelFAQ = () => {
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-3">
-                    In-House is recreational baseball focused on learning fundamentals and having fun. Everyone makes a team, plays locally, and the season is shorter (April-June).
+                    In-House is recreational baseball focused on learning fundamentals and having fun. Everyone makes a team, plays locally, and the season is shorter ({inHouseSeasonShort}).
                   </p>
                   <p className="text-muted-foreground">
-                    Travel baseball is competitive with tryouts required. Teams compete in regional tournaments most weekends (March-August), require significant time and financial commitment, and focus on advanced skill development and high-level competition.
+                    Travel baseball is competitive with tryouts required. {travelWinterTrainingLine} {travelGamesLine} It requires significant time and financial commitment, and focuses on advanced skill development and high-level competition.
                   </p>
                 </CardContent>
               </Card>
@@ -49,12 +49,11 @@ const TravelFAQ = () => {
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-3">
-                    Tryouts are held over one weekend in March. Players are evaluated on hitting, fielding, throwing, speed, and baseball IQ. 
+                    2027 tryouts are {travelTryoutDates}. Tryout registration opens {fullDate(SEASON_2027.travelTryoutRegistrationOpens)}. Players are evaluated on hitting, fielding, throwing, speed, and baseball IQ. 
                     Coaches score each player in these categories.
                   </p>
                   <p className="text-muted-foreground">
-                    After Saturday tryouts, some players may be invited to callback sessions on Sunday for further evaluation. 
-                    Teams are announced Monday evening. Not making a team doesn't mean a player isn't talented - it often means they need more experience or aren't quite ready for the travel commitment.
+                    Not making a team doesn't mean a player isn't talented - it often means they need more experience or aren't quite ready for the travel commitment.
                   </p>
                 </CardContent>
               </Card>
@@ -114,14 +113,13 @@ const TravelFAQ = () => {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>How many games and tournaments should we expect?</CardTitle>
+                  <CardTitle>What is the time commitment?</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <ul className="text-muted-foreground space-y-2">
-                    <li>• 8U/10U: 8-12 tournaments, 50-60 total games</li>
-                    <li>• 12U/14U: 12-15 tournaments, 60-70 total games</li>
-                    <li>• Weeknight games: 1-2 per week during season</li>
-                    <li>• Practice: 2-3 times per week year-round</li>
+                    <li>• {travelWinterTrainingLine}</li>
+                    <li>• {travelGamesLine} Some tournaments may need overnight stays.</li>
+                    <li>• {travelPracticesLine}</li>
                   </ul>
                 </CardContent>
               </Card>
@@ -177,7 +175,7 @@ const TravelFAQ = () => {
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground">
-                    Travel teams emphasize player development through practices (2-3x per week), position-specific training, 
+                    Travel teams emphasize player development through practices, position-specific training, 
                     and game experience. Coaches provide instruction on advanced techniques, game strategy, and mental preparation. 
                     However, many families also invest in private lessons for hitting, pitching, or fielding to accelerate development.
                   </p>

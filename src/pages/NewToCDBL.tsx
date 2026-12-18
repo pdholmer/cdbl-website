@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { SEASON_2027, fullDate, inHouseRegistrationRangeShort } from "@/config/season2027";
+import { IN_HOUSE_WEEKLY, SEASON_2027, fullDate, inHouseChampionshipLabel, inHouseRegistrationRangeShort, inHouseTournamentDates } from "@/config/season2027";
 import { Button } from "@/components/ui/button";
-import { Calendar, Users, ShoppingBag, Camera, Trophy, Clipboard, Heart, HelpCircle, Printer } from "lucide-react";
+import { Printer } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -45,7 +45,7 @@ const NewToCDBL = () => {
             </div>
           </div>
 
-          <h2 className="text-lg font-bold mb-2 border-b border-gray-400 pb-1">📅 Key Dates</h2>
+          <h2 className="text-lg font-bold mb-2 border-b border-gray-400 pb-1">Key Dates</h2>
           <ul className="mb-4 space-y-1 text-sm">
             <li>☐ <strong>{fullDate(SEASON_2027.inHouseRegistrationOpens)}:</strong> Registration opens</li>
             <li>☐ <strong>{fullDate(SEASON_2027.inHouseRegistrationCloses)}:</strong> Registration closes</li>
@@ -54,7 +54,7 @@ const NewToCDBL = () => {
             <li>☐ <strong>{fullDate(SEASON_2027.openingDay)}:</strong> Opening Day</li>
           </ul>
 
-          <h2 className="text-lg font-bold mb-2 border-b border-gray-400 pb-1">🧢 Equipment Checklist</h2>
+          <h2 className="text-lg font-bold mb-2 border-b border-gray-400 pb-1">Equipment Checklist</h2>
           <p className="text-sm mb-1"><strong>CDBL Provides:</strong> Jersey, hat, team equipment</p>
           <p className="text-sm mb-1"><strong>You Provide:</strong></p>
           <ul className="mb-4 space-y-1 text-sm ml-4">
@@ -67,14 +67,14 @@ const NewToCDBL = () => {
             <li>☐ Bat (optional — team bats available)</li>
           </ul>
 
-          <h2 className="text-lg font-bold mb-2 border-b border-gray-400 pb-1">🤝 Volunteer Duties</h2>
+          <h2 className="text-lg font-bold mb-2 border-b border-gray-400 pb-1">Volunteer Duties</h2>
           <ul className="mb-4 space-y-1 text-sm">
             <li>☐ 2 concession stand shifts per season</li>
             <li>☐ Help at 1 league event (Opening Day, field cleanup, or fundraiser)</li>
             <li>☐ Optional: Coaching, team parent, scorekeeper roles</li>
           </ul>
 
-          <h2 className="text-lg font-bold mb-2 border-b border-gray-400 pb-1">📬 Key Contacts</h2>
+          <h2 className="text-lg font-bold mb-2 border-b border-gray-400 pb-1">Key Contacts</h2>
           <ul className="mb-4 space-y-1 text-sm">
             <li><strong>League Communications:</strong> Communications@cdbaseball.org</li>
             <li><strong>Website:</strong> cdbaseball.org</li>
@@ -136,7 +136,7 @@ const NewToCDBL = () => {
                 <div className="flex-1 pl-6 ml-6">
                   <h3 className="text-xl font-bold mb-2">Opening Day & Season</h3>
                   <p className="text-muted-foreground">
-                    <strong>{fullDate(SEASON_2027.openingDay)}:</strong> Opening Day parade and first games. Season runs through June/July depending on division.
+                    <strong>{fullDate(SEASON_2027.openingDay)}:</strong> Opening Day parade and first games. The season ends with the In-House Tournament {inHouseTournamentDates} and {inHouseChampionshipLabel}.
                   </p>
                 </div>
               </div>
@@ -152,7 +152,6 @@ const NewToCDBL = () => {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               <Card className="md:col-span-2">
                 <CardHeader>
-                  <ShoppingBag className="h-10 w-10 text-primary mb-2" />
                   <CardTitle className="font-heading text-2xl md:text-3xl">Equipment Needs</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -176,7 +175,6 @@ const NewToCDBL = () => {
 
               <Card>
                 <CardHeader>
-                  <Calendar className="h-10 w-10 text-primary mb-2" />
                   <CardTitle className="font-heading">Practice & Game Schedule</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -184,9 +182,9 @@ const NewToCDBL = () => {
                     Typical weekly schedule varies by division:
                   </p>
                   <ul className="text-sm text-muted-foreground space-y-2">
-                    <li><strong>T-Ball:</strong> 1 practice + Saturday games</li>
-                    <li><strong>Pinto-Mustang:</strong> 2 practices + 1-2 games</li>
-                    <li><strong>Pony-Colt:</strong> 2-3 practices + 2 games</li>
+                    {IN_HOUSE_WEEKLY.map((w) => (
+                      <li key={w.divisions}><strong>{w.divisions}:</strong> {w.load}</li>
+                    ))}
                   </ul>
                   <p className="text-sm text-muted-foreground mt-3">
                     Games typically 6:00pm weeknights or Saturday mornings/afternoons.
@@ -196,7 +194,6 @@ const NewToCDBL = () => {
 
               <Card>
                 <CardHeader>
-                  <Heart className="h-10 w-10 text-primary mb-2" />
                   <CardTitle className="font-heading">Parent Volunteer Duties</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -216,7 +213,6 @@ const NewToCDBL = () => {
 
               <Card>
                 <CardHeader>
-                  <Clipboard className="h-10 w-10 text-primary mb-2" />
                   <CardTitle className="font-heading">Playing Time Policy</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -234,7 +230,6 @@ const NewToCDBL = () => {
 
               <Card>
                 <CardHeader>
-                  <Camera className="h-10 w-10 text-primary mb-2" />
                   <CardTitle className="font-heading">Picture Day & Events</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -253,7 +248,6 @@ const NewToCDBL = () => {
 
               <Card>
                 <CardHeader>
-                  <Trophy className="h-10 w-10 text-primary mb-2" />
                   <CardTitle className="font-heading">Sportsmanship & Conduct</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -280,7 +274,6 @@ const NewToCDBL = () => {
             <div className="space-y-6">
               <Card>
                 <CardHeader>
-                  <Users className="h-8 w-8 text-primary mb-2" />
                   <CardTitle>Team Communication</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -292,7 +285,6 @@ const NewToCDBL = () => {
 
               <Card>
                 <CardHeader>
-                  <Calendar className="h-8 w-8 text-primary mb-2" />
                   <CardTitle>League Updates</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -304,7 +296,6 @@ const NewToCDBL = () => {
 
               <Card>
                 <CardHeader>
-                  <HelpCircle className="h-8 w-8 text-primary mb-2" />
                   <CardTitle>Questions or Concerns?</CardTitle>
                 </CardHeader>
                 <CardContent>

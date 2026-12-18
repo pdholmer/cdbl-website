@@ -5,8 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
 import { Calendar, DollarSign, Clock, ArrowRight, RotateCcw, ChevronDown, Loader2 } from "lucide-react";
-import { usePrograms } from "@/hooks/usePrograms";
-import { Skeleton } from "@/components/ui/skeleton";
+import { inHouseFeeFor } from "@/config/season2027";
 
 interface DivisionInfo {
   name: string;
@@ -23,14 +22,14 @@ const getDivisionInfoFromBirthYear = (birthYear: number): DivisionInfo | null =>
     return {
       name: "T-Ball",
       ageRange: "Ages 4-6",
-      description: "Introduction to baseball fundamentals in a fun, supportive environment. Coach-pitch format with focus on basic skills.",
+      description: "Introduction to baseball fundamentals in a fun, supportive environment. Players hit off a tee, with focus on basic skills.",
       schedule: "1 practice + Saturday games",
     };
   } else if (age >= 7 && age <= 8) {
     return {
       name: "Pinto",
       ageRange: "Ages 7-8",
-      description: "Player-pitch baseball with continued skill development. Players begin learning positions and game strategy.",
+      description: "Coach-pitch baseball with continued skill development. Players begin learning positions and game strategy.",
       schedule: "2 practices + 1-2 games per week",
     };
   } else if (age >= 9 && age <= 10) {
@@ -41,7 +40,12 @@ const getDivisionInfoFromBirthYear = (birthYear: number): DivisionInfo | null =>
       schedule: "2 practices + 1-2 games per week",
     };
   } else if (age >= 11 && age <= 12) {
-    return null;
+    return {
+      name: "Bronco",
+      ageRange: "Ages 11-12",
+      description: "Player-pitch baseball building on Mustang. Focus on game strategy, teamwork, and advanced fundamentals.",
+      schedule: "2 practices + 1-2 games per week",
+    };
 
   } else if (age >= 13 && age <= 14) {
     return {
@@ -68,17 +72,6 @@ const BIRTH_YEAR_OPTIONS = Array.from({ length: 13 }, (_, i) => {
 const DivisionFinder = () => {
   const [result, setResult] = useState<DivisionInfo | null>(null);
   const [selectedYear, setSelectedYear] = useState<string>("");
-  const { inHouseDivisions, isLoading } = usePrograms();
-
-  const getCostForDivision = (divisionName: string): string => {
-    if (isLoading) return "Loading…";
-    const match = (inHouseDivisions || []).find(
-      (d: any) => d.name?.toLowerCase() === divisionName.toLowerCase()
-    );
-    if (match?.cost != null) return `$${match.cost}`;
-    return "TBD";
-  };
-
   const handleValueChange = (value: string) => {
     setSelectedYear(value);
     const year = parseInt(value);
@@ -133,11 +126,7 @@ const DivisionFinder = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <DollarSign className="h-4 w-4" />
-                  {isLoading ? (
-                    <Skeleton className="h-4 w-16 bg-white/20" />
-                  ) : (
-                    <span>{getCostForDivision(result.name)} per season</span>
-                  )}
+                  <span>{inHouseFeeFor(result.name)} per season</span>
                 </div>
               </div>
             </div>

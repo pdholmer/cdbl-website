@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { SEASON_2027, SPORTSCONNECT_PORTAL_URL, fullDate, inHouseRegistrationMessage, inHouseRegistrationRange, inHouseRegistrationState, travelTryoutDates } from "@/config/season2027";
+import { IN_HOUSE_FEES_2027, SEASON_2027, SPORTSCONNECT_PORTAL_URL, feeLabel, feesNote, fullDate, inHouseFeeRange, inHouseRegistrationMessage, inHouseRegistrationRange, inHouseRegistrationState, inHouseSeasonShort, inHouseTournamentDates, inHouseWeeklySummary, monthDay, travelTryoutDates } from "@/config/season2027";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Calendar, DollarSign, Users, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -11,9 +11,11 @@ import { useFAQs } from "@/hooks/useFAQs";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const Registration = () => {
-  const { inHouseDivisions, isLoading: programsLoading } = usePrograms();
+  const { isLoading: programsLoading } = usePrograms();
   const { travelProgram } = useAllPrograms();
-  const { faqs, isLoading: faqsLoading } = useFAQs();
+  const { faqs: allFaqs, isLoading: faqsLoading } = useFAQs();
+  // In-House questions only; Travel questions live on /travel/faq.
+  const faqs = allFaqs?.filter((faq) => !travelProgram?.id || faq.program_id !== travelProgram.id);
 
   const tryoutUrl = (travelProgram as any)?.tryout_registration_url?.trim() || null;
   const coachUrl = (travelProgram as any)?.coach_registration_url?.trim() || null;
@@ -37,7 +39,7 @@ const Registration = () => {
             <p className="text-xl max-w-2xl mb-8">
               2027 In-House registration runs {inHouseRegistrationRange} on SportsConnect.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
               {registrationState === "open" && (
                 <Button size="lg" asChild className="bg-white text-primary hover:bg-white/90 font-semibold">
                   <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer">Register on SportsConnect</a>
@@ -102,7 +104,6 @@ const Registration = () => {
                 {[1, 2, 3].map((i) => (
                   <Card key={i}>
                     <CardHeader>
-                      <Skeleton className="h-8 w-8 mb-2" />
                       <Skeleton className="h-6 w-32" />
                     </CardHeader>
                     <CardContent>
@@ -117,7 +118,6 @@ const Registration = () => {
               <div className="grid md:grid-cols-3 gap-6 mb-12">
                 <Card>
                   <CardHeader>
-                    <Calendar className="h-8 w-8 text-primary mb-2" />
                     <CardTitle>Season Dates</CardTitle>
                   </CardHeader>
                   <CardContent>
@@ -127,6 +127,8 @@ const Registration = () => {
                       <li><strong>In-House Draft Day:</strong> {fullDate(SEASON_2027.draftDay)}</li>
                       <li><strong>In-House practices begin:</strong> {fullDate(SEASON_2027.practicesBegin)}</li>
                       <li><strong>Opening Day parade and first games:</strong> {fullDate(SEASON_2027.openingDay)}</li>
+                      <li><strong>In-House Tournament:</strong> {inHouseTournamentDates}, 2027</li>
+                      <li><strong>Championship:</strong> {fullDate(SEASON_2027.inHouseChampionship)}</li>
                       <li><strong>Travel tryout registration opens:</strong> {fullDate(SEASON_2027.travelTryoutRegistrationOpens)}</li>
                       <li><strong>2027 Travel tryouts:</strong> {travelTryoutDates}</li>
                     </ul>
@@ -135,24 +137,22 @@ const Registration = () => {
 
                 <Card>
                   <CardHeader>
-                    <DollarSign className="h-8 w-8 text-primary mb-2" />
-                    <CardTitle>2026 fees</CardTitle>
+                    <CardTitle>2027 fees</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="mb-3 text-sm text-muted-foreground">(2027 fees are shown in SportsConnect when you register)</p>
                     <ul className="space-y-2 text-muted-foreground">
-                      {inHouseDivisions?.map((division) => (
-                        <li key={division.id}>
-                          <strong>{division.name} (Ages {division.age_range}):</strong> {division.cost != null ? `$${division.cost}` : 'TBD'}
+                      {IN_HOUSE_FEES_2027.map((division) => (
+                        <li key={division.name}>
+                          <strong>{division.name} (Ages {division.ages}):</strong> {feeLabel(division.fee)}
                         </li>
                       ))}
                     </ul>
+                    <p className="mt-3 text-sm text-muted-foreground">{feesNote}</p>
                   </CardContent>
                 </Card>
 
                 <Card>
                   <CardHeader>
-                    <Users className="h-8 w-8 text-primary mb-2" />
                     <CardTitle>What's Included</CardTitle>
                   </CardHeader>
                   <CardContent>
@@ -193,18 +193,18 @@ const Registration = () => {
                   </tr>
                   <tr className="border-b bg-muted/30">
                     <td className="p-4 font-semibold">Registration Fee</td>
-                    <td className="p-4">$195-$335 per season</td>
+                    <td className="p-4">{inHouseFeeRange} per season</td>
                     <td className="p-4">See Travel registration for fees</td>
                   </tr>
                   <tr className="border-b">
                     <td className="p-4 font-semibold">Time Commitment</td>
-                    <td className="p-4">1-2 practices + 1-2 games per week</td>
-                    <td className="p-4">2-3 practices + 2-3 games per week + tournaments</td>
+                    <td className="p-4">{inHouseWeeklySummary}</td>
+                    <td className="p-4">Practices set by each team, plus games and 5-8 weekend tournaments</td>
                   </tr>
                   <tr className="border-b bg-muted/30">
                     <td className="p-4 font-semibold">Season Length</td>
-                    <td className="p-4">March - August</td>
-                    <td className="p-4">March - August (50+ games)</td>
+                    <td className="p-4">{inHouseSeasonShort}</td>
+                    <td className="p-4">Winter training from January, games April through July</td>
                   </tr>
                   <tr className="border-b">
                     <td className="p-4 font-semibold">Travel Required</td>
@@ -219,7 +219,7 @@ const Registration = () => {
                   <tr className="border-b">
                     <td className="p-4 font-semibold">Competition Level</td>
                     <td className="p-4">Recreational, balanced teams</td>
-                    <td className="p-4">Competitive, elite players</td>
+                    <td className="p-4">Competitive</td>
                   </tr>
                   <tr>
                     <td className="p-4 font-semibold">Best For</td>
@@ -283,10 +283,10 @@ const Registration = () => {
             ) : faqs && faqs.length > 0 ? (
               <div className="grid md:grid-cols-3 gap-6">
                 {faqs.map((faq) => (
-                  <Card key={faq.id} className="bg-background">
+                  <Card key={faq.id} className="bg-background min-w-0">
                     <CardContent className="p-6">
                       <h3 className="font-bold text-lg mb-3">{faq.question}</h3>
-                      <p className="text-muted-foreground text-sm">{faq.answer}</p>
+                      <p className="text-muted-foreground text-sm [overflow-wrap:anywhere]">{faq.answer}</p>
                     </CardContent>
                   </Card>
                 ))}
@@ -313,15 +313,6 @@ const Registration = () => {
 
                 <Card className="bg-background">
                   <CardContent className="p-6">
-                    <h3 className="font-bold text-lg mb-3">What is your refund policy?</h3>
-                    <p className="text-muted-foreground text-sm">
-                      Full refunds are available before March 1, 2026. After March 1, a 50% refund is available until the first game. No refunds after the season starts, except for documented medical reasons.
-                    </p>
-                  </CardContent>
-                </Card>
-
-                <Card className="bg-background">
-                  <CardContent className="p-6">
                     <h3 className="font-bold text-lg mb-3">What equipment does my child need?</h3>
                     <p className="text-muted-foreground text-sm">
                       CDBL provides jerseys and hats. Players need: glove, bat (or can borrow team bats), helmet (face guard optional), baseball pants, cleats (no metal under age 13), athletic cup (recommended for all players), and water bottle. Catchers gear is provided by the league.
@@ -338,14 +329,6 @@ const Registration = () => {
                   </CardContent>
                 </Card>
 
-                <Card className="bg-background">
-                  <CardContent className="p-6">
-                    <h3 className="font-bold text-lg mb-3">When are evaluations and the draft?</h3>
-                    <p className="text-muted-foreground text-sm">
-                      Player evaluations are held March 8-9, 2026. The draft takes place March 15, 2026. Teams are formed by the player agent to ensure balanced, competitive play.
-                    </p>
-                  </CardContent>
-                </Card>
               </div>
             )}
           </div>
@@ -361,7 +344,6 @@ const Registration = () => {
             <div className="grid sm:grid-cols-3 gap-4">
               <Card className="hover:shadow-md transition-shadow">
                 <CardContent className="p-6 text-center">
-                  <Calendar className="h-8 w-8 text-primary mx-auto mb-3" />
                   <h3 className="font-bold mb-2">Game Schedule</h3>
                   <p className="text-sm text-muted-foreground mb-4">Find upcoming games and field assignments</p>
                   <Button variant="outline" asChild className="w-full">
@@ -371,7 +353,6 @@ const Registration = () => {
               </Card>
               <Card className="hover:shadow-md transition-shadow">
                 <CardContent className="p-6 text-center">
-                  <Users className="h-8 w-8 text-primary mx-auto mb-3" />
                   <h3 className="font-bold mb-2">Find Your Team</h3>
                   <p className="text-sm text-muted-foreground mb-4">See team rosters and divisions</p>
                   <Button variant="outline" asChild className="w-full">
@@ -381,7 +362,6 @@ const Registration = () => {
               </Card>
               <Card className="hover:shadow-md transition-shadow">
                 <CardContent className="p-6 text-center">
-                  <Calendar className="h-8 w-8 text-primary mx-auto mb-3" />
                   <h3 className="font-bold mb-2">Volunteer</h3>
                   <p className="text-sm text-muted-foreground mb-4">Help make the season great for everyone</p>
                   <Button variant="outline" asChild className="w-full">

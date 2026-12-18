@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ShoppingBag, Heart } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 
 const SpiritWearSection = () => {
   return (
@@ -10,18 +10,12 @@ const SpiritWearSection = () => {
     >
       <div className="container relative z-10">
         <div className="max-w-3xl mx-auto text-center text-primary-foreground">
-          <ShoppingBag className="w-12 h-12 md:w-16 md:h-16 mx-auto mb-6" />
-
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight">
             CDBL Spirit Wear
           </h2>
 
-          <p className="text-lg md:text-xl mb-2 opacity-95">
+          <p className="text-lg md:text-xl mb-8 opacity-95">
             Show your Rockets pride with official CDBL merchandise.
-          </p>
-          <p className="text-base md:text-lg mb-10 opacity-90 inline-flex items-center justify-center gap-2">
-            <Heart className="w-4 h-4 md:w-5 md:h-5" />
-            10% of all proceeds go to support the league.
           </p>
 
           <div className="text-xl md:text-2xl mb-10 font-medium">

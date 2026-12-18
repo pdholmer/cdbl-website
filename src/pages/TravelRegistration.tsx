@@ -1,13 +1,13 @@
 import { Button } from "@/components/ui/button";
-import { SEASON_2027, SPORTSCONNECT_PORTAL_URL, fullDate, travelTryoutDates, travelTryoutLine, travelTryoutRegistrationIsOpen } from "@/config/season2027";
+import { SEASON_2027, SPORTSCONNECT_PORTAL_URL, fullDate, travelGamesLine, travelPracticesLine, travelTryoutDates, travelTryoutDatesLine, travelTryoutRegistrationIsOpen, travelTryoutRegistrationOpensLine, travelWinterTrainingLine } from "@/config/season2027";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "react-router-dom";
-import { Calendar, MapPin, FileText, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 const TravelRegistration = () => {
-  const tryoutsOpen = travelTryoutRegistrationIsOpen();
+  const tryoutNote = travelTryoutRegistrationIsOpen() ? "Tryout registration is open" : travelTryoutRegistrationOpensLine;
   return (
     <div className="min-h-screen">
       <Header />
@@ -35,9 +35,6 @@ const TravelRegistration = () => {
                 to="/travel"
                 className="flex items-center gap-3 p-4 bg-background rounded-lg border border-border hover:border-primary hover:shadow-sm transition-all group"
               >
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
-                  <ChevronRight className="h-5 w-5 text-primary rotate-180" />
-                </div>
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold text-sm">Travel Overview</p>
                   <p className="text-xs text-muted-foreground">About the Rockets program</p>
@@ -49,9 +46,6 @@ const TravelRegistration = () => {
                 to="/schedule"
                 className="flex items-center gap-3 p-4 bg-background rounded-lg border border-border hover:border-primary hover:shadow-sm transition-all group"
               >
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
-                  <MapPin className="h-5 w-5 text-primary" />
-                </div>
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold text-sm">Schedule</p>
                   <p className="text-xs text-muted-foreground">View games, practices & events</p>
@@ -63,9 +57,6 @@ const TravelRegistration = () => {
                 to="/travel/faq"
                 className="flex items-center gap-3 p-4 bg-background rounded-lg border border-border hover:border-primary hover:shadow-sm transition-all group"
               >
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
-                  <FileText className="h-5 w-5 text-primary" />
-                </div>
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold text-sm">Travel FAQ</p>
                   <p className="text-xs text-muted-foreground">Common questions answered</p>
@@ -86,31 +77,15 @@ const TravelRegistration = () => {
                 <CardHeader>
                   <CardTitle className="text-2xl">2027 Travel Tryouts: {travelTryoutDates}</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center flex-shrink-0">
-                      <Calendar className="h-6 w-6 text-primary-foreground" />
-                    </div>
-                    <div>
-                      <p className="text-lg font-semibold mb-1">
-                        {tryoutsOpen
-                          ? "Tryout registration is open on SportsConnect."
-                          : `Tryout registration opens ${fullDate(SEASON_2027.travelTryoutRegistrationOpens)}.`}
-                      </p>
-                      <p className="text-muted-foreground mb-4">
-                        Tryouts run {travelTryoutDates}. Registration is on SportsConnect, the league's registration site.
-                      </p>
-                      <div className="flex flex-col sm:flex-row gap-3">
-                        {tryoutsOpen && (
-                          <Button asChild className="font-semibold">
-                            <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer">Register for Tryouts</a>
-                          </Button>
-                        )}
-                        <Button variant="outline" asChild className="font-semibold">
-                          <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer">Travel Coach Registration</a>
-                        </Button>
-                      </div>
-                    </div>
+                <CardContent>
+                  <p className="text-muted-foreground mb-4">
+                    Tryouts run {travelTryoutDates}. Registration is on SportsConnect, the league's registration site.
+                  </p>
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                    <Button asChild className="font-semibold">
+                      <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer">Register on SportsConnect</a>
+                    </Button>
+                    <p className="font-semibold">{tryoutNote}</p>
                   </div>
                 </CardContent>
               </Card>
@@ -165,16 +140,15 @@ const TravelRegistration = () => {
                   <div>
                     <p className="font-semibold mb-2">Time Commitment</p>
                     <ul className="text-muted-foreground space-y-1 ml-4">
-                      <li>• 1-2 practices per week (weeknights)</li>
-                      <li>• 1-2 games per week during season</li>
-                      <li>• 5-8 weekend tournaments (possible overnight travel)</li>
-                      <li>• Season: January - March (Training), April - July (Games/Tournaments)</li>
+                      <li>• {travelWinterTrainingLine}</li>
+                      <li>• {travelGamesLine} Some tournaments may need overnight travel.</li>
+                      <li>• {travelPracticesLine}</li>
                     </ul>
                   </div>
                   <div>
                     <p className="font-semibold mb-2">Financial Investment</p>
                     <ul className="text-muted-foreground space-y-1 ml-4">
-                      <li>• Registration fee: ~$400</li>
+                      <li>• Registration fee: Fees are posted when tryout registration opens {fullDate(SEASON_2027.travelTryoutRegistrationOpens)}.</li>
                       <li>• Uniform package: $150 - $350 (varies by age group)</li>
                       <li>• Total typical cost: $1,500-$3,000 per season (depends on the team)</li>
                       <li>• Additional Expenses (possible): Travel, hotel, meals and gas</li>
@@ -214,18 +188,14 @@ const TravelRegistration = () => {
           <div className="container text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Join the Rockets?</h2>
             <p className="text-xl mb-8 max-w-2xl mx-auto">
-              {travelTryoutLine}
+              {travelTryoutDatesLine}
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              {tryoutsOpen && (
-                <Button variant="default" size="lg" asChild className="bg-white text-primary hover:bg-white/90 shadow-lg font-semibold">
-                  <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer">Register for Tryouts</a>
-                </Button>
-              )}
-              <Button variant="outline" size="lg" asChild className="border-white text-white hover:bg-white/10">
-                <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer">Travel Coach Registration</a>
+              <Button variant="default" size="lg" asChild className="bg-white text-primary hover:bg-white/90 shadow-lg font-semibold">
+                <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer">Register on SportsConnect</a>
               </Button>
             </div>
+            <p className="mt-4 font-medium">{tryoutNote}</p>
           </div>
         </section>
       </main>

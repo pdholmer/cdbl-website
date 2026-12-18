@@ -12,7 +12,7 @@ const AboutSection = () => {
               Welcome to CDBL
             </h2>
             <p className="text-base md:text-lg text-muted-foreground mb-4 leading-relaxed">
-              The Central District Baseball League has proudly served Burlington & Plato Center, IL for over three decades — a 501(c)(3) non-profit committed to skill development, teamwork, and the pure joy of baseball.
+              The Central District Baseball League has served Burlington & Plato Center, IL since 1987 — a 501(c)(3) non-profit committed to skill development, teamwork, and the pure joy of baseball.
             </p>
             <p className="text-base md:text-lg text-muted-foreground mb-6 leading-relaxed">
               Whether your child is just starting out or ready to compete at the travel level, CDBL has a program built for every player.
@@ -28,16 +28,6 @@ const AboutSection = () => {
               className="w-full max-w-sm md:max-w-md h-auto drop-shadow-2xl"
             />
           </div>
-        </div>
-
-        {/* Narrative stat */}
-        <div className="mt-12 md:mt-16 max-w-3xl">
-          <p className="text-2xl md:text-3xl lg:text-4xl font-heading font-medium leading-tight">
-            Since 1987, more than <span className="text-primary font-bold">400 players</span>,
-            <span className="text-primary font-bold"> 50 teams</span>, and
-            <span className="text-primary font-bold"> 100 volunteers</span> have
-            built CDBL into Burlington's home for youth baseball.
-          </p>
         </div>
       </div>
     </section>

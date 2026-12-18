@@ -117,7 +117,7 @@ const Donate = () => {
                         ✓ Serving 400+ players annually
                       </p>
                       <p className="text-sm">
-                        ✓ 38 years of community service
+                        ✓ Serving the community since 1987
                       </p>
                       <p className="text-sm">
                         ✓ All donations are tax-deductible

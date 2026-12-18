@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import cdblLogo from "@/assets/cdbl-logo-main.png";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, ChevronDown, X } from "lucide-react";
-import WeatherDisplay from "@/components/WeatherDisplay";
 import DropdownNav from "@/components/DropdownNav";
 import SearchTray from "@/components/SearchTray";
 import UserMenu from "@/components/UserMenu";
@@ -39,14 +38,12 @@ const Header = () => {
     <header className="sticky top-0 z-50 w-full shadow-md">
       {/* Blue Header */}
       <div className="bg-primary border-b border-primary-foreground/10">
-        <div className="container relative flex h-20 items-center justify-between px-4 gap-4">
-          <div className="z-10">
-            <WeatherDisplay />
-          </div>
-          <Link to="/" className="absolute left-1/2 -translate-x-1/2">
-            <img src={cdblLogo} alt="CDBL Logo" className="h-14 w-auto cursor-pointer hover:opacity-80 transition-opacity" />
+        <div className="container relative flex h-20 items-center justify-between px-4 gap-3">
+          {/* Phones: logo sits left so it never runs under SHOP / DONATE. Tablets and up: centered. */}
+          <Link to="/" className="min-w-0 shrink md:absolute md:left-1/2 md:-translate-x-1/2">
+            <img src={cdblLogo} alt="CDBL Logo" className="h-11 sm:h-14 w-auto max-w-full object-contain object-left cursor-pointer hover:opacity-80 transition-opacity" />
           </Link>
-          <div className="flex items-center gap-6 z-10">
+          <div className="flex items-center gap-6 z-10 ml-auto shrink-0">
             {show('shop') && <Link to="/shop" className="hidden md:block text-primary-foreground hover:text-primary-foreground/80 transition-colors text-[0.8625rem] font-bold uppercase">SHOP</Link>}
             {show('donate') && <Link to="/donate" className="hidden md:block text-primary-foreground hover:text-primary-foreground/80 transition-colors text-[0.8625rem] font-bold uppercase">DONATE</Link>}
             {/* Mobile: show both, side-by-side */}
@@ -72,7 +69,7 @@ const Header = () => {
       {/* White Header */}
       <div className="bg-background border-b border-border">
         <div className="container flex h-16 items-center px-4 gap-6 lg:gap-8">
-          <div className="relative flex-1 max-w-3xl">
+          <div className="relative flex-1 max-w-[11rem] sm:max-w-[14rem]">
             <input
               type="search"
               placeholder="Search..."
@@ -89,7 +86,15 @@ const Header = () => {
             )}
           </div>
 
-          <div className="hidden lg:flex items-center gap-4 flex-shrink-0">
+          <div className="hidden lg:flex items-center gap-4 flex-shrink-0 ml-auto">
+            {show('registration') && (
+              <>
+                <Link to="/registration" className="text-[0.8625rem] font-bold text-primary hover:underline underline-offset-4">
+                  Register
+                </Link>
+                <span className="text-muted-foreground">|</span>
+              </>
+            )}
             <DropdownNav />
             <span className="text-muted-foreground">|</span>
             {show('schedule') && (
@@ -114,7 +119,7 @@ const Header = () => {
           {/* Mobile Menu */}
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
             <SheetTrigger asChild>
-              <button className="lg:hidden flex items-center gap-2 text-foreground font-semibold flex-shrink-0" aria-label="Open menu">
+              <button className="lg:hidden ml-auto flex items-center gap-2 min-h-[44px] text-foreground font-semibold flex-shrink-0" aria-label="Open menu">
                 <Menu className="h-6 w-6" />
                 <span className="text-sm">MENU</span>
               </button>
@@ -122,6 +127,7 @@ const Header = () => {
             <SheetContent side="right" className="w-[280px] sm:w-[350px]">
               <div className="flex flex-col gap-4 mt-8">
                 <nav className="flex flex-col gap-2">
+                  {show('registration') && mobileLink("/registration", "Register")}
                   {/* In-House Program */}
                   <Collapsible>
                     <CollapsibleTrigger className="flex items-center justify-between w-full py-2 px-3 text-sm font-semibold uppercase text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted">

@@ -397,7 +397,7 @@ const BoardInfo = () => {
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
-                    Meeting minutes and agendas are available to all members. Recent meeting summaries:
+                    Meeting minutes and agendas are available to all members.
                   </p>
                   <p className="text-sm text-muted-foreground">
                     Contact board@cdbaseball.org to request meeting minutes or archived documents.

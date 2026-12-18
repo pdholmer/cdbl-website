@@ -24,3 +24,19 @@ describe("2027 In-House registration message", () => {
     expect(travelTryoutRegistrationIsOpen("2027-06-01")).toBe(true);
   });
 });
+
+describe("2027 fees and season wording", () => {
+  it("lists the board-confirmed 2027 In-House fees, with Bronco at the Mustang price", async () => {
+    const { IN_HOUSE_FEES_2027, feeLabel, inHouseFeeFor, inHouseFeeRange } = await import("./season2027");
+    expect(IN_HOUSE_FEES_2027.map((d) => `${d.name} ${feeLabel(d.fee)}`)).toEqual([
+      "T-Ball $195", "Pinto $250", "Mustang $275", "Bronco $275", "Pony $335", "Colt TBD",
+    ]);
+    expect(inHouseFeeFor("Bronco")).toBe(inHouseFeeFor("Mustang"));
+    expect(inHouseFeeRange).toBe("$195-$335");
+  });
+  it("states the In-House season dates one way", async () => {
+    const { inHouseSeasonLine, inHouseWeeklyFor } = await import("./season2027");
+    expect(inHouseSeasonLine).toBe("Practices begin April 5, Opening Day is April 24, the In-House Tournament is June 25–27, and Championship Monday is June 28, 2027.");
+    expect(inHouseWeeklyFor("Bronco")).toBe("2 practices + 1-2 games");
+  });
+});

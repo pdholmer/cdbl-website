@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import youthUmpire from "@/assets/youth-umpire.png";
-import { Sparkles, DollarSign, GraduationCap, Users, FileText, ExternalLink } from "lucide-react";
+import { FileText, ExternalLink } from "lucide-react";
 const UmpiresSection = () => {
   return <section id="umpires" className="py-12 md:py-20 bg-gradient-to-b from-muted/30 to-background">
       <div className="container">
@@ -25,47 +24,8 @@ const UmpiresSection = () => {
                 The Fox Valley Blues Umpires Association's Junior Blues (JVB) youth umpire program is recruiting dedicated boys and girls ages 13–18 who love baseball and softball.
               </p>
               <p className="text-sm md:text-base text-muted-foreground mb-6 md:mb-8">
-                We are looking for dedicated young men AND women between the ages of 13-18 who love the games of Baseball and Softball and want to earn money, stay involved in the game, and develop valuable life skills.
+                Junior Blues umpires are paid per game, get training, stay part of the game, and build leadership and teamwork skills.
               </p>
-
-              <div className="grid grid-cols-2 gap-3 md:gap-4 mb-6 md:mb-8">
-                <div className="flex items-start gap-2 md:gap-3">
-                  <div className="w-9 h-9 md:w-10 md:h-10 bg-carolina/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <DollarSign className="w-4 h-4 md:w-5 md:h-5 text-carolina" />
-                  </div>
-                  <div>
-                    <div className="text-sm md:text-base font-semibold">Earn Money</div>
-                    <div className="text-xs md:text-sm text-muted-foreground">Get paid per game</div>
-                  </div>
-                </div>
-                <div className="flex items-start gap-2 md:gap-3">
-                  <div className="w-9 h-9 md:w-10 md:h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <GraduationCap className="w-4 h-4 md:w-5 md:h-5 text-primary" />
-                  </div>
-                  <div>
-                    <div className="text-sm md:text-base font-semibold">Learn Skills</div>
-                    <div className="text-xs md:text-sm text-muted-foreground">Training provided</div>
-                  </div>
-                </div>
-                <div className="flex items-start gap-2 md:gap-3">
-                  <div className="w-9 h-9 md:w-10 md:h-10 bg-carolina/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Sparkles className="w-4 h-4 md:w-5 md:h-5 text-carolina" />
-                  </div>
-                  <div>
-                    <div className="text-sm md:text-base font-semibold">Stay Active</div>
-                    <div className="text-xs md:text-sm text-muted-foreground">Be part of the game</div>
-                  </div>
-                </div>
-                <div className="flex items-start gap-2 md:gap-3">
-                  <div className="w-9 h-9 md:w-10 md:h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Users className="w-4 h-4 md:w-5 md:h-5 text-primary" />
-                  </div>
-                  <div>
-                    <div className="text-sm md:text-base font-semibold">Build Character</div>
-                    <div className="text-xs md:text-sm text-muted-foreground">Leadership & teamwork</div>
-                  </div>
-                </div>
-              </div>
 
               <div className="flex flex-col gap-3">
                 <Button variant="hero" size="lg" className="w-full" onClick={() => window.open('https://forms.gle/JYC4DrjqxtTqSRF1A', '_blank')}>

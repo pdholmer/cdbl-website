@@ -1,9 +1,17 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { inHouseRegistrationRangeShort, teamsPendingMessage } from "@/config/season2027";
+import { inHouseRegistrationRangeShort, inHouseSeasonLine, inHouseWeeklyFor, teamsPendingMessage } from "@/config/season2027";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+
+const divisions = [
+  { name: "T-Ball", ages: "4-6", format: "Tee Ball", description: "Introduction to baseball fundamentals with emphasis on fun and learning. Players hit off a tee, learn basic throwing and fielding skills." },
+  { name: "Pinto", ages: "7-8", format: "Coach Pitch", description: "Coach pitch baseball developing hitting and fielding skills. Games typically weeknights (6pm) and Saturdays." },
+  { name: "Mustang", ages: "9-10", format: "Player Pitch", description: "Player pitch baseball with focus on game strategy, teamwork, and advanced fundamentals. Pitch counts enforced for player safety." },
+  { name: "Bronco", ages: "11-12", format: "Player Pitch", description: "Player pitch baseball building on Mustang, with focus on game strategy, teamwork, and advanced fundamentals. Pitch counts enforced for player safety." },
+  { name: "Pony", ages: "13-14", format: "Player Pitch", description: "Advanced skills with increased competitive play. Strict pitch counts and proper mechanics emphasized." },
+];
 
 const InHouseTeams = () => {
   return (
@@ -41,114 +49,31 @@ const InHouseTeams = () => {
               </Button>
             </div>
 
+            <p className="mb-8 max-w-3xl text-lg font-semibold">
+              2027 season: {inHouseSeasonLine}
+            </p>
+
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle>T-Ball Division</CardTitle>
-                  <CardDescription>Ages 4-6 • Tee Ball</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-
-                    <div>
-                      <p className="font-semibold text-sm text-muted-foreground">SEASON</p>
-                      <p className="text-lg">April - June 2026</p>
+              {divisions.map((division) => (
+                <Card key={division.name}>
+                  <CardHeader>
+                    <CardTitle>{division.name} Division</CardTitle>
+                    <CardDescription>Ages {division.ages} • {division.format}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <div>
+                        <p className="font-semibold text-sm text-muted-foreground">TIME COMMITMENT</p>
+                        <p className="text-sm">{inHouseWeeklyFor(division.name)} per week</p>
+                      </div>
+                      <p className="text-sm text-muted-foreground pt-2">{division.description}</p>
+                      <Button variant="link" asChild className="p-0 h-auto min-h-[44px] text-primary">
+                        <Link to="/in-house/rules">View Rules & Policies →</Link>
+                      </Button>
                     </div>
-                    <div>
-                      <p className="font-semibold text-sm text-muted-foreground">TIME COMMITMENT</p>
-                      <p className="text-sm">1 practice + 1 game/week (Saturdays)</p>
-                    </div>
-                    <p className="text-sm text-muted-foreground pt-2">
-                      Introduction to baseball fundamentals with emphasis on fun and learning. Players hit off a tee, learn basic throwing and fielding skills.
-                    </p>
-                    <Button variant="link" asChild className="p-0 h-auto text-primary">
-                      <Link to="/in-house/rules">View Rules & Policies →</Link>
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle>Pinto Division</CardTitle>
-                  <CardDescription>Ages 7-8 • Coach Pitch</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-
-                    <div>
-                      <p className="font-semibold text-sm text-muted-foreground">SEASON</p>
-                      <p className="text-lg">April - June 2026</p>
-                    </div>
-                    <div>
-                      <p className="font-semibold text-sm text-muted-foreground">TIME COMMITMENT</p>
-                      <p className="text-sm">2 practices + 1-2 games/week</p>
-                    </div>
-                    <p className="text-sm text-muted-foreground pt-2">
-                      Coach pitch baseball developing hitting and fielding skills. Games typically weeknights (6pm) and Saturdays.
-                    </p>
-                    <Button variant="link" asChild className="p-0 h-auto text-primary">
-                      <Link to="/in-house/rules">View Rules & Policies →</Link>
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle>Mustang Division</CardTitle>
-                  <CardDescription>Ages 9-10 • Player Pitch</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-
-                    <div>
-                      <p className="font-semibold text-sm text-muted-foreground">SEASON</p>
-                      <p className="text-lg">April - June 2026</p>
-                    </div>
-                    <div>
-                      <p className="font-semibold text-sm text-muted-foreground">TIME COMMITMENT</p>
-                      <p className="text-sm">2 practices + 1-2 games/week</p>
-                    </div>
-                    <p className="text-sm text-muted-foreground pt-2">
-                      Player pitch baseball with focus on game strategy, teamwork, and advanced fundamentals. Pitch counts enforced for player safety.
-                    </p>
-                    <Button variant="link" asChild className="p-0 h-auto text-primary">
-                      <Link to="/in-house/rules">View Rules & Policies →</Link>
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-
-
-
-
-              <Card>
-                <CardHeader>
-                  <CardTitle>Pony Division</CardTitle>
-                  <CardDescription>Ages 13-14 • Player Pitch</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-
-                    <div>
-                      <p className="font-semibold text-sm text-muted-foreground">SEASON</p>
-                      <p className="text-lg">April - July 2026</p>
-                    </div>
-                    <div>
-                      <p className="font-semibold text-sm text-muted-foreground">TIME COMMITMENT</p>
-                      <p className="text-sm">2 practices + 2 games/week</p>
-                    </div>
-                    <p className="text-sm text-muted-foreground pt-2">
-                      Advanced skills with increased competitive play. Strict pitch counts and proper mechanics emphasized.
-                    </p>
-                    <Button variant="link" asChild className="p-0 h-auto text-primary">
-                      <Link to="/in-house/rules">View Rules & Policies →</Link>
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </div>
         </section>

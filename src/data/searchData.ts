@@ -172,17 +172,17 @@ export const faqs: FAQ[] = [
   },
   {
     question: "What's the difference between travel and in-house teams?",
-    answer: "Travel teams are competitive with tryouts, 50+ games, extensive tournament schedules, and higher costs. In-house is recreational, all skill levels welcome, local games only, and more affordable.",
+    answer: "Travel teams are competitive with tryouts, winter training from January, games and 5-8 weekend tournaments April through July, and higher costs. In-house is recreational, all skill levels welcome, local games only, and more affordable.",
     link: "/registration#comparison"
   },
   {
     question: "Do travel players get college exposure?",
-    answer: "Our program focuses on skill development and competition. 14U teams attend showcase tournaments where college scouts are present.",
+    answer: "Our program focuses on skill development and competition.",
     link: "/travel#college-prep"
   },
   {
     question: "What makes CDBL Rockets competitive?",
-    answer: "CDBL Rockets have experienced coaching staff, state tournament appearances, regional championships, and a strong player development pipeline to Burlington Central High School.",
+    answer: "CDBL Rockets have experienced coaching staff and a player development pipeline to Burlington Central High School.",
     link: "/travel#competitive-edge"
   }
 ];

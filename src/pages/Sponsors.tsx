@@ -1,6 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Heart, Award, TrendingUp, Users } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -68,7 +67,6 @@ const Sponsors = () => {
         {/* Thank You Section */}
         <section className="py-16 bg-background">
           <div className="container max-w-4xl text-center">
-            <Heart className="h-16 w-16 text-primary mx-auto mb-6" />
             <h2 className="text-3xl md:text-4xl font-bold mb-6">A Heartfelt Thank You</h2>
             <p className="text-lg text-muted-foreground mb-8">
               CDBL would not be possible without the generous support of our local business partners and community sponsors. Their contributions help us maintain our facilities, purchase equipment, keep registration fees affordable, and provide the best possible baseball experience for our youth.
@@ -86,6 +84,7 @@ const Sponsors = () => {
               <div className="text-center mb-12">
                 <h2 className="text-3xl md:text-4xl font-bold mb-3">{tier.name}</h2>
                 <p className="text-2xl md:text-3xl font-bold text-primary">{tier.amount}</p>
+                <p className="mt-2 text-sm font-semibold text-muted-foreground">2026 sponsors</p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">
@@ -110,7 +109,6 @@ const Sponsors = () => {
             <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-12">
               <Card>
                 <CardHeader>
-                  <TrendingUp className="h-10 w-10 text-primary mb-2" />
                   <CardTitle>Community Visibility</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -122,7 +120,6 @@ const Sponsors = () => {
 
               <Card>
                 <CardHeader>
-                  <Users className="h-10 w-10 text-primary mb-2" />
                   <CardTitle>Support Youth Sports</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -134,7 +131,6 @@ const Sponsors = () => {
 
               <Card>
                 <CardHeader>
-                  <Award className="h-10 w-10 text-primary mb-2" />
                   <CardTitle>Tax Benefits</CardTitle>
                 </CardHeader>
                 <CardContent>
