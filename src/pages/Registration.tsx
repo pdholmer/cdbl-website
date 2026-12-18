@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import TicketStub from "@/components/TicketStub";
 import { usePrograms } from "@/hooks/usePrograms";
 import { useAllPrograms } from "@/hooks/useAllPrograms";
 import { useFAQs } from "@/hooks/useFAQs";
@@ -23,6 +24,18 @@ const Registration = () => {
   const isLoading = programsLoading || faqsLoading;
   const registrationState = inHouseRegistrationState();
   const registrationMessage = inHouseRegistrationMessage();
+
+  // In-House vs Travel, one row per fact. Phones show these as cards, wider screens as a table.
+  const comparison: [string, string, string][] = [
+    ["Age Groups", "Ages 4-14 (T-Ball through Pony)", "Ages 8-14 (8U through 14U)"],
+    ["Registration Fee", `${inHouseFeeRange} per season`, "See Travel registration for fees"],
+    ["Time Commitment", inHouseWeeklySummary, "Practices set by each team, plus games and 5-8 weekend tournaments"],
+    ["Season Length", inHouseSeasonShort, "Winter training from January, games April through July"],
+    ["Travel Required", "Local fields only", "Regional tournaments (weekend trips)"],
+    ["Tryouts", "No tryouts - all players accepted", `Tryouts required (${travelTryoutDates})`],
+    ["Competition Level", "Recreational, balanced teams", "Competitive"],
+    ["Best For", "Learning fundamentals, having fun, all skill levels", "Experienced players seeking advanced competition"],
+  ];
 
   return (
     <div className="min-h-screen">
@@ -113,7 +126,7 @@ const Registration = () => {
                 ))}
               </div>
             ) : (
-              <div className="grid md:grid-cols-3 gap-6 mb-12">
+              <div className="grid md:grid-cols-2 gap-6 mb-12">
                 <Card>
                   <CardHeader>
                     <CardTitle>Season Dates</CardTitle>
@@ -135,22 +148,6 @@ const Registration = () => {
 
                 <Card>
                   <CardHeader>
-                    <CardTitle>2027 fees</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-2 text-muted-foreground">
-                      {IN_HOUSE_FEES_2027.map((division) => (
-                        <li key={division.name}>
-                          <strong>{division.name} (Ages {division.ages}):</strong> {feeLabel(division.fee)}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-3 text-sm text-muted-foreground">{feesNote}</p>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader>
                     <CardTitle>What's Included</CardTitle>
                   </CardHeader>
                   <CardContent>
@@ -163,6 +160,20 @@ const Registration = () => {
                 </Card>
               </div>
             )}
+
+          </div>
+        </section>
+
+        {/* 2027 fees, one ticket stub per division */}
+        <section className="surface-white py-16">
+          <div className="container">
+            <h2 className="mb-6">2027 fees</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+              {IN_HOUSE_FEES_2027.map((division) => (
+                <TicketStub key={division.name} name={division.name} ages={division.ages} fee={feeLabel(division.fee)} />
+              ))}
+            </div>
+            <p className="mt-4 text-sm text-muted-foreground">{feesNote}</p>
           </div>
         </section>
 
@@ -174,7 +185,26 @@ const Registration = () => {
               Not sure which program is right for your child? Here's a quick comparison to help you decide.
             </p>
             
-            <div className="overflow-x-auto">
+            {/* Phones: one card per row of the comparison. */}
+            <div className="md:hidden space-y-3" data-testid="comparison-cards">
+              {comparison.map(([feature, inHouse, travel]) => (
+                <div key={feature} className="rounded-card bg-card p-4">
+                  <p className="label-caps text-muted-foreground">{feature}</p>
+                  <dl className="mt-3 space-y-3">
+                    <div>
+                      <dt className="text-sm font-semibold text-primary">In-House League</dt>
+                      <dd>{inHouse}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-sm font-semibold text-primary">Travel Baseball</dt>
+                      <dd>{travel}</dd>
+                    </div>
+                  </dl>
+                </div>
+              ))}
+            </div>
+
+            <div className="hidden md:block">
               <table className="w-full max-w-5xl mx-auto bg-card rounded-lg">
                 <thead>
                   <tr className="border-b">
@@ -184,46 +214,13 @@ const Registration = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="border-b">
-                    <td className="p-4 font-semibold">Age Groups</td>
-                    <td className="p-4">Ages 4-14 (T-Ball through Pony)</td>
-                    <td className="p-4">Ages 8-14 (8U through 14U)</td>
-                  </tr>
-                  <tr className="border-b bg-muted/30">
-                    <td className="p-4 font-semibold">Registration Fee</td>
-                    <td className="p-4">{inHouseFeeRange} per season</td>
-                    <td className="p-4">See Travel registration for fees</td>
-                  </tr>
-                  <tr className="border-b">
-                    <td className="p-4 font-semibold">Time Commitment</td>
-                    <td className="p-4">{inHouseWeeklySummary}</td>
-                    <td className="p-4">Practices set by each team, plus games and 5-8 weekend tournaments</td>
-                  </tr>
-                  <tr className="border-b bg-muted/30">
-                    <td className="p-4 font-semibold">Season Length</td>
-                    <td className="p-4">{inHouseSeasonShort}</td>
-                    <td className="p-4">Winter training from January, games April through July</td>
-                  </tr>
-                  <tr className="border-b">
-                    <td className="p-4 font-semibold">Travel Required</td>
-                    <td className="p-4">Local fields only</td>
-                    <td className="p-4">Regional tournaments (weekend trips)</td>
-                  </tr>
-                  <tr className="border-b bg-muted/30">
-                    <td className="p-4 font-semibold">Tryouts</td>
-                    <td className="p-4">No tryouts - all players accepted</td>
-                    <td className="p-4">Tryouts required ({travelTryoutDates})</td>
-                  </tr>
-                  <tr className="border-b">
-                    <td className="p-4 font-semibold">Competition Level</td>
-                    <td className="p-4">Recreational, balanced teams</td>
-                    <td className="p-4">Competitive</td>
-                  </tr>
-                  <tr>
-                    <td className="p-4 font-semibold">Best For</td>
-                    <td className="p-4">Learning fundamentals, having fun, all skill levels</td>
-                    <td className="p-4">Experienced players seeking advanced competition</td>
-                  </tr>
+                  {comparison.map(([feature, inHouse, travel], i) => (
+                    <tr key={feature} className={`${i < comparison.length - 1 ? "border-b" : ""} ${i % 2 === 1 ? "bg-muted/30" : ""}`}>
+                      <td className="p-4 font-semibold">{feature}</td>
+                      <td className="p-4">{inHouse}</td>
+                      <td className="p-4">{travel}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>

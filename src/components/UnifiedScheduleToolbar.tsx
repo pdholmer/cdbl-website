@@ -134,7 +134,7 @@ export const UnifiedScheduleToolbar = ({
             <SelectItem value="all">All Programs</SelectItem>
             {availablePrograms.map((program) => (
               <SelectItem key={program.id} value={program.id}>
-                {program.type === 'in_house' ? '🧢' : '🚀'} {program.name}
+                {program.name}
               </SelectItem>
             ))}
           </SelectContent>
@@ -235,30 +235,27 @@ export const UnifiedScheduleToolbar = ({
 
       {/* Mobile Layout - Three Rows */}
       <div className="md:hidden space-y-3">
-        {/* Row 1: Event Type Pills - Horizontal Scrollable */}
-        <div className="overflow-x-auto scrollbar-hide -mx-4 px-4">
-          <div className="flex gap-2 pb-2 min-w-max">
-            {categoryOptions.map(({ value, label, icon: Icon }) => (
-              <button
-                key={value}
-                onClick={() => onCategoryChange(value as typeof activeCategory)}
-                className={cn(
-                  "inline-flex items-center gap-2 px-4 py-3 rounded-full",
-                  "font-heading font-semibold text-sm transition-all duration-300",
-                  "whitespace-nowrap min-h-[44px]",
-                  activeCategory === value
-                    ? "bg-primary text-primary-foreground shadow-lg"
-                    : "bg-muted text-muted-foreground"
-                )}
-                aria-label={`Show ${label.toLowerCase()}`}
-                role="tab"
-                aria-selected={activeCategory === value}
-              >
-                <Icon className="h-4 w-4" />
-                <span>{label}</span>
-              </button>
-            ))}
-          </div>
+        {/* Row 1: Event type pills. They wrap; nothing scrolls sideways. */}
+        <div className="flex flex-wrap gap-2" data-testid="schedule-pills">
+          {categoryOptions.map(({ value, label }) => (
+            <button
+              key={value}
+              onClick={() => onCategoryChange(value as typeof activeCategory)}
+              className={cn(
+                "inline-flex items-center px-4 rounded-full",
+                "font-heading font-semibold text-sm transition-colors",
+                "whitespace-nowrap min-h-[44px]",
+                activeCategory === value
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-muted text-muted-foreground"
+              )}
+              aria-label={`Show ${label.toLowerCase()}`}
+              role="tab"
+              aria-selected={activeCategory === value}
+            >
+              {label}
+            </button>
+          ))}
         </div>
 
         {/* Row 2: Program & Division Dropdowns - Full Width */}

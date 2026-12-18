@@ -4,6 +4,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SeamStitch from "@/components/graphics/SeamStitch";
+import TicketStub from "@/components/TicketStub";
 
 const InHouse = () => {
   return (
@@ -14,15 +16,10 @@ const InHouse = () => {
         <section className="daylight-page-top py-16 bg-background text-foreground">
           <div className="container relative z-10">
             <div className="max-w-3xl">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight">
-                In-House Program
-              </h1>
-              
-              <p className="text-base sm:text-lg md:text-xl mb-1 leading-relaxed opacity-95">
+              <h1>In-House Program</h1>
+              <SeamStitch className="mt-5 block w-56" />
+              <p className="mt-6 mb-8">
                 Where every child plays, learns, and loves the game. Recreational baseball for ages 4-14 using MLB team names.
-              </p>
-              <p className="text-base sm:text-lg md:text-xl mb-6 md:mb-8 leading-relaxed opacity-80 italic">
-                No tryouts. No cuts. Just baseball.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
@@ -121,29 +118,15 @@ const InHouse = () => {
                 </CardContent>
               </Card>
 
-              <Card>
-                <CardHeader>
-                  <CardTitle>2027 fees</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  {/* Mobile: card stack; Desktop: horizontal rows */}
-                  <div className="grid grid-cols-1 gap-3 md:gap-0 md:space-y-2">
-                    {IN_HOUSE_FEES_2027.map((division) => (
-                      <div
-                        key={division.name}
-                        className="flex flex-col gap-1 rounded-lg border p-3 md:flex-row md:justify-between md:items-center md:rounded-none md:border-0 md:border-b md:last:border-0 md:p-0 md:pb-2"
-                      >
-                        <div>
-                          <span className="font-semibold block md:inline">{division.name}</span>
-                          <span className="text-sm text-muted-foreground md:ml-1">Ages {division.ages}</span>
-                        </div>
-                        <span className="label-caps !text-base text-primary">{feeLabel(division.fee)}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <p className="text-sm text-muted-foreground mt-4">{feesNote}</p>
-                </CardContent>
-              </Card>
+              <div>
+                <h3 className="mb-4">2027 fees</h3>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                  {IN_HOUSE_FEES_2027.map((division) => (
+                    <TicketStub key={division.name} name={division.name} ages={division.ages} fee={feeLabel(division.fee)} />
+                  ))}
+                </div>
+                <p className="text-sm text-muted-foreground mt-4">{feesNote}</p>
+              </div>
             </div>
 
             <div className="mt-12 text-center">

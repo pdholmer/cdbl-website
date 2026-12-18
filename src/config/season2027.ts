@@ -153,9 +153,10 @@ export const travelSeasonLine = `${travelWinterTrainingLine} ${travelGamesLine} 
 export const FOUNDED_YEAR = 1987;
 export const SEASON_NUMBER_2027 = "40th";
 
-/** Homepage key-dates strip, in order. */
+/** Homepage scoreboard, in order. */
 export const HOME_KEY_DATES = [
-  { label: "Registration opens", date: shortMonthDay(SEASON_2027.inHouseRegistrationOpens) },
+  { label: "Reg opens", date: shortMonthDay(SEASON_2027.inHouseRegistrationOpens) },
+  { label: "Reg closes", date: shortMonthDay(SEASON_2027.inHouseRegistrationCloses) },
   { label: "Draft", date: shortMonthDay(SEASON_2027.draftDay) },
   { label: "Practices", date: shortMonthDay(SEASON_2027.practicesBegin) },
   { label: "Opening Day", date: shortMonthDay(SEASON_2027.openingDay) },

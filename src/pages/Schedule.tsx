@@ -1,3 +1,4 @@
+import SeamStitch from "@/components/graphics/SeamStitch";
 import { Link } from "react-router-dom";
 import { SEASON_2027, schedulePendingMessage, shortDate } from "@/config/season2027";
 import { useState, useMemo, useEffect } from "react";
@@ -221,7 +222,7 @@ const Schedule = () => {
         burlington: 'Burlington',
         other: 'Other',
       };
-      parts.push(`📍 ${labelMap[locationFilter] || locationFilter}`);
+      parts.push(`${labelMap[locationFilter] || locationFilter}`);
     }
     
     return parts.length > 0 ? parts.join(' → ') : undefined;
@@ -258,11 +259,9 @@ const Schedule = () => {
         <section className="daylight-page-top py-16 bg-background text-foreground">
           <div className="container relative z-10">
             <div className="max-w-3xl">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6">
-                League Schedule
-              </h1>
-              
-              <p className="text-base sm:text-lg md:text-xl mb-6 md:mb-8 leading-relaxed opacity-95 line-clamp-2">
+              <h1>League Schedule</h1>
+              <SeamStitch className="mt-5 block w-56" />
+              <p className="mt-6 mb-8">
                 Your one-stop view of practices, games, and league events.
               </p>
 

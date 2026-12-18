@@ -6,8 +6,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import DivisionFinder from "@/components/DivisionFinder";
-import aerialSmall from "@/assets/daylight-newto-aerial-1200.webp.asset.json";
-import aerialLarge from "@/assets/daylight-newto-aerial-2400.webp.asset.json";
+import BaseballDiamond from "@/components/graphics/BaseballDiamond";
 import cdblLogo from "@/assets/cdbl-logo-main.png";
 
 const NewToCDBL = () => {
@@ -15,10 +14,10 @@ const NewToCDBL = () => {
     <div className="min-h-screen">
       <Header />
       <main>
-        <img data-print-hide src={aerialLarge.url} srcSet={`${aerialSmall.url} 1200w, ${aerialLarge.url} 2400w`} sizes="100vw" width={2400} height={1798} alt="Aerial view of a baseball diamond in sunlight" fetchPriority="high" className="daylight-page-photo" />
         {/* Hero Section */}
         <section className="daylight-page-top py-16 bg-background text-foreground">
-          <div className="container">
+          <div className="container grid items-center gap-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+          <div className="min-w-0">
           <h1 className="text-4xl md:text-6xl font-bold mb-6">New to CDBL?</h1>
             <p className="text-xl max-w-2xl mb-8">Everything you need to know to get started with your child's baseball journey.</p>
             <Button
@@ -29,6 +28,8 @@ const NewToCDBL = () => {
               <Printer className="mr-2 h-4 w-4" />
               Print Getting Started Checklist
             </Button>
+          </div>
+          <BaseballDiamond className="w-full max-w-[440px] justify-self-center md:justify-self-end" />
           </div>
         </section>
 

@@ -45,7 +45,7 @@ describe("homepage key dates", () => {
   it("shows registration, draft, practices and Opening Day from the board dates", async () => {
     const { HOME_KEY_DATES } = await import("./season2027");
     expect(HOME_KEY_DATES.map((d) => `${d.label} ${d.date}`)).toEqual([
-      "Registration opens Jan 1", "Draft Mar 13", "Practices Apr 5", "Opening Day Apr 24",
+      "Reg opens Jan 1", "Reg closes Mar 6", "Draft Mar 13", "Practices Apr 5", "Opening Day Apr 24",
     ]);
   });
 });

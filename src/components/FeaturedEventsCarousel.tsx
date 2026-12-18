@@ -28,7 +28,7 @@ export const FeaturedEventsCarousel = ({ events, onEventClick }: FeaturedEventsC
     
     if (matchup.isMatchup) {
       return (
-        <div className="h-32 bg-gradient-to-r from-muted via-background to-muted flex items-center justify-between px-6">
+        <div className="h-32 bg-muted flex items-center justify-between px-6">
           <div className="flex flex-col items-center gap-2 flex-1">
             <div className={`p-2 rounded-lg ${matchup.homeImage.bgClass} flex items-center justify-center`}>
               <img 

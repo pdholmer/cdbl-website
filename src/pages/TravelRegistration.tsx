@@ -16,7 +16,7 @@ const TravelRegistration = () => {
         <section
           className="relative py-16 md:py-24 text-primary-foreground overflow-hidden"
           style={{
-            background: "linear-gradient(135deg, hsl(215 100% 26%) 0%, hsl(201 63% 56%) 100%)",
+            background: "var(--gradient-hero)",
           }}
         >
           <div className="container">
@@ -73,7 +73,7 @@ const TravelRegistration = () => {
             <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">Tryout Information</h2>
 
             <div className="space-y-6">
-              <Card className="border-2 border-primary/30 bg-gradient-to-br from-primary/5 to-accent/5">
+              <Card className="border border-border bg-card">
                 <CardHeader>
                   <CardTitle className="text-2xl">2027 Travel Tryouts: {travelTryoutDates}</CardTitle>
                 </CardHeader>

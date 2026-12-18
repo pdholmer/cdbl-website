@@ -1,8 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { inHouseFeeRange, travelFeesPendingLine } from "@/config/season2027";
-import playerPitching from "@/assets/rockets-pitcher.png";
-import inhouseAction from "@/assets/inhouse-action.png";
 
 const programs = [
   {
@@ -12,8 +10,6 @@ const programs = [
     feeIsFigure: true,
     text: "Our recreational league welcomes players of all skill levels. No tryouts required — just fun, skill-building, and making friends while learning the game.",
     to: "/in-house",
-    image: inhouseAction,
-    alt: "Youth player sliding into base",
     flood: true,
   },
   {
@@ -23,8 +19,6 @@ const programs = [
     feeIsFigure: false,
     text: "Our travel program for experienced players looking to compete at the next level. Tryouts required. Pipeline to Burlington Central High School baseball.",
     to: "/travel",
-    image: playerPitching,
-    alt: "Youth player pitching",
     flood: false,
   },
 ];
@@ -47,7 +41,6 @@ const RegistrationSection = () => {
               key={p.name}
               className={`flex flex-col overflow-hidden rounded-card ${p.flood ? "royal-flood" : "bg-card border border-border"}`}
             >
-              <img loading="lazy" decoding="async" src={p.image} alt={p.alt} className="h-48 md:h-56 w-full object-cover" />
               <div className="flex flex-1 flex-col p-6 md:p-8">
                 <h3 className="font-display font-extrabold text-3xl md:text-4xl leading-none tracking-[-0.01em]">{p.name}</h3>
                 <p className={`label-caps mt-2 ${p.flood ? "text-white/90" : "text-muted-foreground"}`}>{p.ages}</p>
