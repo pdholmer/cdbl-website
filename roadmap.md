@@ -29,3 +29,8 @@
 - [x] Phase 5: Stripe test checkout, ledger, holds, offline, plans (built; waiting on Stripe test key + webhook secret for live card/bank tests)
 - [x] Phase 6: league office registration views; Household to-dos read real status (built in preview; browser checks of league office pages pending a two-step sign-in)
 - [ ] Phase 7: builder layout on top of real steps
+
+# Public daylight design pass
+- [x] Replace photo surfaces and separate dates band; preserve pass 1 and all copy.
+- [x] Add proof bar with only the founding year; apply public daylight tokens.
+- [x] Check public pages at 360/768/1280, contrast, photo loading and unchanged restricted paths.

@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import youthUmpire from "@/assets/youth-umpire.png";
+import umpireSmall from "@/assets/daylight-umpires-plate-1200.webp.asset.json";
+import umpireLarge from "@/assets/daylight-umpires-plate-2400.webp.asset.json";
 const UmpiresSection = () => {
   return <section id="umpires" className="py-16 bg-background">
       <div className="container">
@@ -15,7 +16,7 @@ const UmpiresSection = () => {
         <div className="bg-muted/40 rounded-card overflow-hidden">
           <div className="flex flex-col lg:flex-row">
             <div className="order-1 lg:order-2 lg:w-2/5">
-              <img src={youthUmpire} alt="Youth umpire making a call during a Rockets baseball game" className="w-full object-cover h-64 md:h-80 lg:h-full" />
+              <img src={umpireLarge.url} srcSet={`${umpireSmall.url} 1200w, ${umpireLarge.url} 2400w`} sizes="(min-width: 1024px) 40vw, 100vw" width={2400} height={1244} loading="lazy" decoding="async" alt="Home plate and chalked batter boxes on a baseball field" className="w-full object-cover h-64 md:h-80 lg:h-full" />
             </div>
             <div className="order-2 lg:order-1 lg:flex-1 p-6 md:p-8">
               <h3 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Calling All Future Umpires!</h3>

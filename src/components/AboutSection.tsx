@@ -19,7 +19,7 @@ const AboutSection = () => {
               <Link to="/about">Learn More About CDBL →</Link>
             </Button>
           </div>
-          <img
+          <img loading="lazy" decoding="async"
             src={cdblSeal}
             alt="CDBL Seal - Excellence in Youth Baseball"
             className="hidden md:block w-full max-w-[220px] h-auto"

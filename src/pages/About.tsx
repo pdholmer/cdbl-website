@@ -30,7 +30,7 @@ const About = () => {
                 </p>
               </div>
               <div className="flex justify-center">
-                <img src={cdblSeal} alt="CDBL Seal" className="w-full max-w-md h-auto drop-shadow-2xl" />
+                <img loading="lazy" decoding="async" src={cdblSeal} alt="CDBL Seal" className="w-full max-w-md h-auto drop-shadow-2xl" />
               </div>
             </div>
           </div>

@@ -19,7 +19,6 @@ import { useTeamHierarchy } from "@/hooks/useTeamHierarchy";
 import { Calendar, Filter, Settings } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { isAfter, parseISO, startOfToday, isBefore } from "date-fns";
-import heroImage from "@/assets/hero-schedule.jpg";
 
 const Schedule = () => {
   const [isAdmin, setIsAdmin] = useState(false);
@@ -256,12 +255,7 @@ const Schedule = () => {
       
       <main className="flex-grow">
         {/* Hero Section */}
-        <section 
-          className="relative py-16 md:py-24 text-primary-foreground overflow-hidden bg-cover bg-center sm:bg-center md:bg-[65%_center]"
-          style={{
-            backgroundImage: `linear-gradient(to right, hsla(215, 100%, 26%, 0.9) 0%, hsla(201, 63%, 56%, 0.1) 100%), url(${heroImage})`,
-          }}
-        >
+        <section className="daylight-page-top py-16 bg-background text-foreground">
           <div className="container relative z-10">
             <div className="max-w-3xl">
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6">
@@ -277,7 +271,7 @@ const Schedule = () => {
                   variant="default" 
                   size="lg"
                   onClick={() => setTeamModalOpen(true)}
-                  className="bg-white text-primary hover:bg-white/90 shadow-lg font-semibold"
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
                 >
                   Find My Team
                 </Button>
@@ -285,7 +279,7 @@ const Schedule = () => {
                   variant="outline" 
                   size="lg"
                   onClick={scrollToSchedule}
-                  className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-carolina hover:border-white font-semibold"
+                  className="border border-primary bg-background text-primary hover:bg-muted font-semibold"
                 >
                   View Calendar
                 </Button>

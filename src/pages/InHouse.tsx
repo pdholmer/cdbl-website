@@ -4,7 +4,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import heroInhouse from "@/assets/hero-inhouse.jpg";
 
 const InHouse = () => {
   return (
@@ -12,12 +11,7 @@ const InHouse = () => {
       <Header />
       <main>
         {/* Hero Section */}
-        <section 
-          className="relative min-h-[320px] sm:min-h-[360px] md:min-h-[420px] lg:min-h-[480px] py-16 md:py-24 text-primary-foreground overflow-hidden bg-cover bg-center sm:bg-center md:bg-[65%_center] flex items-center"
-          style={{ 
-            backgroundImage: `linear-gradient(to right, hsla(215, 100%, 26%, 0.9) 0%, hsla(201, 63%, 56%, 0.1) 100%), url('${heroInhouse}')`
-          }}
-        >
+        <section className="daylight-page-top py-16 bg-background text-foreground">
           <div className="container relative z-10">
             <div className="max-w-3xl">
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight">
@@ -36,7 +30,7 @@ const InHouse = () => {
                   variant="default" 
                   size="lg"
                   asChild
-                  className="bg-white text-primary hover:bg-white/90 shadow-lg font-semibold"
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
                 >
                   <Link to="/in-house/schedule">View Schedule</Link>
                 </Button>
@@ -44,7 +38,7 @@ const InHouse = () => {
                   variant="outline" 
                   size="lg"
                   asChild
-                  className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-carolina hover:border-white font-semibold"
+                  className="border border-primary bg-background text-primary hover:bg-muted font-semibold"
                 >
                   <Link to="/in-house/teams">View Teams</Link>
                 </Button>

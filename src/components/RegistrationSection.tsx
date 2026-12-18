@@ -47,7 +47,7 @@ const RegistrationSection = () => {
               key={p.name}
               className={`flex flex-col overflow-hidden rounded-card ${p.flood ? "royal-flood" : "bg-card border border-border"}`}
             >
-              <img src={p.image} alt={p.alt} className="h-48 md:h-56 w-full object-cover" />
+              <img loading="lazy" decoding="async" src={p.image} alt={p.alt} className="h-48 md:h-56 w-full object-cover" />
               <div className="flex flex-1 flex-col p-6 md:p-8">
                 <h3 className="font-display font-extrabold text-3xl md:text-4xl leading-none tracking-[-0.01em]">{p.name}</h3>
                 <p className={`label-caps mt-2 ${p.flood ? "text-white/90" : "text-muted-foreground"}`}>{p.ages}</p>

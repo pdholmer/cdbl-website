@@ -6,7 +6,8 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import DivisionFinder from "@/components/DivisionFinder";
-import heroNewToCdbl from "@/assets/hero-new-to-cdbl.jpg";
+import aerialSmall from "@/assets/daylight-newto-aerial-1200.webp.asset.json";
+import aerialLarge from "@/assets/daylight-newto-aerial-2400.webp.asset.json";
 import cdblLogo from "@/assets/cdbl-logo-main.png";
 
 const NewToCDBL = () => {
@@ -14,19 +15,15 @@ const NewToCDBL = () => {
     <div className="min-h-screen">
       <Header />
       <main>
+        <img data-print-hide src={aerialLarge.url} srcSet={`${aerialSmall.url} 1200w, ${aerialLarge.url} 2400w`} sizes="100vw" width={2400} height={1798} alt="Aerial view of a baseball diamond in sunlight" fetchPriority="high" className="daylight-page-photo" />
         {/* Hero Section */}
-        <section 
-          className="relative py-16 md:py-24 text-primary-foreground overflow-hidden bg-cover bg-center sm:bg-center md:bg-[65%_center]"
-          style={{ 
-            backgroundImage: `linear-gradient(to right, hsla(215, 100%, 26%, 0.9) 0%, hsla(201, 63%, 56%, 0.1) 100%), url('${heroNewToCdbl}')`
-          }}
-        >
+        <section className="daylight-page-top py-16 bg-background text-foreground">
           <div className="container">
           <h1 className="text-4xl md:text-6xl font-bold mb-6">New to CDBL?</h1>
             <p className="text-xl max-w-2xl mb-8">Everything you need to know to get started with your child's baseball journey.</p>
             <Button
               variant="outline"
-              className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-primary font-semibold"
+              className="border border-primary bg-background text-primary hover:bg-muted font-semibold"
               onClick={() => window.print()}
             >
               <Printer className="mr-2 h-4 w-4" />

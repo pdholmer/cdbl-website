@@ -8,7 +8,7 @@ const SpiritWearSection = () => {
       style={{ background: 'var(--gradient-primary)' }}
     >
       <div className="container relative z-10">
-        <div className="max-w-3xl mx-auto text-center text-primary-foreground">
+        <div className="max-w-3xl mx-auto text-center text-foreground">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight">
             CDBL Spirit Wear
           </h2>
@@ -23,7 +23,7 @@ const SpiritWearSection = () => {
 
           <Button
             size="lg"
-            className="bg-white text-primary hover:bg-white/90 font-bold"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold"
             onClick={() => window.open('https://strawberrycreekcreations.com/collections/cdbl_spiritwear', '_blank')}
           >
             Shop CDBL Spirit Wear

@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import QuickActions from "@/components/QuickActions";
+import ProofBar from "@/components/ProofBar";
 import AboutSection from "@/components/AboutSection";
 import RegistrationSection from "@/components/RegistrationSection";
 import SpiritWearSection from "@/components/SpiritWearSection";
@@ -16,6 +17,7 @@ const Index = () => {
         <Hero />
         <QuickActions />
         <AboutSection />
+        <ProofBar />
         <RegistrationSection />
         <SpiritWearSection />
         <UmpiresSection />

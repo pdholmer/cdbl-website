@@ -350,9 +350,25 @@ All colors MUST be HSL.
     --font-sans: 'Barlow';
     --font-heading: 'Barlow Semi Condensed';
     --royal-texture: repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 1px, transparent 1px 5px);
-    /* Royal surfaces are flat #003DA5 with the texture; no color gradients on public pages. */
-    --gradient-hero: var(--royal-texture) #003DA5;
-    --gradient-primary: var(--royal-texture) #003DA5;
+    --background: 0 0% 100%;
+    --foreground: 220.91 39.29% 10.98%;
+    --card: 0 0% 100%;
+    --card-foreground: var(--foreground);
+    --muted: 42.86 30.43% 95.49%;
+    --muted-foreground: 215 13.79% 34.12%;
+    --secondary: var(--muted);
+    --secondary-foreground: var(--foreground);
+    --primary: 217.82 100% 32.35%;
+    --primary-light: var(--primary);
+    --carolina-blue: var(--primary);
+    --accent: var(--primary);
+    --accent-foreground: 0 0% 100%;
+    --popover: var(--background);
+    --popover-foreground: var(--foreground);
+    --gradient-hero: hsl(var(--primary));
+    --gradient-primary: hsl(var(--primary));
+    --gradient-carolina: hsl(var(--primary));
+    --rocket-gradient: hsl(var(--primary));
     --gradient-subtle: hsl(var(--background));
   }
   html:not(.ngb) body { font-size: 17px; line-height: 1.55; }
@@ -367,7 +383,7 @@ All colors MUST be HSL.
     text-transform: uppercase; letter-spacing: 0.06em;
   }
   /* The one royal card per view. Never an edge bar: the whole card floods. */
-  .royal-flood { background: var(--royal-texture) #003DA5; color: #fff; border-color: transparent; }
+  .royal-flood { background: hsl(var(--primary)); color: #fff; border-color: transparent; }
   .royal-flood .text-muted-foreground { color: rgba(255,255,255,.9); }
 }
 /* Unlayered on purpose so the scale wins over per-page size classes. */
@@ -389,6 +405,38 @@ html:not(.ngb) main .text-center p, html:not(.ngb) main p.text-center { margin-i
 html:not(.ngb) main section:is([class~="py-12"], [class~="py-16"], [class~="py-20"]) { padding-block: 64px; }
 @media (min-width: 768px) {
   html:not(.ngb) main section:is([class~="py-12"], [class~="py-16"], [class~="py-20"]) { padding-block: 96px; }
+}
+
+/* Saturday morning daylight surfaces, public paths only. */
+html:not(.ngb) main > section:not(.daylight-photo-hero) { background: hsl(var(--background)) !important; }
+html:not(.ngb) main > section:nth-of-type(even):not(.daylight-page-top) { background: hsl(var(--muted)) !important; }
+html:not(.ngb) main > section:is(.bg-primary, .text-white, .text-primary-foreground) { color: hsl(var(--foreground)); }
+html:not(.ngb) main > section:is(.bg-primary, .text-white, .text-primary-foreground) :is(h1,h2,h3,p) { color: hsl(var(--foreground)); }
+html:not(.ngb) main > section:is(.bg-primary, .text-white, .text-primary-foreground) :is(a,button).bg-white { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+html:not(.ngb) main > section:is(.bg-primary, .text-white, .text-primary-foreground) :is(a,button).border-white { border-color: hsl(var(--primary)); color: hsl(var(--primary)); }
+html:not(.ngb) .daylight-photo-hero { position: relative; background: hsl(var(--background)); }
+html:not(.ngb) .daylight-hero-image { display: block; width: 100%; height: 240px; object-fit: cover; object-position: center; }
+html:not(.ngb) .daylight-hero-shade { display: none; }
+html:not(.ngb) .daylight-hero-content { position: relative; padding-block: 40px; }
+html:not(.ngb) .daylight-hero-copy { color: hsl(var(--foreground)); }
+html:not(.ngb) .daylight-hero-primary { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+html:not(.ngb) .daylight-hero-secondary { background: hsl(var(--background)); color: hsl(var(--primary)); border: 1px solid hsl(var(--primary)); }
+html:not(.ngb) .daylight-hero-primary:hover { opacity: .9; }
+html:not(.ngb) .daylight-hero-secondary:hover { background: hsl(var(--muted)); }
+html:not(.ngb) .daylight-dates-band { background: var(--royal-texture) hsl(var(--primary)); }
+html:not(.ngb) .daylight-page-photo { display: block; width: 100%; height: 240px; object-fit: cover; object-position: center; }
+html:not(.ngb) .daylight-proof-bar { padding-block: 24px; background: hsl(var(--background)); }
+@media (min-width: 768px) {
+  html:not(.ngb) .daylight-photo-hero { min-height: 560px; display: flex; align-items: center; }
+  html:not(.ngb) .daylight-hero-image { position: absolute; inset: 0; height: 100%; }
+  html:not(.ngb) .daylight-hero-shade { display: block; position: absolute; inset: 0 auto 0 0; width: 55%; background: linear-gradient(to right, rgba(0,0,0,.55) 0%, rgba(0,0,0,.55) 90%, rgba(0,0,0,0) 100%); }
+  html:not(.ngb) .daylight-hero-content { padding-block: 96px; }
+  html:not(.ngb) .daylight-hero-copy { max-width: 40vw; color: hsl(var(--primary-foreground)); }
+  html:not(.ngb) .daylight-hero-copy > div { flex-wrap: wrap; }
+  html:not(.ngb) .daylight-hero-primary { background: hsl(var(--background)); color: hsl(var(--primary)); }
+  html:not(.ngb) .daylight-hero-secondary { background: transparent; color: hsl(var(--primary-foreground)); border-color: hsl(var(--primary-foreground)); }
+  html:not(.ngb) .daylight-hero-secondary:hover { background: hsl(var(--background)); color: hsl(var(--primary)); }
+  html:not(.ngb) .daylight-page-photo { height: 360px; }
 }
 
 /* Print styles: hide all site chrome, show only checklist */

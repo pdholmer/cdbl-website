@@ -49,3 +49,12 @@ describe("homepage key dates", () => {
     ]);
   });
 });
+
+describe("public proof slots", () => {
+  it("shows only the confirmed founding fact and hides the three empty slots", async () => {
+    const { PROOF_STATS, visibleProofStats } = await import("./season2027");
+    expect(Object.values(PROOF_STATS)).toEqual(["Since 1987", "", "", ""]);
+    expect(visibleProofStats()).toEqual([["founding", "Since 1987"]]);
+    expect(visibleProofStats({ one: "", two: "  " })).toEqual([]);
+  });
+});

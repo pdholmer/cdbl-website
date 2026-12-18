@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import heroTravelRockets from "@/assets/hero-travel-rockets.jpg";
 
 const subPages = [
   { to: "/travel/registration", label: "Tryouts & Registration", desc: "Dates, eligibility & process" },
@@ -17,20 +16,18 @@ const Travel = () => {
       <Header />
       <main>
         {/* Hero Section */}
-        <section className="relative min-h-[320px] sm:min-h-[360px] md:min-h-[420px] lg:min-h-[480px] py-16 md:py-24 text-primary-foreground overflow-hidden bg-cover bg-center sm:bg-center md:bg-[65%_center] flex items-center" style={{
-        backgroundImage: `linear-gradient(to right, hsla(215, 100%, 26%, 0.9) 0%, hsla(201, 63%, 56%, 0.1) 100%), url('${heroTravelRockets}')`
-      }}>
+        <section className="daylight-page-top py-16 bg-background text-foreground">
           <div className="container relative z-10">
             <div className="max-w-3xl">
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight">CDBL Rockets</h1>
               <p className="text-base sm:text-lg md:text-xl mb-1 leading-relaxed opacity-95">Travel baseball building the pipeline to Burlington Central High School and beyond.</p>
               <p className="text-base sm:text-lg md:text-xl mb-3 leading-relaxed opacity-80 italic">Tryouts required. Ages 8–14.</p>
               <p className="text-base sm:text-lg mb-6 md:mb-8 font-semibold leading-relaxed">{travelTryoutDatesLine}</p>
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 md:gap-4">
-                <Button variant="default" size="lg" asChild className="bg-white text-primary hover:bg-white/90 shadow-lg font-semibold">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 md:gap-4">
+                <Button variant="default" size="lg" asChild className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold">
                   <Link to="/travel/registration">Tryout info</Link>
                 </Button>
-                <Button variant="outline" size="lg" asChild className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-primary font-semibold">
+                <Button variant="outline" size="lg" asChild className="border border-primary bg-background text-primary hover:bg-muted font-semibold">
                   <a href={SPORTSCONNECT_PORTAL_URL} target="_blank" rel="noopener noreferrer">Register on SportsConnect</a>
                 </Button>
                 <p className="text-sm sm:text-base font-medium">{travelTryoutRegistrationOpensLine}</p>

@@ -1,34 +1,40 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import fieldSmall from "@/assets/daylight-hero-field-1200.webp.asset.json";
+import fieldLarge from "@/assets/daylight-hero-field-2400.webp.asset.json";
 import { HOME_KEY_DATES, inHouseRegistrationMessage } from "@/config/season2027";
 
 /** One static homepage hero. Headline and key dates follow the shared dates file. */
 const Hero = () => {
   return (
-    <section
-      className="relative py-16 md:py-24 text-primary-foreground overflow-hidden"
-      style={{ background: "var(--gradient-hero)" }}
-    >
-      <div className="container">
-        <div className="max-w-3xl min-w-0">
+    <div className="daylight-home-hero">
+      <section className="daylight-photo-hero">
+        <img src={fieldLarge.url} srcSet={`${fieldSmall.url} 1200w, ${fieldLarge.url} 2400w`} sizes="100vw" width={2400} height={1600} fetchPriority="high" alt="Baseball field in morning sunlight" className="daylight-hero-image" />
+        <div className="daylight-hero-shade" aria-hidden="true" />
+        <div className="container daylight-hero-content">
+          <div className="daylight-hero-copy min-w-0">
           <h1 className="mb-8 break-words">{inHouseRegistrationMessage()}</h1>
           <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
-            <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90 font-semibold text-base px-6 py-3">
+            <Button asChild size="lg" className="daylight-hero-primary font-semibold text-base px-6 py-3">
               <Link to="/registration">Registration info</Link>
             </Button>
             <Button
               asChild
               variant="outline"
               size="lg"
-              className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-primary font-semibold text-base px-6 py-3"
+              className="daylight-hero-secondary font-semibold text-base px-6 py-3"
             >
               <Link to="/new-to-cdbl">New to CDBL?</Link>
             </Button>
           </div>
         </div>
 
+        </div>
+      </section>
+      <div className="daylight-dates-band text-primary-foreground" data-testid="home-key-dates">
+        <div className="container">
         {/* Scoreboard strip: 2x2 on phones, one row from tablets up. */}
-        <dl className="mt-12 md:mt-16 grid grid-cols-2 md:grid-cols-4 border-y border-white/20">
+        <dl className="grid grid-cols-2 md:grid-cols-4">
           {HOME_KEY_DATES.map((item, i) => (
             <div
               key={item.label}
@@ -46,8 +52,9 @@ const Hero = () => {
             </div>
           ))}
         </dl>
+        </div>
       </div>
-    </section>
+    </div>
   );
 };
 

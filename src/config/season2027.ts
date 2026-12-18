@@ -163,3 +163,13 @@ export const HOME_KEY_DATES = [
 
 /** "Fees are posted when tryout registration opens June 1, 2027." */
 export const travelFeesPendingLine = `Fees are posted when tryout registration opens ${fullDate(SEASON_2027.travelTryoutRegistrationOpens)}.`;
+
+/** Four proof slots. Unconfirmed values stay empty and are never rendered. */
+export const PROOF_STATS = {
+  founding: `Since ${FOUNDED_YEAR}`,
+  players: "",
+  teams: "",
+  volunteers: "",
+} as const;
+export const visibleProofStats = (stats: Record<string, string> = PROOF_STATS) =>
+  Object.entries(stats).filter(([, value]) => value.trim().length > 0);

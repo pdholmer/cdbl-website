@@ -9,7 +9,7 @@ const Footer = () => {
       <div className="container">
         <div className="grid md:grid-cols-5 lg:grid-cols-[1fr_1fr_0.8fr_0.8fr_1.3fr] gap-8 mb-8">
           <div className="md:col-span-2">
-            <img 
+            <img loading="lazy" decoding="async"
               src={cdblLogo} 
               alt="CDBL Logo" 
               className="h-16 w-auto mb-4"
